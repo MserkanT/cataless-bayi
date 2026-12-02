@@ -1,0 +1,206 @@
+{
+ "surum": "2026-12-02.1",
+ "guncelleme": "2026-12-02",
+ "c": 0.85,
+ "sistemBolen": {
+  "LFP": 3,
+  "NMC": 3.6
+ },
+ "hucreler": [
+  {
+   "kod": "LF105",
+   "ad": "EVE LF105",
+   "kimya": "LFP",
+   "tip": "Prizmatik",
+   "v": 3.2,
+   "ah": 105,
+   "max": 3.65,
+   "min": 2.8,
+   "b": 39.7059
+  },
+  {
+   "kod": "LF100LA",
+   "ad": "EVE LF100LA",
+   "kimya": "LFP",
+   "tip": "Prizmatik",
+   "v": 3.2,
+   "ah": 100,
+   "max": 3.65,
+   "min": 2.8,
+   "b": 46.6912
+  },
+  {
+   "kod": "LF304",
+   "ad": "EVE LF304",
+   "kimya": "LFP",
+   "tip": "Prizmatik",
+   "v": 3.2,
+   "ah": 304,
+   "max": 3.65,
+   "min": 2.8,
+   "b": 95.5882
+  },
+  {
+   "kod": "CALB72",
+   "ad": "CALB 72Ah",
+   "kimya": "LFP",
+   "tip": "Prizmatik",
+   "v": 3.2,
+   "ah": 72,
+   "max": 3.65,
+   "min": 2.8,
+   "b": 27.5735
+  },
+  {
+   "kod": "LF230",
+   "ad": "EVE LF230",
+   "kimya": "LFP",
+   "tip": "Prizmatik",
+   "v": 3.2,
+   "ah": 230,
+   "max": 3.65,
+   "min": 2.8,
+   "b": 73.5294
+  },
+  {
+   "kod": "LF280K",
+   "ad": "EVE LF280K",
+   "kimya": "LFP",
+   "tip": "Prizmatik",
+   "v": 3.2,
+   "ah": 280,
+   "max": 3.65,
+   "min": 2.8,
+   "b": 85.2941
+  },
+  {
+   "kod": "MB31",
+   "ad": "EVE MB31 314Ah",
+   "kimya": "LFP",
+   "tip": "Prizmatik",
+   "v": 3.2,
+   "ah": 314,
+   "max": 3.65,
+   "min": 2.8,
+   "b": 97.0588
+  },
+  {
+   "kod": "NMC21700-5",
+   "ad": "NMC 21700 5Ah",
+   "kimya": "NMC",
+   "tip": "Silindirik",
+   "v": 3.6,
+   "ah": 5,
+   "max": 4.2,
+   "min": 2.5,
+   "b": 3.5294
+  },
+  {
+   "kod": "P45B",
+   "ad": "Molicel P45B 21700",
+   "kimya": "NMC",
+   "tip": "Silindirik",
+   "v": 3.6,
+   "ah": 4.5,
+   "max": 4.2,
+   "min": 2.5,
+   "b": 6.6176
+  },
+  {
+   "kod": "35E",
+   "ad": "Samsung 35E 18650",
+   "kimya": "NMC",
+   "tip": "Silindirik",
+   "v": 3.6,
+   "ah": 3.5,
+   "max": 4.2,
+   "min": 2.65,
+   "b": 3.3824
+  },
+  {
+   "kod": "NMC50",
+   "ad": "CATL NMC 50Ah prizmatik",
+   "kimya": "NMC",
+   "tip": "Prizmatik",
+   "v": 3.7,
+   "ah": 50,
+   "max": 4.2,
+   "min": 3,
+   "b": 44.1176
+  }
+ ],
+ "aileler": {
+  "E-BIKE": {
+   "kasaKwh": 34.3137,
+   "bms": 5.2941,
+   "modul": 0.0809,
+   "bara": 0.0,
+   "civata": 0.0,
+   "kablo": 0.2531,
+   "pabuc": 0.2444,
+   "konn": 0.0,
+   "makaron": 1.08,
+   "ambalaj": 0.0
+  },
+  "ESS": {
+   "kasaKwh": 10.6579,
+   "bms": 111.1566,
+   "modul": 3.0697,
+   "bara": 0.091,
+   "civata": 3.5004,
+   "kablo": 5.54,
+   "pabuc": 14.159,
+   "konn": 28.5618,
+   "makaron": 0.0746,
+   "ambalaj": 13.026
+  },
+  "FORKLIFT": {
+   "kasaKwh": 97.6422,
+   "bms": 798.5294,
+   "modul": 4.119,
+   "bara": 0.5268,
+   "civata": 8.1791,
+   "kablo": 83.6201,
+   "pabuc": 22.225,
+   "konn": 39.1618,
+   "makaron": 0.1222,
+   "ambalaj": 11.7647
+  },
+  "MANLIFT": {
+   "kasaKwh": 16.1896,
+   "bms": 248.0701,
+   "modul": 1.6254,
+   "bara": 0.7737,
+   "civata": 4.7857,
+   "kablo": 55.0696,
+   "pabuc": 9.9668,
+   "konn": 11.5566,
+   "makaron": 1.4899,
+   "ambalaj": 10.2941
+  },
+  "TRANSPALET": {
+   "kasaKwh": 31.7091,
+   "bms": 72.0588,
+   "modul": 1.6559,
+   "bara": 0.5969,
+   "civata": 5.0938,
+   "kablo": 19.1816,
+   "pabuc": 15.1697,
+   "konn": 19.1882,
+   "makaron": 0.3428,
+   "ambalaj": 11.7647
+  },
+  "TÜMÜ": {
+   "kasaKwh": 37.7335,
+   "bms": 313.1685,
+   "modul": 2.35,
+   "bara": 0.4943,
+   "civata": 4.9224,
+   "kablo": 43.7946,
+   "pabuc": 13.2535,
+   "konn": 20.9946,
+   "makaron": 0.7463,
+   "ambalaj": 10.3243
+  }
+ }
+}
