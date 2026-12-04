@@ -2,6 +2,29 @@
  "guncelleme": "2026-12-04",
  "bayiler": [
   {
+   "id": "elv",
+   "kod": "elv-bsfc05",
+   "ad": "ELV Akü",
+   "sorumlu": "",
+   "not": "",
+   "guncelleme": "2026-12-04",
+   "oran": {
+    "FORKLIFT": 0.12,
+    "TRANSPALET": 0.2,
+    "MANLIFT / TEMİZLİK": 0.16,
+    "ESS": 0.12,
+    "E-BIKE": 0.16
+   },
+   "istisna": {},
+   "minKar": {
+    "FORKLIFT": 0.05,
+    "TRANSPALET": 0.05,
+    "MANLIFT / TEMİZLİK": 0.05,
+    "ESS": 0.05,
+    "E-BIKE": 0.05
+   }
+  },
+  {
    "id": "ornek",
    "kod": "ornek-7k2q9x",
    "ad": "Örnek Bayi",
