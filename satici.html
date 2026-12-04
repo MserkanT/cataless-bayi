@@ -102,10 +102,9 @@ const SEKTOR_EN={"FORKLIFT":"Forklift","TRANSPALET":"Pallet Truck / Stacker","MA
 const nf2en=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 function teklifMetni(liste){ // liste: [[urun, adet]]; yalnız müşteriye gidecek bilgiler (alış ve kâr yok)
   const en=S.dil==="en", kdv=+S.kdv||0, kur=+S.kur||0, para=v=>en?"USD "+nf2en.format(v):nf2.format(v)+" $";
-  const bugun=new Date(), tarih=String(bugun.getDate()).padStart(2,"0")+"."+String(bugun.getMonth()+1).padStart(2,"0")+"."+bugun.getFullYear();
-  const L=[en?"CATALESS – PRICE QUOTATION":"CATALESS – FİYAT TEKLİFİ", (en?"Date: ":"Tarih: ")+tarih, ""]; let top=0;
+  const L=[]; let top=0;
   liste.forEach(([u,n],i)=>{ const r=hesap(u), sp=u.spek||{}, o=ozellik(u); top+=r.sat*n;
-    L.push((liste.length>1?(i+1)+") ":"")+(en?SEKTOR_EN[u.grup]||u.grup:SEKTOR[u.grup]||u.grup)+(en?" Lithium Battery ":" Lityum Batarya ")+u.ad+" ("+u.model+")");
+    L.push((liste.length>1?(i+1)+") ":"")+urunAdi(u,en), (en?"Model: ":"Model: ")+u.model);
     const metin=en?sp.spec_en:sp.spec_tr;
     if(metin) L.push(...String(metin).split("\n").slice(2));
     else L.push((en?"Nominal voltage: ":"Nominal gerilim: ")+o.vnom+" · "+o.Ah+" · "+o.kwh+" · "+o.cfg+" · "+o.kim);
@@ -117,6 +116,11 @@ function teklifMetni(liste){ // liste: [[urun, adet]]; yalnız müşteriye gidec
   if(kur) L.push(en?"TRY equivalent (excl. VAT): "+nf2.format(top*kur)+" TRY (rate "+nf2.format(kur)+")":"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")");
   L.push(en?"Prices in USD. Delivery: ex-works Adana factory; freight not included.":"Fiyatlar USD'dir. Teslim: Adana fabrika teslim, nakliye fiyata dahil değildir.");
   return L.join("\n"); }
+function urunAdi(u,en){ const eklemli=/^Eklemli Manlift/i.test(u.ad), temel=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim();
+  const tur={"FORKLIFT":en?"Forklift Battery":"Forklift Aküsü","TRANSPALET":en?"Pallet Truck Battery":"Transpalet Aküsü",
+    "MANLIFT / TEMİZLİK":eklemli?(en?"Articulated Boom Lift Battery":"Eklemli Manlift Aküsü"):(en?"Aerial Work Platform Battery":"Manlift Aküsü"),
+    "ESS":en?"Energy Storage Unit":"Enerji Depolama Ünitesi","E-BIKE":en?"E-Bike Battery":"E-Bike Aküsü"}[u.grup]||(en?"Lithium Battery":"Lityum Akü");
+  return "Cataless "+temel+" "+tur; }
 const secilenler=()=>S.D.urunler.filter(u=>S.sepet[u.id]!=null).map(u=>[u,Math.max(1,+S.sepet[u.id]||1)]);
 async function kopyala(t,m){ try{ await navigator.clipboard.writeText(t); toast(m); }catch(_){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast(m); }catch(__){ toast("Kopyalanamadı."); } ta.remove(); } }
 const app=$("#app");
