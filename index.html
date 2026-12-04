@@ -470,7 +470,9 @@ async function cekStd(){ try{ const r=await fetch(STD_URL+"?t="+Date.now(),{cach
 uygula(ls.get(K_CACHE,null)||EMBED); cek(false); cekStd();
 $("#btnYenile").addEventListener("click",()=>{ cek(true); cekStd(); });
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ cek(false); cekStd(); } });
-if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator && location.protocol==="https:"){ const ilk=!!navigator.serviceWorker.controller; let yenilendi=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(ilk&&!yenilendi){ yenilendi=true; location.reload(); } });
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}); }
 }
 </script>
 </body></html>
