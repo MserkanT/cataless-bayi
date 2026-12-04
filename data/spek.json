@@ -226,5 +226,29 @@
   "v_cutoff": "30",
   "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 36 V (10S)\n• Maks. şarj gerilimi: 42 V\n• Min. deşarj gerilimi: 30 V\n• Nominal kapasite: 20 Ah\n• Nominal enerji: 0,72 kWh\n• Sürekli deşarj akımı: 15 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: NMC (Lityum Nikel Mangan Kobalt) – 21700 5Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması",
   "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 36 V (10S)\n• Max. charge voltage: 42 V\n• Min. discharge voltage: 30 V\n• Nominal capacity: 20 Ah\n• Nominal energy: 0.72 kWh\n• Continuous discharge current: 15 A\n\nCells & Battery Management\n• Cell chemistry: NMC (Lithium Nickel Manganese Cobalt) – 21700 5Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection"
+ },
+ "p21": {
+  "code": "CL80FR304",
+  "name_tr": "Forklift Lityum Batarya 80V 304Ah",
+  "config": "25S1P",
+  "v_nom": "80",
+  "ah": 304,
+  "kwh": "24,3",
+  "v_charge": "90",
+  "v_cutoff": "70",
+  "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 80 V (25S)\n• Maks. şarj gerilimi: 90 V\n• Min. deşarj gerilimi: 70 V\n• Nominal kapasite: 304 Ah\n• Nominal enerji: 24,3 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A",
+  "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 80 V (25S)\n• Max. charge voltage: 90 V\n• Min. discharge voltage: 70 V\n• Nominal capacity: 304 Ah\n• Nominal energy: 24.3 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: UDAN display\n• Power connector: REMA DIN 320A"
+ },
+ "p20": {
+  "code": "CL24ML304",
+  "name_tr": "Manlift Lityum Batarya 24V 304Ah",
+  "config": "8S1P",
+  "v_nom": "25,6",
+  "ah": 304,
+  "kwh": "7,78",
+  "v_charge": "28,8",
+  "v_cutoff": "22,4",
+  "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 304 Ah\n• Nominal enerji: 7,78 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton",
+  "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 304 Ah\n• Nominal energy: 7.78 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch"
  }
 }
