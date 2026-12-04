@@ -70,7 +70,7 @@ function render(){
       return `<div class="dk"><div class="dh"><div class="grow"><h3>${esc(u.ad)}</h3><div class="note">${esc(SEKTOR[g.k]||g.k)} · ${esc(u.model)}</div></div><button class="btn sm" data-sec="${esc(u.id)}">Seçimden çıkar</button></div>
         <dl class="oz"><div><dt>Nominal gerilim</dt><dd>${esc(o.vnom)}</dd></div><div><dt>Kapasite</dt><dd>${esc(o.Ah)}</dd></div><div><dt>Enerji</dt><dd>${esc(o.kwh)}</dd></div><div><dt>Konfigürasyon</dt><dd>${esc(o.cfg)}</dd></div>
           <div><dt>Şarj / kesme gerilimi</dt><dd>${esc(o.vs)} / ${esc(o.vk)}</dd></div><div><dt>Kimya</dt><dd>${esc(o.kim)}</dd></div><div><dt>Hücre</dt><dd>${esc(o.hucre)}</dd></div><div><dt>Hücre sayısı</dt><dd>${esc(o.adet)}</dd></div></dl>
-        ${metin?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${S.dil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${S.dil==="en"}">EN</button></span><button type="button" class="btn sm" data-spkop="${esc(u.id)}">Kopyala</button></summary><div class="spek">${spekHtml(metin)}</div></details>`:""}
+        ${metin?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${S.dil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${S.dil==="en"}">EN</button></span></summary><div class="spek">${spekHtml(metin)}</div></details>`:""}
         <div class="merdiven">
           <div class="adim alis"><div class="l">Alış fiyatınız</div><div class="v">${usd(r.alis)}</div><div class="s">KDV hariç · Adana teslim, kargo hariç${kur?"<br>"+tl(r.alis*kur):""}</div></div>
           <div class="adim sat"><div class="l">Satış fiyatınız</div><div class="v">${usd(r.sat)}</div><div class="s">KDV hariç · kârınız %${nf1.format(r.rk)} = ${usd(r.kar)}${kur?"<br>"+tl(r.sat*kur):""}</div></div>
@@ -80,9 +80,10 @@ function render(){
           <label for="rk-${esc(u.id)}">Kârınız (%)<input class="inp" id="rk-${esc(u.id)}" data-rkar="${esc(u.id)}" inputmode="decimal" placeholder="genel: ${S.kar==null?"0":esc(fin(S.kar))}" value="${S.rKar[u.id]!=null?fin(S.rKar[u.id]):""}"></label>
           <label for="ad-${esc(u.id)}">Adet<input class="inp" id="ad-${esc(u.id)}" data-adet="${esc(u.id)}" inputmode="numeric" value="${fin(a)}"></label>
           <label>Tutar (KDV hariç)<span class="tut">${usd(r.sat*a)}</span></label>
+          <label>Müşteriye gönder<button type="button" class="btn primary" data-tkop="${esc(u.id)}" style="margin-top:2px">Teklif metnini kopyala</button></label>
         </div></div>`; }).join("");
     return `<section class="sektor"><div class="sh"><h2>${esc(SEKTOR[g.k]||g.k)}</h2><span class="note">${g.u.length} ürün${secili.length?" · <b>"+secili.length+" seçili</b>":""}</span></div><div class="kartlar">${kart}</div>${det?`<div class="detay">${det}</div>`:""}</section>`; }).join("");
-  const ozet=n?`<div class="panel ozet"><div class="ph"><h2>Teklif özeti</h2><div class="btns" style="margin-left:auto"><button class="btn primary" data-act="teklif">Teklifi paylaş</button><button class="btn" data-act="temizle">Seçimi temizle</button></div></div>
+  const ozet=n?`<div class="panel ozet"><div class="ph"><h2>Teklif özeti</h2><div class="btns" style="margin-left:auto"><button class="btn primary" data-act="teklif-kopyala">Teklif metnini kopyala</button><button class="btn" data-act="teklif">Paylaş</button><button class="btn" data-act="temizle">Seçimi temizle</button></div></div>
     <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">Adet</th><th class="num">Satış (birim)</th><th class="num">Tutar</th></tr></thead><tbody>
     ${sec.map(([u,a,r])=>`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(SEKTOR[u.grup]||u.grup)} · ${nf2.format(u.kwh)} kWh</div></td><td class="num">${nf0.format(a)}</td><td class="num">${usd(r.sat)}</td><td class="num"><b>${usd(r.sat*a)}</b></td></tr>`).join("")}</tbody></table></div>
     <div class="pb"><dl class="top"><dt>Alış toplamınız</dt><dd>${usd(tA)}</dd><dt>Kârınız</dt><dd>${usd(tS-tA)}</dd><dt>Satış toplamı (KDV hariç)</dt><dd><b>${usd(tS)}</b></dd><dt>KDV %${nf0.format(kdv)}</dt><dd>${usd(tS*kdv/100)}</dd>
@@ -97,6 +98,27 @@ function render(){
   </div></div>${bolum}${ozet}
   <p class="note" style="margin-top:14px">Fiyat listesi: ${esc(D.bayi)} · ${trDate(D.guncelleme)}. Girdiğiniz kâr oranları yalnızca bu cihazda saklanır.</p>`;
 }
+const SEKTOR_EN={"FORKLIFT":"Forklift","TRANSPALET":"Pallet Truck / Stacker","MANLIFT / TEMİZLİK":"Aerial Work Platform / Cleaning","ESS":"Energy Storage (ESS)","E-BIKE":"E-Bike / Light Mobility"};
+const nf2en=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function teklifMetni(liste){ // liste: [[urun, adet]]; yalnız müşteriye gidecek bilgiler (alış ve kâr yok)
+  const en=S.dil==="en", kdv=+S.kdv||0, kur=+S.kur||0, para=v=>en?"USD "+nf2en.format(v):nf2.format(v)+" $";
+  const bugun=new Date(), tarih=String(bugun.getDate()).padStart(2,"0")+"."+String(bugun.getMonth()+1).padStart(2,"0")+"."+bugun.getFullYear();
+  const L=[en?"CATALESS – PRICE QUOTATION":"CATALESS – FİYAT TEKLİFİ", (en?"Date: ":"Tarih: ")+tarih, ""]; let top=0;
+  liste.forEach(([u,n],i)=>{ const r=hesap(u), sp=u.spek||{}, o=ozellik(u); top+=r.sat*n;
+    L.push((liste.length>1?(i+1)+") ":"")+(en?SEKTOR_EN[u.grup]||u.grup:SEKTOR[u.grup]||u.grup)+(en?" Lithium Battery ":" Lityum Batarya ")+u.ad+" ("+u.model+")");
+    const metin=en?sp.spec_en:sp.spec_tr;
+    if(metin) L.push(...String(metin).split("\n").slice(2));
+    else L.push((en?"Nominal voltage: ":"Nominal gerilim: ")+o.vnom+" · "+o.Ah+" · "+o.kwh+" · "+o.cfg+" · "+o.kim);
+    L.push("");
+    L.push(en?"Unit price: "+para(r.sat)+" + VAT ("+nf0.format(kdv)+"%) — incl. VAT: "+para(r.kdvli):"Birim fiyat: "+para(r.sat)+" + KDV (%"+nf0.format(kdv)+") — KDV dahil: "+para(r.kdvli));
+    if(n>1) L.push(en?"Quantity: "+nf0.format(n)+" — Total: "+para(r.sat*n)+" + VAT (incl. VAT "+para(r.kdvli*n)+")":"Adet: "+nf0.format(n)+" — Toplam: "+para(r.sat*n)+" + KDV (KDV dahil "+para(r.kdvli*n)+")");
+    L.push(""); });
+  if(liste.length>1) L.push((en?"GRAND TOTAL: ":"GENEL TOPLAM: ")+para(top)+(en?" + VAT = ":" + KDV = ")+para(top*(1+kdv/100))+(en?" incl. VAT":" KDV dahil"),"");
+  if(kur) L.push(en?"TRY equivalent (excl. VAT): "+nf2.format(top*kur)+" TRY (rate "+nf2.format(kur)+")":"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")");
+  L.push(en?"Prices in USD. Delivery: ex-works Adana factory; freight not included.":"Fiyatlar USD'dir. Teslim: Adana fabrika teslim, nakliye fiyata dahil değildir.");
+  return L.join("\n"); }
+const secilenler=()=>S.D.urunler.filter(u=>S.sepet[u.id]!=null).map(u=>[u,Math.max(1,+S.sepet[u.id]||1)]);
+async function kopyala(t,m){ try{ await navigator.clipboard.writeText(t); toast(m); }catch(_){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast(m); }catch(__){ toast("Kopyalanamadı."); } ta.remove(); } }
 const app=$("#app");
 app.addEventListener("input",e=>{ const t=e.target, v=num(t.value), act=document.activeElement, id=act&&act.id, ss=act&&act.selectionStart;
   if(t.dataset.g){ const k=t.dataset.g; S[k]=k==="kdv"?(v??0):v; ls.set(k,S[k]); }
@@ -107,17 +129,15 @@ const paylas=async(t,baslik)=>{ let ok=false; try{ if(navigator.share){ await na
   if(!ok){ try{ await navigator.clipboard.writeText(t); toast("Panoya kopyalandı."); }catch(_){ toast("Paylaşılamadı."); } } };
 app.addEventListener("click",async e=>{
   const d=e.target.closest("[data-dil]"); if(d){ e.preventDefault(); S.dil=d.dataset.dil; ls.set("dil",S.dil); render(); return; }
-  const k=e.target.closest("[data-spkop]"); if(k){ e.preventDefault(); const u=S.D.urunler.find(x=>x.id===k.dataset.spkop); const sp=u&&u.spek||{};
-    try{ await navigator.clipboard.writeText(u.ad+" ("+u.model+")\n\n"+(S.dil==="en"?sp.spec_en:sp.spec_tr)); toast("Teknik özellikler kopyalandı."); }catch(_){ toast("Kopyalanamadı."); } return; }
+  const k=e.target.closest("[data-tkop]"); if(k){ const u=S.D.urunler.find(x=>x.id===k.dataset.tkop); if(u) kopyala(teklifMetni([[u,Math.max(1,+S.sepet[u.id]||1)]]),"Teklif metni kopyalandı: özellikler ve satış fiyatı."); return; }
   const s=e.target.closest("[data-sec]"); if(s){ const id=s.dataset.sec; if(S.sepet[id]!=null) delete S.sepet[id]; else S.sepet[id]=1; ls.set("sepet",S.sepet); render(); return; }
   const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act, kdv=+S.kdv||0, kur=+S.kur||0;
   if(a==="temizle"){ S.sepet={}; ls.set("sepet",S.sepet); render(); }
   else if(a==="liste"){ let g=null; const L=["CATALESS FİYAT LİSTESİ — USD, KDV hariç (%"+nf0.format(kdv)+" KDV eklenir), Adana teslim, kargo hariç"];
     for(const u of S.D.urunler){ const r=hesap(u); if(u.grup!==g){ g=u.grup; L.push("",SEKTOR[g]||g); } L.push("• "+u.ad+" ("+[u.V,u.Ah,nf2.format(u.kwh)+" kWh"].filter(Boolean).join(", ")+"): "+usd(r.sat)+(kur?" / "+tl(r.sat*kur):"")); }
     paylas(L.join("\n"),"Fiyat listesi"); }
-  else if(a==="teklif"){ let top=0; const L=[];
-    for(const u of S.D.urunler){ if(S.sepet[u.id]==null) continue; const r=hesap(u), n=Math.max(1,+S.sepet[u.id]||1); top+=r.sat*n; L.push("• "+u.ad+" ("+u.model+", "+nf2.format(u.kwh)+" kWh) × "+nf0.format(n)+" = "+usd(r.sat*n)); }
-    paylas(["CATALESS Teklif",...L,"Toplam: "+usd(top)+" + %"+nf0.format(kdv)+" KDV = "+usd(top*(1+kdv/100)),"Adana teslim, kargo hariç",kur?"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")":""].filter(Boolean).join("\n"),"Teklif"); } });
+  else if(a==="teklif-kopyala") kopyala(teklifMetni(secilenler()),"Teklif metni kopyalandı: özellikler ve satış fiyatları.");
+  else if(a==="teklif") paylas(teklifMetni(secilenler()),"CATALESS Teklif"); });
 async function yukle(){ if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err","Geçersiz link"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Bu link eksik ya da hatalı.</b><br>Bayinizden satış linkini yeniden isteyin.</div></div>`; return; }
   try{ const r=await fetch("data/satici/"+kod+".json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw r.status; S.D=await r.json();
     $("#altBaslik").textContent=S.D.bayi+" · Satış"; document.title="CATALESS · "+S.D.bayi+" satış"; setSync("ok","Fiyat listesi güncel · "+trDate(S.D.guncelleme)); render(); }
