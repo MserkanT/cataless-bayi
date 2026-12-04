@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="assets/ortak.css">
+<script src="assets/paket.js"></script>
 <style>
 .merdiven{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:700px){.merdiven{grid-template-columns:1fr 1fr}.adim:nth-child(3){border-left:0;padding-left:0}}
@@ -21,7 +22,7 @@
     <div class="brand"><img src="assets/logo.png" alt="CATALESS Energy Storage Systems"><small id="altBaslik">Satış · Fiyat Listesi</small></div>
     <div class="sync" id="sync"><span class="dot"></span><span id="syncText">Fiyatlar yükleniyor…</span></div>
   </div></div>
-  <div class="tabbar"><div class="wrap"><nav class="tabs" aria-label="Bölüm"><a aria-current="page">Ürünler ve fiyatlar</a></nav></div></div>
+  <div class="tabbar"><div class="wrap"><nav class="tabs" aria-label="Bölüm" id="tabs"></nav></div></div>
 </header>
 <main class="wrap" id="app"><div class="panel"><div class="empty"><b>Fiyat listesi yükleniyor.</b></div></div></main>
 <div class="toast" id="toast" hidden></div>
@@ -52,7 +53,11 @@ function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>
 function hesap(u){ const rk=S.rKar[u.id]!=null?+S.rKar[u.id]:(S.kar==null?0:+S.kar); const sat=u.taban*(1+rk/100); return {alis:u.taban, rk, sat, kar:sat-u.taban, kdvli:sat*(1+(+S.kdv||0)/100)}; }
 
 function render(){
-  const D=S.D; if(!D) return; const kur=+S.kur||0, kdv=+S.kdv||0;
+  const D=S.D; if(!D) return; const kur=+S.kur||0, kdv=+S.kdv||0, paketGor=location.hash==="#paket"&&D.paket;
+  $("#tabs").innerHTML=`<a href="#urunler"${paketGor?"":' aria-current="page"'}><span class="n">1</span>Standart ürünler</a>${D.paket?`<a href="#paket"${paketGor?' aria-current="page"':""}><span class="n">2</span>Özel paket</a>`:""}`;
+  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Özel paket</h1><p class="lead">Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; alış fiyatınız ve kârınızla müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
+    Paket($("#paketAlan"),{veri:D.paket, anahtar:"satici-"+kod, toast,
+      basamaklar:f=>({alis:f, adimlar:[{l:"Alış fiyatınız",v:f,s:"KDV hariç · Adana teslim, kargo hariç",cls:"alis"}]})}); return; }
   const gruplar=[]; for(const u of D.urunler){ let g=gruplar.find(x=>x.k===u.grup); if(!g){ g={k:u.grup,u:[]}; gruplar.push(g); } g.u.push(u); }
   let tA=0,tS=0,tK=0,n=0; const sec=[];
   const bolum=gruplar.map(g=>{ const secili=g.u.filter(u=>S.sepet[u.id]!=null);
@@ -117,6 +122,7 @@ async function yukle(){ if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err","Geçersiz
   try{ const r=await fetch("data/satici/"+kod+".json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw r.status; S.D=await r.json();
     $("#altBaslik").textContent=S.D.bayi+" · Satış"; document.title="CATALESS · "+S.D.bayi+" satış"; setSync("ok","Fiyat listesi güncel · "+trDate(S.D.guncelleme)); render(); }
   catch(err){ setSync("err","Liste yüklenemedi"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${err===404?"Bu link için fiyat listesi bulunamadı.":"Fiyat listesi yüklenemedi."}</b><br>${err===404?"Bayinizden güncel satış linkini isteyin.":"İnternet bağlantısını kontrol edip sayfayı yenileyin."}</div></div>`; } }
+addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
 yukle();
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 }

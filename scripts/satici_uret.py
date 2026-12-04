@@ -8,7 +8,7 @@ Satıcı dosyasında maliyet ve anlaşılan fiyat YOKTUR; yalnız satıcıya tab
   taban     = anlaşılan × (1 + minKar[sektör])"""
 import json, os, glob
 R = os.path.join(os.path.dirname(__file__), "..", "data")
-S = json.load(open(f"{R}/standart.json")); B = json.load(open(f"{R}/bayiler.json")); P = json.load(open(f"{R}/spek.json"))
+F = json.load(open(f"{R}/fiyatlar.json")); S = json.load(open(f"{R}/standart.json")); B = json.load(open(f"{R}/bayiler.json")); P = json.load(open(f"{R}/spek.json"))
 os.makedirs(f"{R}/satici", exist_ok=True)
 gecerli = set()
 for b in B["bayiler"]:
@@ -20,7 +20,14 @@ for b in B["bayiler"]:
         urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} |
                        {"model": sp.get("code") or u.get("model"), "taban": taban,
                         "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en") if k in sp}})
-    out = {"bayi": b["ad"], "guncelleme": b.get("guncelleme") or B.get("guncelleme"), "surum": S["surum"], "urunler": urunler}
+    # Özel paket: her aile için birim değerler × (1 + sektör oranı) × (1 + min. kâr); maliyet ve oranlar dosyada yok
+    AILE = {"FORKLIFT": "FORKLIFT", "TRANSPALET": "TRANSPALET", "MANLIFT": "MANLIFT / TEMİZLİK", "ESS": "ESS", "E-BIKE": "E-BIKE", "TÜMÜ": "MANLIFT / TEMİZLİK"}
+    fiyat = {}
+    for a, v in F["aileler"].items():
+        g = AILE.get(a, "MANLIFT / TEMİZLİK"); k = (1 + b["oran"].get(g, 0)) * (1 + b.get("minKar", {}).get(g, 0))
+        fiyat[a] = {x: round(y * k, 4) for x, y in v.items()} | {"hucre": {h["kod"]: round(h["b"] * k, 4) for h in F["hucreler"]}}
+    paket = {"sistemBolen": F["sistemBolen"], "hucreler": [{x: h[x] for x in ("kod", "ad", "kimya", "tip", "v", "ah", "max", "min")} for h in F["hucreler"]], "fiyat": fiyat}
+    out = {"bayi": b["ad"], "paket": paket, "guncelleme": b.get("guncelleme") or B.get("guncelleme"), "surum": S["surum"], "urunler": urunler}
     json.dump(out, open(f"{R}/satici/{b['kod']}.json", "w"), ensure_ascii=False, indent=1); gecerli.add(b["kod"] + ".json")
     print(f"{b['ad']}: satici.html?k={b['kod']}  ({len(urunler)} ürün)")
 for f in glob.glob(f"{R}/satici/*.json"):

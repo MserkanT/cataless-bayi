@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="assets/ortak.css">
+<script src="assets/paket.js"></script>
 <style>
 .bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
 .bilgi>div{background:var(--surface);padding:10px 14px}
@@ -31,7 +32,7 @@ table.t .inp.w60{width:70px}
     <div class="brand"><img src="assets/logo.png" alt="CATALESS Energy Storage Systems"><small>Bayi · Anlaşma Listesi</small></div>
     <div class="sync" id="sync"><span class="dot"></span><span id="syncText">Liste yükleniyor…</span></div>
   </div></div>
-  <div class="tabbar"><div class="wrap"><nav class="tabs" aria-label="Bölüm"><a aria-current="page" id="tabAd">Anlaşma listesi</a></nav></div></div>
+  <div class="tabbar"><div class="wrap"><nav class="tabs" aria-label="Bölüm" id="tabs"><a aria-current="page">Anlaşma listesi</a></nav></div></div>
 </header>
 <main class="wrap" id="app"><div class="panel"><div class="empty"><b>Anlaşma listesi yükleniyor.</b></div></div></main>
 <div class="toast" id="toast" hidden></div>
@@ -51,7 +52,7 @@ const setSync=(c,t)=>{ $("#sync").className="sync "+c; $("#syncText").textConten
 const SEKTOR={"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Manlift / Temizlik","ESS":"Enerji Depolama (ESS)","E-BIKE":"E-Bike / Hafif Mobilite"};
 const SIRA=Object.keys(SEKTOR);
 const bid=new URLSearchParams(location.search).get("b");
-const S={STD:null,BAY:null,SPEK:{},duzen:false};
+const S={STD:null,BAY:null,SPEK:{},FIY:null,duzen:false};
 const TK="cataless-anlasma-taslak-"+bid;
 let taslak=ls.get(TK,null);
 
@@ -64,12 +65,22 @@ const saticiLink=b=>new URL("satici.html?k="+encodeURIComponent(b.kod),location.
 function render(){
   if(!S.STD||!S.BAY) return;
   const b=bayi();
-  if(!b){ $("#tabAd").textContent="Bayiler";
+  if(!b){ $("#tabs").innerHTML=`<a aria-current="page">Bayiler</a>`;
     $("#app").innerHTML=`<h1 class="view">Bayi anlaşmaları</h1><p class="lead">Cataless'in bayileriyle anlaştığı fiyat listeleri. Bir bayi seçin.</p>
     ${bid?`<div class="banner warn">“${esc(bid)}” adında bir bayi kaydı bulunamadı.</div>`:""}
     <div class="bayiler">${S.BAY.bayiler.map(x=>`<a class="bkart" href="?b=${encodeURIComponent(x.id)}"><b>${esc(x.ad)}</b><span class="note">${x.sorumlu?"Sorumlu: "+esc(x.sorumlu)+" · ":""}Güncelleme ${trDate(x.guncelleme)}</span></a>`).join("")}</div>`; return; }
-  document.title="CATALESS · "+b.ad+" anlaşma listesi"; $("#tabAd").textContent=b.ad;
+  document.title="CATALESS · "+b.ad+" anlaşma listesi";
+  const paketGor=location.hash==="#paket";
+  $("#tabs").innerHTML=`<a href="#liste"${paketGor?"":' aria-current="page"'}><span class="n">1</span>Anlaşma listesi</a><a href="#paket"${paketGor?' aria-current="page"':""}><span class="n">2</span>Özel paket</a>`;
   const a=aktif(b), D=S.duzen;
+  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Özel paket</h1><p class="lead">${esc(b.ad)} için özel batarya paketi. Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; Cataless maliyeti, ${esc(b.ad)} alış fiyatı ve müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
+    if(!S.FIY){ $("#paketAlan").innerHTML=`<div class="panel"><div class="empty">Paket fiyatları yüklenemedi.</div></div>`; return; }
+    const F=S.FIY, veri={sistemBolen:F.sistemBolen, hucreler:F.hucreler, fiyat:{}};
+    for(const [k,v] of Object.entries(F.aileler)){ veri.fiyat[k]={...v, hucre:Object.fromEntries(F.hucreler.map(h=>[h.kod,h.b]))}; }
+    Paket($("#paketAlan"),{veri, anahtar:"anlasma-"+b.id, toast, karBaslik:b.ad+" kârı", karEtiketi:b.ad+" kârı",
+      basamaklar:(f,aile)=>{ const g=Paket.SEKTOR_AILE[aile]||"MANLIFT / TEMİZLİK", o=+a.oran[g]||0, alis=f*(1+o);
+        return {alis, adimlar:[{l:"Cataless maliyeti",v:f,s:"Adana teslim, kargo hariç",cls:"mal"},{l:b.ad+" alış fiyatı",v:alis,s:"maliyet + %"+nf1.format(o*100)+" ("+esc(SEKTOR[g])+" oranı)",cls:"alis"}]}; }});
+    return; }
   const oranSatir=SIRA.map(g=>`<tr><td><b>${esc(SEKTOR[g])}</b></td>
     <td class="num">${D?`<input class="inp w60" id="o-${g}" data-oran="${esc(g)}" inputmode="decimal" value="${fin((+a.oran[g]||0)*100)}"> %`:`<b>${pc(+a.oran[g]||0)}</b>`}</td>
     <td class="num">${D?`<input class="inp w60" id="m-${g}" data-min="${esc(g)}" inputmode="decimal" value="${fin((+a.minKar[g]||0)*100)}"> %`:pc(+a.minKar[g]||0)}</td></tr>`).join("");
@@ -117,9 +128,10 @@ app.addEventListener("click",async e=>{ const btn=e.target.closest("[data-act]")
       for(const u of U){ const r=satir(u,ak); L.push("• "+u.ad+" ("+kodu(u)+"): "+usd(r.anl)); } }
     kopya(L.join("\n"),"Anlaşma listesi kopyalandı."); } });
 async function yukle(){ try{ const g=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
-    const [a,b,c]=await Promise.all([g("data/standart.json"),g("data/bayiler.json"),g("data/spek.json").catch(()=>({}))]);
-    S.STD=a; S.BAY=b; S.SPEK=c; setSync("ok","Liste güncel · "+trDate(b.guncelleme)); render(); }
+    const [a,b,c,f]=await Promise.all([g("data/standart.json"),g("data/bayiler.json"),g("data/spek.json").catch(()=>({})),g("data/fiyatlar.json").catch(()=>null)]);
+    S.STD=a; S.BAY=b; S.SPEK=c; S.FIY=f; setSync("ok","Liste güncel · "+trDate(b.guncelleme)); render(); }
   catch(_){ setSync("err","Liste yüklenemedi"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Liste yüklenemedi.</b><br>İnternet bağlantısını kontrol edip sayfayı yenileyin.</div></div>`; } }
+addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
 yukle();
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 }
