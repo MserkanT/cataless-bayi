@@ -1,3 +1,22 @@
-# CATALESS Bayi Fiyat Konfigüratörü
+# CATALESS Bayi
 
-Bayilere verilen fiyat konfigüratörü. Fiyat listesi: `data/fiyatlar.json` (merkezden güncellenir).
+Yayın: https://mserkant.github.io/cataless-bayi/
+
+| Sayfa | Kim için | Ne gösterir |
+|---|---|---|
+| `anlasma.html?b=<bayi id>` | Cataless + bayi sorumlusu | Cataless maliyeti, sektör oranları, özel fiyatlar, anlaşılan fiyat, satıcıya taban fiyat |
+| `satici.html?k=<satıcı kodu>` | Bayinin satış elemanları | Yalnız taban fiyat (alış) + kendi kârı; maliyet ve anlaşılan fiyat yok |
+| `index.html` | Eski bayi konfigüratörü | Standart ürünler, özel paket |
+
+## Veri
+- `data/standart.json` — `b` = bayinin gördüğü Cataless maliyeti = gerçek maliyet × 1,05
+- `data/bayiler.json` — bayi başına `oran` (sektör), `istisna` (ürün id → $), `minKar` (sektör), `kod` (satıcı linki)
+- `data/spek.json` — teknik özellikler
+- `data/satici/<kod>.json` — **üretilir**: `python3 scripts/satici_uret.py`
+
+## Bayi anlaşması güncelleme
+1. `data/bayiler.json` içinde bayiyi düzenle (anlaşma sayfasındaki “Değişiklikleri kopyala” metnindeki veri satırı doğrudan kullanılabilir), `guncelleme` tarihini değiştir.
+2. `python3 scripts/satici_uret.py`
+3. Commit + push (≈1 dk sonra yayında).
+
+Yeni bayi: `id` (kısa, Türkçe karaktersiz), `kod` (tahmin edilemeyen, ör. `bayiadi-` + 6 rastgele karakter).

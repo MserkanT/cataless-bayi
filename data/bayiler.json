@@ -1,0 +1,28 @@
+{
+ "guncelleme": "2026-12-04",
+ "bayiler": [
+  {
+   "id": "ornek",
+   "kod": "ornek-7k2q9x",
+   "ad": "Örnek Bayi",
+   "sorumlu": "",
+   "not": "Örnek kayıt: gerçek bayi bilgileriyle değiştirilecek.",
+   "guncelleme": "2026-12-04",
+   "oran": {
+    "FORKLIFT": 0.16,
+    "TRANSPALET": 0.16,
+    "MANLIFT / TEMİZLİK": 0.16,
+    "ESS": 0.16,
+    "E-BIKE": 0.16
+   },
+   "istisna": {},
+   "minKar": {
+    "FORKLIFT": 0.1,
+    "TRANSPALET": 0.1,
+    "MANLIFT / TEMİZLİK": 0.1,
+    "ESS": 0.1,
+    "E-BIKE": 0.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CATALESS Satış Fiyat Listesi</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cataless Satış">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="assets/ortak.css">
+<style>
+.merdiven{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.merdiven{grid-template-columns:1fr 1fr}.adim:nth-child(3){border-left:0;padding-left:0}}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap"><div class="row1">
+    <div class="brand"><img src="assets/logo.png" alt="CATALESS Energy Storage Systems"><small id="altBaslik">Satış · Fiyat Listesi</small></div>
+    <div class="sync" id="sync"><span class="dot"></span><span id="syncText">Fiyatlar yükleniyor…</span></div>
+  </div></div>
+  <div class="tabbar"><div class="wrap"><nav class="tabs" aria-label="Bölüm"><a aria-current="page">Ürünler ve fiyatlar</a></nav></div></div>
+</header>
+<main class="wrap" id="app"><div class="panel"><div class="empty"><b>Fiyat listesi yükleniyor.</b></div></div></main>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+"use strict";
+const $=q=>document.querySelector(q);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf2=new Intl.NumberFormat("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}), nf1=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2}), nf0=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0});
+const usd=v=>v==null||!isFinite(v)?"–":nf2.format(v)+" $", tl=v=>v==null||!isFinite(v)?"–":nf2.format(v)+" ₺";
+const num=x=>{ if(x==null) return null; x=String(x).trim().replace(/\s|%|\$/g,""); if(!x) return null; if(x.includes(",")) x=x.replace(/\./g,"").replace(",","."); else if(/^\d{1,3}(\.\d{3})+$/.test(x)) x=x.replace(/\./g,""); const n=Number(x); return isNaN(n)?null:n; };
+const fin=v=>v==null||v===""?"":String(+(+v).toFixed(6)).replace(".",",");
+const trDate=s=>{ if(!s) return "–"; const [y,m,d]=String(s).slice(0,10).split("-"); return d+"."+m+"."+y; };
+let toastT; const toast=m=>{ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3200); };
+const setSync=(c,t)=>{ $("#sync").className="sync "+c; $("#syncText").textContent=t; };
+const SEKTOR={"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Manlift / Temizlik","ESS":"Enerji Depolama (ESS)","E-BIKE":"E-Bike / Hafif Mobilite"};
+const kod=new URLSearchParams(location.search).get("k")||"";
+const P="cataless-satici-"+kod+"-";
+const ls={ get(k,d){ try{ const v=localStorage.getItem(P+k); return v==null?d:JSON.parse(v); }catch(_){ return d; } }, set(k,v){ try{ localStorage.setItem(P+k,JSON.stringify(v)); }catch(_){} } };
+const S={D:null, sepet:ls.get("sepet",{}), kar:ls.get("kar",null), rKar:ls.get("rkar",{}), kdv:ls.get("kdv",20), kur:ls.get("kur",null), dil:ls.get("dil","tr")};
+
+function ozellik(u){ const nmc=/21700|18650|NMC/i.test(u.hucre||""), sp=u.spek||{};
+  return {kim:nmc?"Li-ion NMC":"LiFePO₄ (LFP)", hucre:(u.hucre||"–")+" · "+(nmc?"Silindirik":"Prizmatik"), adet:u.hucreAdet?nf0.format(u.hucreAdet)+" adet":"–",
+    vnom:sp.v_nom?sp.v_nom+" V":(u.V||"–"), cfg:sp.config||"–", vs:sp.v_charge?sp.v_charge+" V":"–", vk:sp.v_cutoff?sp.v_cutoff+" V":"–", Ah:u.Ah||"–", kwh:nf2.format(u.kwh)+" kWh"}; }
+function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>{ const L=b.split("\n"), h=L.shift(), it=[];
+    for(const l of L){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
+    return `<div class="sb"><h4>${esc(h)}</h4><ul>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<li><span>${esc(i.slice(0,k))}</span><b>${esc(i.slice(k+1).trim())}</b></li>`:`<li class="tam">${esc(i)}</li>`; }).join("")}</ul></div>`; }).join(""); }
+function hesap(u){ const rk=S.rKar[u.id]!=null?+S.rKar[u.id]:(S.kar==null?0:+S.kar); const sat=u.taban*(1+rk/100); return {alis:u.taban, rk, sat, kar:sat-u.taban, kdvli:sat*(1+(+S.kdv||0)/100)}; }
+
+function render(){
+  const D=S.D; if(!D) return; const kur=+S.kur||0, kdv=+S.kdv||0;
+  const gruplar=[]; for(const u of D.urunler){ let g=gruplar.find(x=>x.k===u.grup); if(!g){ g={k:u.grup,u:[]}; gruplar.push(g); } g.u.push(u); }
+  let tA=0,tS=0,tK=0,n=0; const sec=[];
+  const bolum=gruplar.map(g=>{ const secili=g.u.filter(u=>S.sepet[u.id]!=null);
+    const kart=g.u.map(u=>{ const on=S.sepet[u.id]!=null, r=hesap(u);
+      return `<button type="button" class="pcard" data-sec="${esc(u.id)}" aria-pressed="${on}"><span class="tik">✓</span><span class="pt">${esc(u.ad)}</span><span class="pm">${esc(u.model)}</span>
+        <span class="ps"><span>${esc(u.V||"")}</span>${u.Ah?`<span>${esc(u.Ah)}</span>`:""}<span>${nf2.format(u.kwh)} kWh</span></span>
+        <span class="pf"><span>Satış fiyatınız</span><b>${usd(r.sat)}</b></span></button>`; }).join("");
+    const det=secili.map(u=>{ const o=ozellik(u), r=hesap(u), a=Math.max(1,+S.sepet[u.id]||1); tA+=r.alis*a; tS+=r.sat*a; tK+=u.kwh*a; n+=a; sec.push([u,a,r]);
+      const sp=u.spek||{}, metin=S.dil==="en"?sp.spec_en:sp.spec_tr;
+      return `<div class="dk"><div class="dh"><div class="grow"><h3>${esc(u.ad)}</h3><div class="note">${esc(SEKTOR[g.k]||g.k)} · ${esc(u.model)}</div></div><button class="btn sm" data-sec="${esc(u.id)}">Seçimden çıkar</button></div>
+        <dl class="oz"><div><dt>Nominal gerilim</dt><dd>${esc(o.vnom)}</dd></div><div><dt>Kapasite</dt><dd>${esc(o.Ah)}</dd></div><div><dt>Enerji</dt><dd>${esc(o.kwh)}</dd></div><div><dt>Konfigürasyon</dt><dd>${esc(o.cfg)}</dd></div>
+          <div><dt>Şarj / kesme gerilimi</dt><dd>${esc(o.vs)} / ${esc(o.vk)}</dd></div><div><dt>Kimya</dt><dd>${esc(o.kim)}</dd></div><div><dt>Hücre</dt><dd>${esc(o.hucre)}</dd></div><div><dt>Hücre sayısı</dt><dd>${esc(o.adet)}</dd></div></dl>
+        ${metin?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${S.dil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${S.dil==="en"}">EN</button></span><button type="button" class="btn sm" data-spkop="${esc(u.id)}">Kopyala</button></summary><div class="spek">${spekHtml(metin)}</div></details>`:""}
+        <div class="merdiven">
+          <div class="adim alis"><div class="l">Alış fiyatınız</div><div class="v">${usd(r.alis)}</div><div class="s">KDV hariç · Adana teslim, kargo hariç${kur?"<br>"+tl(r.alis*kur):""}</div></div>
+          <div class="adim sat"><div class="l">Satış fiyatınız</div><div class="v">${usd(r.sat)}</div><div class="s">KDV hariç · kârınız %${nf1.format(r.rk)} = ${usd(r.kar)}${kur?"<br>"+tl(r.sat*kur):""}</div></div>
+          <div class="adim"><div class="l">KDV dahil</div><div class="v">${usd(r.kdvli)}</div><div class="s">%${nf0.format(kdv)} KDV${kur?"<br>"+tl(r.kdvli*kur):""}</div></div>
+        </div>
+        <div class="girdi">
+          <label for="rk-${esc(u.id)}">Kârınız (%)<input class="inp" id="rk-${esc(u.id)}" data-rkar="${esc(u.id)}" inputmode="decimal" placeholder="genel: ${S.kar==null?"0":esc(fin(S.kar))}" value="${S.rKar[u.id]!=null?fin(S.rKar[u.id]):""}"></label>
+          <label for="ad-${esc(u.id)}">Adet<input class="inp" id="ad-${esc(u.id)}" data-adet="${esc(u.id)}" inputmode="numeric" value="${fin(a)}"></label>
+          <label>Tutar (KDV hariç)<span class="tut">${usd(r.sat*a)}</span></label>
+        </div></div>`; }).join("");
+    return `<section class="sektor"><div class="sh"><h2>${esc(SEKTOR[g.k]||g.k)}</h2><span class="note">${g.u.length} ürün${secili.length?" · <b>"+secili.length+" seçili</b>":""}</span></div><div class="kartlar">${kart}</div>${det?`<div class="detay">${det}</div>`:""}</section>`; }).join("");
+  const ozet=n?`<div class="panel ozet"><div class="ph"><h2>Teklif özeti</h2><div class="btns" style="margin-left:auto"><button class="btn primary" data-act="teklif">Teklifi paylaş</button><button class="btn" data-act="temizle">Seçimi temizle</button></div></div>
+    <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">Adet</th><th class="num">Satış (birim)</th><th class="num">Tutar</th></tr></thead><tbody>
+    ${sec.map(([u,a,r])=>`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(SEKTOR[u.grup]||u.grup)} · ${nf2.format(u.kwh)} kWh</div></td><td class="num">${nf0.format(a)}</td><td class="num">${usd(r.sat)}</td><td class="num"><b>${usd(r.sat*a)}</b></td></tr>`).join("")}</tbody></table></div>
+    <div class="pb"><dl class="top"><dt>Alış toplamınız</dt><dd>${usd(tA)}</dd><dt>Kârınız</dt><dd>${usd(tS-tA)}</dd><dt>Satış toplamı (KDV hariç)</dt><dd><b>${usd(tS)}</b></dd><dt>KDV %${nf0.format(kdv)}</dt><dd>${usd(tS*kdv/100)}</dd>
+      <dt><b>Müşteriye toplam (KDV dahil)</b></dt><dd class="b">${usd(tS*(1+kdv/100))}</dd>${kur?`<dt>TL karşılığı (KDV dahil)</dt><dd>${tl(tS*(1+kdv/100)*kur)}</dd>`:""}
+      <dt class="note" style="grid-column:1/-1">${nf0.format(n)} adet · ${nf2.format(tK)} kWh · Adana teslim, kargo hariç</dt></dl></div></div>`:"";
+  $("#app").innerHTML=`<h1 class="view">Ürünler ve fiyatlar</h1>
+  <p class="lead">${esc(D.bayi)} satış fiyat listesi. Ürüne dokunarak seçin; özellikleri ve fiyatı altında açılır. Alış fiyatınızın üzerine kârınızı ekleyin. Tutarlar USD, <b>Adana fabrika teslim, kargo hariç</b>.</p>
+  <div class="panel"><div class="ph"><h2>Hesap ayarları</h2><div class="btns" style="margin-left:auto"><button class="btn" data-act="liste">Fiyat listesini paylaş</button></div></div><div class="pb ayarlar">
+    <label for="g-kar">Kârınız (%)<input class="inp" id="g-kar" data-g="kar" inputmode="decimal" placeholder="ör. 15" value="${fin(S.kar)}"></label>
+    <label for="g-kdv">KDV (%)<input class="inp" id="g-kdv" data-g="kdv" inputmode="decimal" value="${fin(S.kdv)}"></label>
+    <label for="g-kur">USD / TL kur<input class="inp" id="g-kur" data-g="kur" inputmode="decimal" placeholder="ör. 42,50" value="${fin(S.kur)}"></label>
+  </div></div>${bolum}${ozet}
+  <p class="note" style="margin-top:14px">Fiyat listesi: ${esc(D.bayi)} · ${trDate(D.guncelleme)}. Girdiğiniz kâr oranları yalnızca bu cihazda saklanır.</p>`;
+}
+const app=$("#app");
+app.addEventListener("input",e=>{ const t=e.target, v=num(t.value), act=document.activeElement, id=act&&act.id, ss=act&&act.selectionStart;
+  if(t.dataset.g){ const k=t.dataset.g; S[k]=k==="kdv"?(v??0):v; ls.set(k,S[k]); }
+  else if(t.dataset.rkar){ if(v!=null) S.rKar[t.dataset.rkar]=v; else delete S.rKar[t.dataset.rkar]; ls.set("rkar",S.rKar); }
+  else if(t.dataset.adet){ S.sepet[t.dataset.adet]=v>0?Math.round(v):1; ls.set("sepet",S.sepet); } else return;
+  render(); const el=id&&document.getElementById(id); if(el){ el.focus({preventScroll:true}); try{ el.setSelectionRange(ss,ss); }catch(_){} } });
+const paylas=async(t,baslik)=>{ let ok=false; try{ if(navigator.share){ await navigator.share({title:baslik,text:t}); ok=true; } }catch(err){ if(err&&err.name==="AbortError") ok=true; }
+  if(!ok){ try{ await navigator.clipboard.writeText(t); toast("Panoya kopyalandı."); }catch(_){ toast("Paylaşılamadı."); } } };
+app.addEventListener("click",async e=>{
+  const d=e.target.closest("[data-dil]"); if(d){ e.preventDefault(); S.dil=d.dataset.dil; ls.set("dil",S.dil); render(); return; }
+  const k=e.target.closest("[data-spkop]"); if(k){ e.preventDefault(); const u=S.D.urunler.find(x=>x.id===k.dataset.spkop); const sp=u&&u.spek||{};
+    try{ await navigator.clipboard.writeText(u.ad+" ("+u.model+")\n\n"+(S.dil==="en"?sp.spec_en:sp.spec_tr)); toast("Teknik özellikler kopyalandı."); }catch(_){ toast("Kopyalanamadı."); } return; }
+  const s=e.target.closest("[data-sec]"); if(s){ const id=s.dataset.sec; if(S.sepet[id]!=null) delete S.sepet[id]; else S.sepet[id]=1; ls.set("sepet",S.sepet); render(); return; }
+  const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act, kdv=+S.kdv||0, kur=+S.kur||0;
+  if(a==="temizle"){ S.sepet={}; ls.set("sepet",S.sepet); render(); }
+  else if(a==="liste"){ let g=null; const L=["CATALESS FİYAT LİSTESİ — USD, KDV hariç (%"+nf0.format(kdv)+" KDV eklenir), Adana teslim, kargo hariç"];
+    for(const u of S.D.urunler){ const r=hesap(u); if(u.grup!==g){ g=u.grup; L.push("",SEKTOR[g]||g); } L.push("• "+u.ad+" ("+[u.V,u.Ah,nf2.format(u.kwh)+" kWh"].filter(Boolean).join(", ")+"): "+usd(r.sat)+(kur?" / "+tl(r.sat*kur):"")); }
+    paylas(L.join("\n"),"Fiyat listesi"); }
+  else if(a==="teklif"){ let top=0; const L=[];
+    for(const u of S.D.urunler){ if(S.sepet[u.id]==null) continue; const r=hesap(u), n=Math.max(1,+S.sepet[u.id]||1); top+=r.sat*n; L.push("• "+u.ad+" ("+u.model+", "+nf2.format(u.kwh)+" kWh) × "+nf0.format(n)+" = "+usd(r.sat*n)); }
+    paylas(["CATALESS Teklif",...L,"Toplam: "+usd(top)+" + %"+nf0.format(kdv)+" KDV = "+usd(top*(1+kdv/100)),"Adana teslim, kargo hariç",kur?"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")":""].filter(Boolean).join("\n"),"Teklif"); } });
+async function yukle(){ if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err","Geçersiz link"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Bu link eksik ya da hatalı.</b><br>Bayinizden satış linkini yeniden isteyin.</div></div>`; return; }
+  try{ const r=await fetch("data/satici/"+kod+".json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw r.status; S.D=await r.json();
+    $("#altBaslik").textContent=S.D.bayi+" · Satış"; document.title="CATALESS · "+S.D.bayi+" satış"; setSync("ok","Fiyat listesi güncel · "+trDate(S.D.guncelleme)); render(); }
+  catch(err){ setSync("err","Liste yüklenemedi"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${err===404?"Bu link için fiyat listesi bulunamadı.":"Fiyat listesi yüklenemedi."}</b><br>${err===404?"Bayinizden güncel satış linkini isteyin.":"İnternet bağlantısını kontrol edip sayfayı yenileyin."}</div></div>`; } }
+yukle();
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
+}
+</script>
+</body></html>

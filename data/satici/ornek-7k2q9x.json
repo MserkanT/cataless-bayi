@@ -1,0 +1,427 @@
+{
+ "bayi": "Örnek Bayi",
+ "guncelleme": "2026-12-04",
+ "surum": "2026-12-04.4",
+ "urunler": [
+  {
+   "id": "p01",
+   "ad": "48V 420Ah",
+   "grup": "FORKLIFT",
+   "kwh": 21.504,
+   "V": "48 V",
+   "Ah": "420 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 64,
+   "model": "CL48FR420",
+   "taban": 6424.08,
+   "spek": {
+    "config": "16S4P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 420 Ah\n• Nominal enerji: 21,5 kWh\n• Sürekli / tepe deşarj akımı: 300 A / 600 A (3 sn)\n• Sürekli şarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Haberleşme: Bluetooth; CANBUS / RS485 opsiyonel\n• Kritik gerilim uyarısı, izolasyon kontrol kartı\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)\n• Ortalama kullanım ömrü: 15 yıl\n• Garanti: 7 yıl",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 420 Ah\n• Nominal energy: 21.5 kWh\n• Continuous / peak discharge current: 300 A / 600 A (3 s)\n• Continuous charge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Communication: Bluetooth; CANBUS / RS485 optional\n• Critical voltage warning, insulation monitoring board\n• Display: UDAN display\n• Power connector: REMA DIN 320A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)\n• Average service life: 15 years\n• Warranty: 7 years"
+   }
+  },
+  {
+   "id": "p02",
+   "ad": "48V 608Ah",
+   "grup": "FORKLIFT",
+   "kwh": 31.13,
+   "V": "48 V",
+   "Ah": "608 Ah",
+   "hucre": "EVE LF304",
+   "hucreAdet": 32,
+   "model": "CL48FR608",
+   "taban": 7132.61,
+   "spek": {
+    "config": "16S2P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 608 Ah\n• Nominal enerji: 31,1 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 608 Ah\n• Nominal energy: 31.1 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: UDAN display\n• Power connector: REMA DIN 320A"
+   }
+  },
+  {
+   "id": "p03",
+   "ad": "80V 420Ah",
+   "grup": "FORKLIFT",
+   "kwh": 33.6,
+   "V": "80 V",
+   "Ah": "420 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 100,
+   "model": "CL80FR420",
+   "taban": 9251.24,
+   "spek": {
+    "config": "25S4P",
+    "v_nom": "80",
+    "v_charge": "90",
+    "v_cutoff": "70",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 80 V (25S)\n• Maks. şarj gerilimi: 90 V\n• Min. deşarj gerilimi: 70 V\n• Nominal kapasite: 420 Ah\n• Nominal enerji: 33,6 kWh\n• Sürekli / tepe deşarj akımı: 300 A / 600 A (3 sn)\n• Sürekli şarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Haberleşme: Bluetooth; CANBUS / RS485 opsiyonel\n• Kritik gerilim uyarısı, izolasyon kontrol kartı\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)\n• Ortalama kullanım ömrü: 15 yıl\n• Garanti: 7 yıl",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 80 V (25S)\n• Max. charge voltage: 90 V\n• Min. discharge voltage: 70 V\n• Nominal capacity: 420 Ah\n• Nominal energy: 33.6 kWh\n• Continuous / peak discharge current: 300 A / 600 A (3 s)\n• Continuous charge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Communication: Bluetooth; CANBUS / RS485 optional\n• Critical voltage warning, insulation monitoring board\n• Display: UDAN display\n• Power connector: REMA DIN 320A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)\n• Average service life: 15 years\n• Warranty: 7 years"
+   }
+  },
+  {
+   "id": "p04",
+   "ad": "80V 608Ah",
+   "grup": "FORKLIFT",
+   "kwh": 48.64,
+   "V": "80 V",
+   "Ah": "608 Ah",
+   "hucre": "EVE LF304",
+   "hucreAdet": 50,
+   "model": "CL80FR608",
+   "taban": 10336.72,
+   "spek": {
+    "config": "25S2P",
+    "v_nom": "80",
+    "v_charge": "90",
+    "v_cutoff": "70",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 80 V (25S)\n• Maks. şarj gerilimi: 90 V\n• Min. deşarj gerilimi: 70 V\n• Nominal kapasite: 608 Ah\n• Nominal enerji: 48,6 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 80 V (25S)\n• Max. charge voltage: 90 V\n• Min. discharge voltage: 70 V\n• Nominal capacity: 608 Ah\n• Nominal energy: 48.6 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: UDAN display\n• Power connector: REMA DIN 320A"
+   }
+  },
+  {
+   "id": "p21",
+   "ad": "80V 304Ah",
+   "grup": "FORKLIFT",
+   "kwh": 24.32,
+   "V": "80 V",
+   "Ah": "304 Ah",
+   "hucre": "EVE LF304",
+   "hucreAdet": 25,
+   "model": "CL80FR304",
+   "taban": 7483.78,
+   "spek": {
+    "config": "25S1P",
+    "v_nom": "80",
+    "v_charge": "90",
+    "v_cutoff": "70",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 80 V (25S)\n• Maks. şarj gerilimi: 90 V\n• Min. deşarj gerilimi: 70 V\n• Nominal kapasite: 304 Ah\n• Nominal enerji: 24,3 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 80 V (25S)\n• Max. charge voltage: 90 V\n• Min. discharge voltage: 70 V\n• Nominal capacity: 304 Ah\n• Nominal energy: 24.3 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: UDAN display\n• Power connector: REMA DIN 320A"
+   }
+  },
+  {
+   "id": "p05",
+   "ad": "24V 105Ah",
+   "grup": "TRANSPALET",
+   "kwh": 2.688,
+   "V": "24 V",
+   "Ah": "105 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 8,
+   "model": "CL24TR105",
+   "taban": 1041.43,
+   "spek": {
+    "config": "8S1P",
+    "v_nom": "25,6",
+    "v_charge": "28,8",
+    "v_cutoff": "22,4",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 105 Ah\n• Nominal enerji: 2,69 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: REMA 80A\n• Pakete dahil: 24V 50A şarj cihazı\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 105 Ah\n• Nominal energy: 2.69 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: REMA 80A\n• Included: 24V 50A charger\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+   }
+  },
+  {
+   "id": "p06",
+   "ad": "24V 210Ah",
+   "grup": "TRANSPALET",
+   "kwh": 5.376,
+   "V": "24 V",
+   "Ah": "210 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 16,
+   "model": "CL24TR210",
+   "taban": 1415.87,
+   "spek": {
+    "config": "8S2P",
+    "v_nom": "25,6",
+    "v_charge": "28,8",
+    "v_cutoff": "22,4",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 5,38 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: REMA 80A\n• Pakete dahil: 24V 50A şarj cihazı\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 5.38 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: REMA 80A\n• Included: 24V 50A charger\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+   }
+  },
+  {
+   "id": "p07",
+   "ad": "Eklemli Manlift 24V 72Ah (T15)",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 1.843,
+   "V": "24 V",
+   "Ah": "72 Ah",
+   "hucre": "CALB 72AH",
+   "hucreAdet": 8,
+   "model": "CL24EM72-T15",
+   "taban": 395.32,
+   "spek": {
+    "config": "8S1P",
+    "v_nom": "25,6",
+    "v_charge": "28,8",
+    "v_cutoff": "22,4",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A"
+   }
+  },
+  {
+   "id": "p08",
+   "ad": "Eklemli Manlift 24V 105Ah (T16)",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 2.688,
+   "V": "24 V",
+   "Ah": "105 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 8,
+   "model": "CL24EM105-T16",
+   "taban": 538.13,
+   "spek": {
+    "config": "8S1P",
+    "v_nom": "25,6",
+    "v_charge": "28,8",
+    "v_cutoff": "22,4",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 105 Ah\n• Nominal enerji: 2,69 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 105 Ah\n• Nominal energy: 2.69 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+   }
+  },
+  {
+   "id": "p09",
+   "ad": "Eklemli Manlift 24V 210Ah (T17)",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 5.376,
+   "V": "24 V",
+   "Ah": "210 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 16,
+   "model": "CL24EM210-T17",
+   "taban": 988.95,
+   "spek": {
+    "config": "8S2P",
+    "v_nom": "25,6",
+    "v_charge": "28,8",
+    "v_cutoff": "22,4",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 5,38 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 5.38 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: Bolt M6 120A\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+   }
+  },
+  {
+   "id": "p10",
+   "ad": "Eklemli Manlift 48V 105Ah (T17)",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 5.376,
+   "V": "48 V",
+   "Ah": "105 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 16,
+   "model": "CL48EM105-T17",
+   "taban": 985.97,
+   "spek": {
+    "config": "16S1P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 105 Ah\n• Nominal enerji: 5,38 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 105 Ah\n• Nominal energy: 5.38 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: Bolt M6 120A\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+   }
+  },
+  {
+   "id": "p11",
+   "ad": "Eklemli Manlift 48V 210Ah (T18)",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 10.752,
+   "V": "48 V",
+   "Ah": "210 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 32,
+   "model": "CL48EM210-T18",
+   "taban": 1757.54,
+   "spek": {
+    "config": "16S2P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+   }
+  },
+  {
+   "id": "p12",
+   "ad": "48V 315Ah",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 16.128,
+   "V": "48 V",
+   "Ah": "315 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 48,
+   "model": "CL48ML315",
+   "taban": 3432.84,
+   "spek": {
+    "config": "16S3P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 315 Ah\n• Nominal enerji: 16,1 kWh\n• Sürekli / tepe deşarj akımı: 300 A / 600 A (3 sn)\n• Sürekli şarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Haberleşme: Bluetooth; CANBUS / RS485 opsiyonel\n• Kritik gerilim uyarısı, izolasyon kontrol kartı\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)\n• Ortalama kullanım ömrü: 15 yıl\n• Garanti: 7 yıl",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 315 Ah\n• Nominal energy: 16.1 kWh\n• Continuous / peak discharge current: 300 A / 600 A (3 s)\n• Continuous charge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Communication: Bluetooth; CANBUS / RS485 optional\n• Critical voltage warning, insulation monitoring board\n• Display: UDAN display\n• Power connector: REMA DIN 320A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)\n• Average service life: 15 years\n• Warranty: 7 years"
+   }
+  },
+  {
+   "id": "p13",
+   "ad": "48V 420Ah",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 21.504,
+   "V": "48 V",
+   "Ah": "420 Ah",
+   "hucre": "EVE LF105",
+   "hucreAdet": 64,
+   "model": "CL48ML420",
+   "taban": 4233.76,
+   "spek": {
+    "config": "16S4P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 420 Ah\n• Nominal enerji: 21,5 kWh\n• Sürekli / tepe deşarj akımı: 300 A / 600 A (3 sn)\n• Sürekli şarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Haberleşme: Bluetooth; CANBUS / RS485 opsiyonel\n• Kritik gerilim uyarısı, izolasyon kontrol kartı\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)\n• Ortalama kullanım ömrü: 15 yıl\n• Garanti: 7 yıl",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 420 Ah\n• Nominal energy: 21.5 kWh\n• Continuous / peak discharge current: 300 A / 600 A (3 s)\n• Continuous charge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Communication: Bluetooth; CANBUS / RS485 optional\n• Critical voltage warning, insulation monitoring board\n• Display: UDAN display\n• Power connector: REMA DIN 320A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)\n• Average service life: 15 years\n• Warranty: 7 years"
+   }
+  },
+  {
+   "id": "p20",
+   "ad": "24V 304Ah",
+   "grup": "MANLIFT / TEMİZLİK",
+   "kwh": 7.782,
+   "V": "24 V",
+   "Ah": "304 Ah",
+   "hucre": "EVE LF304",
+   "hucreAdet": 8,
+   "model": "CL24ML304",
+   "taban": 1164.19,
+   "spek": {
+    "config": "8S1P",
+    "v_nom": "25,6",
+    "v_charge": "28,8",
+    "v_cutoff": "22,4",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 304 Ah\n• Nominal enerji: 7,78 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 304 Ah\n• Nominal energy: 7.78 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch"
+   }
+  },
+  {
+   "id": "p14",
+   "ad": "5kWh High Voltage",
+   "grup": "ESS",
+   "kwh": 5.12,
+   "V": "HV",
+   "Ah": null,
+   "hucre": "EVE LF100LA",
+   "hucreAdet": 16,
+   "model": "CL48ES100-HV",
+   "taban": 1122.1,
+   "spek": {
+    "config": "16S1P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 100 Ah\n• Nominal enerji: 5,12 kWh\n• Seri bağlanarak yüksek gerilim (HV) sistem oluşturur\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF100LA\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: CN06 120A\n• Pakete dahil: Rack kulakları",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 100 Ah\n• Nominal energy: 5.12 kWh\n• Series-connectable for high-voltage (HV) systems\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF100LA\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: CN06 120A\n• Included: Rack mounting brackets"
+   }
+  },
+  {
+   "id": "p15",
+   "ad": "5kWh Pro Low Voltage",
+   "grup": "ESS",
+   "kwh": 5.12,
+   "V": "51,2 V",
+   "Ah": null,
+   "hucre": "EVE LF100LA",
+   "hucreAdet": 16,
+   "model": "CL48ES100-LVP",
+   "taban": 1089.83,
+   "spek": {
+    "config": "16S1P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 100 Ah\n• Nominal enerji: 5,12 kWh\n• Sürekli deşarj akımı: 100 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF100LA\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: CN06 120A\n• Pakete dahil: On/Off buton, rack kulakları",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 100 Ah\n• Nominal energy: 5.12 kWh\n• Continuous discharge current: 100 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF100LA\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: CN06 120A\n• Included: On/Off switch, rack mounting brackets"
+   }
+  },
+  {
+   "id": "p16",
+   "ad": "5kWh Eco Low Voltage",
+   "grup": "ESS",
+   "kwh": 5.12,
+   "V": "51,2 V",
+   "Ah": null,
+   "hucre": "EVE LF100LA",
+   "hucreAdet": 16,
+   "model": "CL48ES100-LVE",
+   "taban": 1060.34,
+   "spek": {
+    "config": "16S1P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 100 Ah\n• Nominal enerji: 5,12 kWh\n• Sürekli deşarj akımı: 100 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF100LA\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton, rack kulakları",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 100 Ah\n• Nominal energy: 5.12 kWh\n• Continuous discharge current: 100 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF100LA\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch, rack mounting brackets"
+   }
+  },
+  {
+   "id": "p17",
+   "ad": "15kWh Low Voltage",
+   "grup": "ESS",
+   "kwh": 15.565,
+   "V": "51,2 V",
+   "Ah": null,
+   "hucre": "EVE LF304",
+   "hucreAdet": 16,
+   "model": "CL48ES304-LV",
+   "taban": 2189.98,
+   "spek": {
+    "config": "16S1P",
+    "v_nom": "51,2",
+    "v_charge": "57,6",
+    "v_cutoff": "44,8",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 304 Ah\n• Nominal enerji: 15,6 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: CN08 250A\n• Pakete dahil: On/Off buton",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 304 Ah\n• Nominal energy: 15.6 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: CN08 250A\n• Included: On/Off switch"
+   }
+  },
+  {
+   "id": "p18",
+   "ad": "36V 15Ah",
+   "grup": "E-BIKE",
+   "kwh": 0.54,
+   "V": "36 V",
+   "Ah": "15 Ah",
+   "hucre": "21700 5Ah",
+   "hucreAdet": 30,
+   "model": "CL36EB15",
+   "taban": 148.92,
+   "spek": {
+    "config": "10S3P",
+    "v_nom": "36",
+    "v_charge": "42",
+    "v_cutoff": "30",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 36 V (10S)\n• Maks. şarj gerilimi: 42 V\n• Min. deşarj gerilimi: 30 V\n• Nominal kapasite: 15 Ah\n• Nominal enerji: 0,54 kWh\n• Sürekli deşarj akımı: 15 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: NMC (Lityum Nikel Mangan Kobalt) – 21700 5Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 36 V (10S)\n• Max. charge voltage: 42 V\n• Min. discharge voltage: 30 V\n• Nominal capacity: 15 Ah\n• Nominal energy: 0.54 kWh\n• Continuous discharge current: 15 A\n\nCells & Battery Management\n• Cell chemistry: NMC (Lithium Nickel Manganese Cobalt) – 21700 5Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection"
+   }
+  },
+  {
+   "id": "p19",
+   "ad": "36V 20Ah",
+   "grup": "E-BIKE",
+   "kwh": 0.72,
+   "V": "36 V",
+   "Ah": "20 Ah",
+   "hucre": "21700 5Ah",
+   "hucreAdet": 40,
+   "model": "CL36EB20",
+   "taban": 188.7,
+   "spek": {
+    "config": "10S4P",
+    "v_nom": "36",
+    "v_charge": "42",
+    "v_cutoff": "30",
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 36 V (10S)\n• Maks. şarj gerilimi: 42 V\n• Min. deşarj gerilimi: 30 V\n• Nominal kapasite: 20 Ah\n• Nominal enerji: 0,72 kWh\n• Sürekli deşarj akımı: 15 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: NMC (Lityum Nikel Mangan Kobalt) – 21700 5Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 36 V (10S)\n• Max. charge voltage: 42 V\n• Min. discharge voltage: 30 V\n• Nominal capacity: 20 Ah\n• Nominal energy: 0.72 kWh\n• Continuous discharge current: 15 A\n\nCells & Battery Management\n• Cell chemistry: NMC (Lithium Nickel Manganese Cobalt) – 21700 5Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection"
+   }
+  }
+ ]
+}
