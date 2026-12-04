@@ -125,15 +125,57 @@ dl.kv .sep{grid-column:1/-1;border-top:1px solid var(--line-2);margin:4px 0}
 .toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:5px;font-size:13px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 @media (pointer:coarse){.inp{font-size:16px;padding:7px 8px}.btn{padding:10px 16px}.btn.sm{padding:7px 12px}.seg button{padding:9px 18px}nav.tabs a{padding:13px 16px 12px}}
 .sync button{font:inherit;font-size:12px;font-weight:600;border:1px solid #D6DAE6;background:#fff;color:#2E3B78;border-radius:4px;padding:4px 10px;cursor:pointer}
-.panel>.ph .ayar{display:flex;gap:10px 14px;flex-wrap:wrap;margin-left:auto}
-.panel>.ph .ayar label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);font-weight:600}
-table.std th{white-space:normal;vertical-align:bottom;line-height:1.25}
-table.std .th2{font-weight:400;color:var(--ink-3);letter-spacing:0}
-table.std td:first-child{min-width:190px}
-table.std td.mal{color:var(--ink-3)}
-table.std td.sat{font-weight:700;color:var(--orange);font-size:14px}
-table.std .inp{width:96px}
-table.std .inp.w60{width:64px}
+.ayarlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px}
+.ayarlar label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);min-width:0}
+.ayarlar .inp{width:100%;text-align:left;font-size:15px;padding:7px 9px}
+.ayarlar .ro{font-size:20px;font-weight:700;color:var(--accent);padding:3px 0;text-transform:none;letter-spacing:0}
+.ayarlar .ro a{font-size:12px;font-weight:600;margin-left:6px;color:var(--orange)}
+.sektor{margin-top:26px}
+.sektor>.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--accent);padding-bottom:6px;margin-bottom:12px}
+.sektor>.sh h2{font-family:var(--f-display);font-stretch:125%;font-weight:800;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0}
+.sektor>.sh .note{margin-left:auto}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.pcard{font:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px;display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}
+.pcard:hover{border-color:var(--accent)}
+.pcard[aria-pressed="true"]{border:2px solid var(--accent);padding:11px 13px;background:var(--accent-soft)}
+.pcard .pt{font-family:var(--f-display);font-stretch:115%;font-weight:700;font-size:16px;color:var(--accent);padding-right:26px;line-height:1.2}
+.pcard .pm{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.03em}
+.pcard .ps{display:flex;flex-wrap:wrap;gap:4px}
+.pcard .ps span{font-size:11.5px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:3px;padding:1px 6px;color:var(--ink-2);white-space:nowrap}
+.pcard[aria-pressed="true"] .ps span{background:var(--surface)}
+.pcard .pf{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px}
+.pcard .pf b{color:var(--ink);font-size:13.5px}
+.pcard .tik{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent}
+.pcard[aria-pressed="true"] .tik{background:var(--orange);border-color:var(--orange);color:#fff}
+.detay{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.dk{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:6px}
+.dk .dh{display:flex;gap:10px 16px;align-items:flex-start;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.dk .dh h3{margin:0;font-family:var(--f-display);font-stretch:115%;font-size:17px;color:var(--accent)}
+.dk .dh .grow{flex:1;min-width:220px}
+.oz{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line-2);border-bottom:1px solid var(--line-2)}
+.oz div{background:var(--surface-2);padding:8px 16px}
+.oz dt{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.oz dd{margin:0;font-weight:600;font-size:13.5px}
+.merdiven{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:14px 16px}
+.adim{padding:4px 14px;border-left:1px solid var(--line-2);position:relative}
+.adim:first-child{border-left:0;padding-left:0}
+.adim .l{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.adim .v{font-size:20px;font-weight:700;margin:2px 0}
+.adim .s{font-size:12px;color:var(--ink-2)}
+.adim.alis .v{color:var(--accent)}
+.adim.sat .v{color:var(--orange);font-size:23px}
+.adim.mal .v{color:var(--ink-2)}
+.girdi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:12px 16px;background:var(--surface-2);border-top:1px solid var(--line-2);border-radius:0 0 6px 0}
+.girdi label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--ink-2);font-weight:600;min-width:0}
+.girdi .inp{width:100%;text-align:left;font-size:14px}
+.girdi .tut{font-size:18px;font-weight:700;color:var(--ink);padding-top:2px}
+.ipucu{padding:14px 16px;border:1px dashed var(--line);border-radius:6px;color:var(--ink-3);font-size:13px;margin-top:10px;text-align:center}
+.ozet{margin-top:30px}
+.ozet table.t td.num b{font-size:14px}
+dl.top{display:grid;grid-template-columns:1fr auto;gap:6px 18px;margin:0;max-width:420px;margin-left:auto}
+dl.top dt{color:var(--ink-2)}dl.top dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+dl.top .b{font-weight:800;font-size:18px;color:var(--orange)}
+@media (max-width:700px){.merdiven{grid-template-columns:1fr 1fr;row-gap:14px}.adim:nth-child(3){border-left:0;padding-left:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -253,43 +295,67 @@ function stdSatir(u){
   const sat=alis*(1+rk/100), kdvli=sat*(1+(+S.kdv||0)/100);
   return {mal, anl, alis, rk, sat, kdvli, kar:sat-alis};
 }
+const SEKTOR={"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Manlift / Temizlik","ESS":"Enerji Depolama (ESS)","E-BIKE":"E-Bike / Hafif Mobilite"};
+function ozellik(u){
+  const nmc=/21700|18650|NMC/i.test(u.hucre||""), kim=nmc?"Li-ion NMC":"LiFePO₄ (LFP)", tip=nmc?"Silindirik":"Prizmatik";
+  const model=/^YENİ|ile aynı/.test(u.model||"")?"Yeni model":u.model;
+  return {model, V:u.V||"–", Ah:u.Ah||"–", kwh:nf2.format(u.kwh)+" kWh", kim, hucre:(u.hucre||"–")+" · "+tip, adet:u.hucreAdet?nf0.format(u.hucreAdet)+" adet":"–"};
+}
 function vStd(){
   if(!S.STD) return `<div class="panel"><div class="empty">Standart ürün listesi yükleniyor.</div></div>`;
-  const U=S.STD.urunler, kur=+S.sKur||0, t2=v=>kur?`<div class="note">${tl(v*kur)}</div>`:"";
-  let grp=null, tAlis=0, tSat=0, tKwh=0, adetT=0; const sec=[];
-  const rows=U.map(u=>{ const r=stdSatir(u), a=+S.sepet[u.id]||0;
-    if(a>0){ tAlis+=r.alis*a; tSat+=r.sat*a; tKwh+=u.kwh*a; adetT+=a; sec.push([u,a,r]); }
-    const g = u.grup!==grp ? `<tr class="grp"><td colspan="9">${esc(u.grup)}</td></tr>` : ""; grp=u.grup;
-    const model=/^YENİ|ile aynı/.test(u.model||"")?"Yeni model":u.model;
-    return g+`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(model)} · ${nf2.format(u.kwh)} kWh${u.hucre?" · "+esc(u.hucre)+" × "+nf0.format(u.hucreAdet):""}</div></td>
-      <td class="num mal">${usd(r.mal)}</td>
-      <td class="num"><input class="inp" id="anl-${esc(u.id)}" data-anl="${esc(u.id)}" inputmode="decimal" placeholder="${esc(nf2.format(stdFiyat(u)))}" value="${r.anl!=null?fin(r.anl):""}" aria-label="${esc(u.ad)} anlaşılan alış fiyatı"></td>
-      <td class="num"><b>${usd(r.alis)}</b>${r.anl!=null?`<div class="note"><span class="chip info">anlaşılan</span></div>`:""}${t2(r.alis)}</td>
-      <td class="num"><input class="inp w60" id="rk-${esc(u.id)}" data-rkar="${esc(u.id)}" inputmode="decimal" placeholder="${S.bKar==null?"0":esc(fin(S.bKar))}" value="${S.rKar[u.id]!=null?fin(S.rKar[u.id]):""}" aria-label="${esc(u.ad)} kâr yüzdesi"></td>
-      <td class="num sat">${usd(r.sat)}${t2(r.sat)}<div class="note">kâr ${usd(r.kar)}</div></td>
-      <td class="num">${usd(r.kdvli)}</td>
-      <td class="num"><input class="inp w60" id="s-${esc(u.id)}" data-sepet="${esc(u.id)}" inputmode="numeric" placeholder="0" value="${a?fin(a):""}" aria-label="${esc(u.ad)} adet"></td>
-      <td class="num">${a?usd(r.sat*a):""}</td></tr>`; }).join("");
+  const U=S.STD.urunler, kur=+S.sKur||0, kdv=+S.kdv||0;
+  const gruplar=[]; for(const u of U){ let g=gruplar.find(x=>x.k===u.grup); if(!g){ g={k:u.grup,u:[]}; gruplar.push(g); } g.u.push(u); }
+  let tAlis=0,tSat=0,tKwh=0,adetT=0; const sec=[];
+  const bolum=gruplar.map(g=>{
+    const secili=g.u.filter(u=>S.sepet[u.id]!=null);
+    const kart=g.u.map(u=>{ const o=ozellik(u), on=S.sepet[u.id]!=null, r=stdSatir(u);
+      return `<button type="button" class="pcard" data-sec="${esc(u.id)}" aria-pressed="${on}"><span class="tik">✓</span>
+        <span class="pt">${esc(u.ad)}</span><span class="pm">${esc(o.model)}</span>
+        <span class="ps"><span>${esc(o.V)}</span><span>${esc(o.Ah)}</span><span>${esc(o.kwh)}</span></span>
+        <span class="pf"><span>Satış fiyatınız</span><b>${usd(r.sat)}</b></span></button>`; }).join("");
+    const det=secili.map(u=>{ const o=ozellik(u), r=stdSatir(u), a=Math.max(1,+S.sepet[u.id]||1);
+      tAlis+=r.alis*a; tSat+=r.sat*a; tKwh+=u.kwh*a; adetT+=a; sec.push([u,a,r]);
+      const alisAc = r.anl!=null ? "anlaşılan fiyat" : "Cataless karı uygulanmış";
+      return `<div class="dk"><div class="dh"><div class="grow"><h3>${esc(u.ad)}</h3><div class="note">${esc(SEKTOR[g.k]||g.k)} · ${esc(o.model)}</div></div>
+          <button class="btn sm" data-sec="${esc(u.id)}">Seçimden çıkar</button></div>
+        <dl class="oz"><div><dt>Nominal voltaj</dt><dd>${esc(o.V)}</dd></div><div><dt>Kapasite</dt><dd>${esc(o.Ah)}</dd></div><div><dt>Enerji</dt><dd>${esc(o.kwh)}</dd></div>
+          <div><dt>Kimya</dt><dd>${esc(o.kim)}</dd></div><div><dt>Hücre</dt><dd>${esc(o.hucre)}</dd></div><div><dt>Hücre sayısı</dt><dd>${esc(o.adet)}</dd></div></dl>
+        <div class="merdiven">
+          <div class="adim mal"><div class="l">Cataless maliyeti</div><div class="v">${usd(r.mal)}</div><div class="s">${usd(u.kwh?r.mal/u.kwh:0)} / kWh</div></div>
+          <div class="adim alis"><div class="l">Alış fiyatınız</div><div class="v">${usd(r.alis)}</div><div class="s">${esc(alisAc)}<br>Adana teslim, kargo hariç</div></div>
+          <div class="adim sat"><div class="l">Satış fiyatınız</div><div class="v">${usd(r.sat)}</div><div class="s">KDV hariç · kârınız %${nf1.format(r.rk)} = ${usd(r.kar)}${kur?"<br>"+tl(r.sat*kur):""}</div></div>
+          <div class="adim"><div class="l">KDV dahil</div><div class="v">${usd(r.kdvli)}</div><div class="s">%${nf0.format(kdv)} KDV${kur?"<br>"+tl(r.kdvli*kur):""}</div></div>
+        </div>
+        <div class="girdi">
+          <label for="anl-${esc(u.id)}">Anlaşılan alış fiyatı ($)<input class="inp" id="anl-${esc(u.id)}" data-anl="${esc(u.id)}" inputmode="decimal" placeholder="boş: ${esc(nf2.format(stdFiyat(u)))}" value="${r.anl!=null?fin(r.anl):""}"></label>
+          <label for="rk-${esc(u.id)}">Kârınız (%)<input class="inp" id="rk-${esc(u.id)}" data-rkar="${esc(u.id)}" inputmode="decimal" placeholder="genel: ${S.bKar==null?"0":esc(fin(S.bKar))}" value="${S.rKar[u.id]!=null?fin(S.rKar[u.id]):""}"></label>
+          <label for="s-${esc(u.id)}">Adet<input class="inp" id="s-${esc(u.id)}" data-sepet="${esc(u.id)}" inputmode="numeric" value="${fin(a)}"></label>
+          <label>Tutar (KDV hariç)<span class="tut">${usd(r.sat*a)}</span></label>
+        </div></div>`; }).join("");
+    return `<section class="sektor"><div class="sh"><h2>${esc(SEKTOR[g.k]||g.k)}</h2><span class="note">${g.u.length} ürün${secili.length?" · <b>"+secili.length+" seçili</b>":""}</span></div>
+      <div class="kartlar">${kart}</div>${det?`<div class="detay">${det}</div>`:""}</section>`;
+  }).join("");
   S._sec=sec;
+  const ozet = adetT ? `<div class="panel ozet"><div class="ph"><h2>Teklif özeti</h2><div class="btns" style="margin-left:auto"><button class="btn primary" data-act="s-paylas">Teklifi paylaş</button><button class="btn" data-act="s-temizle">Seçimi temizle</button></div></div>
+    <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">Adet</th><th class="num">Alış (birim)</th><th class="num">Satış (birim)</th><th class="num">Tutar</th></tr></thead><tbody>
+    ${sec.map(([u,a,r])=>`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(SEKTOR[u.grup]||u.grup)} · ${nf2.format(u.kwh)} kWh</div></td><td class="num">${nf0.format(a)}</td><td class="num">${usd(r.alis)}</td><td class="num"><b>${usd(r.sat)}</b></td><td class="num"><b>${usd(r.sat*a)}</b></td></tr>`).join("")}
+    </tbody></table></div><div class="pb"><dl class="top">
+      <dt>Alış toplamınız (Cataless'e)</dt><dd>${usd(tAlis)}</dd><dt>Kârınız</dt><dd>${usd(tSat-tAlis)}</dd>
+      <dt>Satış toplamı (KDV hariç)</dt><dd><b>${usd(tSat)}</b></dd><dt>KDV %${nf0.format(kdv)}</dt><dd>${usd(tSat*kdv/100)}</dd>
+      <dt><b>Müşteriye toplam (KDV dahil)</b></dt><dd class="b">${usd(tSat*(1+kdv/100))}</dd>
+      ${kur?`<dt>TL karşılığı (KDV dahil)</dt><dd>${tl(tSat*(1+kdv/100)*kur)}</dd>`:""}
+      <dt class="note" style="grid-column:1/-1">${nf0.format(adetT)} adet · ${nf2.format(tKwh)} kWh · Adana teslim, kargo hariç</dt></dl></div></div>` : "";
   return `<h1 class="view">Standart ürünler</h1>
-  <p class="lead">Cataless maliyetini, Cataless'ten alış fiyatınızı ve kendi kârınızla müşteriye satış fiyatınızı gösterir. Tüm tutarlar USD, KDV hariç, <b>Adana fabrika teslim, kargo hariç</b>.</p>
-  ${S.kar==null?`<div class="banner warn">Cataless ile anlaştığınız oranı henüz girmediniz. <a href="#kar">Cataless Karı</a> sekmesinden girin ya da tabloda ürün bazında anlaştığınız fiyatı yazın.</div>`:""}
-  <div class="kpis">
-    <div class="kpi"><div class="l">Cataless karı</div><div class="v">${S.kar==null?"–":"% "+nf1.format(S.kar)}</div><div class="s"><a href="#kar">değiştir</a></div></div>
-    <div class="kpi"><div class="l">Sizin kârınız</div><div class="v">${S.bKar==null?"–":"% "+nf1.format(S.bKar)}</div><div class="s">satırda ayrıca değiştirilebilir</div></div>
-    ${adetT?`<div class="kpi"><div class="l">${nf0.format(adetT)} adet · ${nf2.format(tKwh)} kWh</div><div class="v">${usd(tSat)}</div><div class="s">müşteriye satış toplamı</div></div>
-    <div class="kpi"><div class="l">Alış toplamınız</div><div class="v">${usd(tAlis)}</div><div class="s">kârınız <b>${usd(tSat-tAlis)}</b></div></div>`:""}
-  </div>
-  <div class="panel"><div class="ph"><h2>Fiyat hesabı</h2>
-    <div class="ayar">
-      <label for="s-bkar">Kârınız %<input class="inp w60" id="s-bkar" inputmode="decimal" placeholder="ör. 20" value="${fin(S.bKar)}"></label>
-      <label for="s-kdv">KDV %<input class="inp w60" id="s-kdv" inputmode="decimal" value="${fin(S.kdv)}"></label>
-      <label for="s-kur">USD / TL kur<input class="inp w60" id="s-kur" inputmode="decimal" placeholder="ör. 42,50" value="${fin(S.sKur)}"></label>
-    </div>
-    <div class="btns"><button class="btn primary" data-act="s-liste">Fiyat listesini paylaş</button><button class="btn" data-act="s-paylas"${adetT?"":" disabled"}>Teklifi paylaş</button><button class="btn" data-act="s-temizle"${adetT?"":" disabled"}>Adetleri temizle</button></div></div>
-   <div class="tablebox"><table class="t std"><thead><tr><th>Ürün</th><th class="num">Cataless<br>maliyeti</th><th class="num">Anlaşılan fiyat<br><span class="th2">varsa yazın</span></th><th class="num">Alış fiyatınız<br><span class="th2">Adana teslim</span></th><th class="num">Kârınız<br><span class="th2">%</span></th><th class="num">Satış fiyatı<br><span class="th2">KDV hariç</span></th><th class="num">KDV dahil<br><span class="th2">% ${nf0.format(+S.kdv||0)}</span></th><th class="num">Adet</th><th class="num">Tutar</th></tr></thead>
-   <tbody>${rows}${adetT?`<tr class="tot"><td colspan="8">MÜŞTERİYE TOPLAM (KDV hariç)</td><td class="num">${usd(tSat)}</td></tr>`:""}</tbody></table></div></div>
-  <p class="note" style="margin-top:12px">Alış fiyatınız: anlaşılan fiyat yazdıysanız o, yazmadıysanız Cataless karı oranıyla hesaplanan fiyattır. Satış fiyatı = alış fiyatı × (1 + kârınız %). Kargo ve nakliye fiyata dahil değildir. Girdiğiniz rakamlar yalnızca bu cihazda saklanır.</p>`;
+  <p class="lead">Ürüne dokunarak seçin; seçtiğiniz ürünün özellikleri ve fiyatı altında açılır. Tutarlar USD, <b>Adana fabrika teslim, kargo hariç</b>.</p>
+  ${S.kar==null?`<div class="banner warn">Cataless ile anlaştığınız oranı henüz girmediniz. <a href="#kar">Cataless Karı</a> sekmesinden girin ya da seçtiğiniz üründe anlaştığınız alış fiyatını yazın.</div>`:""}
+  <div class="panel"><div class="ph"><h2>Hesap ayarları</h2><div class="btns" style="margin-left:auto"><button class="btn" data-act="s-liste">Fiyat listesini paylaş</button></div></div><div class="pb ayarlar">
+    <label>Cataless karı<span class="ro">${S.kar==null?"–":"%"+nf1.format(S.kar)}<a href="#kar">değiştir</a></span></label>
+    <label for="s-bkar">Kârınız (%)<input class="inp" id="s-bkar" inputmode="decimal" placeholder="ör. 20" value="${fin(S.bKar)}"></label>
+    <label for="s-kdv">KDV (%)<input class="inp" id="s-kdv" inputmode="decimal" value="${fin(S.kdv)}"></label>
+    <label for="s-kur">USD / TL kur<input class="inp" id="s-kur" inputmode="decimal" placeholder="ör. 42,50" value="${fin(S.sKur)}"></label>
+  </div></div>
+  ${bolum}${ozet}
+  <p class="note" style="margin-top:14px">Alış fiyatınız: anlaşılan fiyat yazdıysanız o, yazmadıysanız Cataless karı oranıyla hesaplanan fiyattır. Satış fiyatı = alış fiyatı × (1 + kârınız %). Kargo ve nakliye dahil değildir. Girdiğiniz rakamlar yalnızca bu cihazda saklanır.</p>`;
 }
 function vListe(){
   const L=[...S.list].sort((a,b)=>b.guncelleme-a.guncelleme);
@@ -310,7 +376,7 @@ function vKar(){
 
 function onField(e){
   const t=e.target, c=S.cfg;
-  if(t.dataset.sepet){ const v=num(t.value); if(v>0) S.sepet[t.dataset.sepet]=Math.round(v); else delete S.sepet[t.dataset.sepet]; ls.set(K_SEPET,S.sepet); render(); return; }
+  if(t.dataset.sepet){ const v=num(t.value); S.sepet[t.dataset.sepet]=v>0?Math.round(v):1; ls.set(K_SEPET,S.sepet); render(); return; }
   if(t.dataset.anl){ const v=num(t.value); if(v>0) S.anl[t.dataset.anl]=v; else delete S.anl[t.dataset.anl]; ls.set(K_ANL,S.anl); render(); return; }
   if(t.dataset.rkar){ const v=num(t.value); if(v!=null) S.rKar[t.dataset.rkar]=v; else delete S.rKar[t.dataset.rkar]; ls.set(K_RKAR,S.rKar); render(); return; }
   if(t.id==="s-bkar"){ const v=num(t.value); S.bKar=v; ls.set(K_BKAR,v); render(); return; }
@@ -326,6 +392,8 @@ const app=$("#app");
 app.addEventListener("input",e=>{ if(e.target.tagName!=="SELECT") onField(e); });
 app.addEventListener("change",e=>{ if(e.target.tagName==="SELECT") onField(e); if(e.target.id==="f-kar"){ render(); toast(S.kar==null?"Oran silindi.":"Cataless kâr oranı kaydedildi."); } });
 app.addEventListener("click", async e=>{
+  const sb=e.target.closest("[data-sec]");
+  if(sb){ const id=sb.dataset.sec; if(S.sepet[id]!=null) delete S.sepet[id]; else S.sepet[id]=1; ls.set(K_SEPET,S.sepet); render(); return; }
   const kb=e.target.closest("[data-kimya]");
   if(kb){ const k=kb.dataset.kimya,c=S.cfg; if(c.kimya!==k){ c.kimya=k; const h=S.D.hucreler.find(x=>x.kimya===k); c.hucre=h?h.kod:""; c.hedefV=k==="NMC"?36:48; if(k==="NMC"&&h&&h.tip==="Silindirik") c.uyg="E-BIKE"; if(k==="LFP"&&c.uyg==="E-BIKE") c.uyg="MANLIFT"; ls.set(K_CFG,c); render(); } return; }
   const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act, c=S.cfg;
@@ -340,11 +408,11 @@ app.addEventListener("click", async e=>{
   if(a==="s-temizle"){ S.sepet={}; ls.set(K_SEPET,S.sepet); render(); return; }
   if(a==="s-paylas"||a==="s-liste"){ const kur=+S.sKur||0, kdv=+S.kdv||0; let t;
     if(a==="s-liste"){ let g=null; const L=[];
-      for(const u of S.STD.urunler){ const r=stdSatir(u); if(u.grup!==g){ g=u.grup; L.push("", g); } L.push("• "+u.ad+" ("+nf2.format(u.kwh)+" kWh): "+usd(r.sat)+(kur?" / "+tl(r.sat*kur):"")); }
-      t=["FİYAT LİSTESİ — USD, KDV hariç (%"+nf0.format(kdv)+" KDV eklenir), Adana teslim, kargo hariç", ...L].join("\n");
+      for(const u of S.STD.urunler){ const r=stdSatir(u); if(u.grup!==g){ g=u.grup; L.push("", SEKTOR[g]||g); } L.push("• "+u.ad+" ("+[u.V,u.Ah,nf2.format(u.kwh)+" kWh"].filter(Boolean).join(", ")+"): "+usd(r.sat)+(kur?" / "+tl(r.sat*kur):"")); }
+      t=["CATALESS FİYAT LİSTESİ — USD, KDV hariç (%"+nf0.format(kdv)+" KDV eklenir), Adana teslim, kargo hariç", ...L].join("\n");
     } else { const sec=S._sec||[]; let top=0;
       const L=sec.map(([u,n,r])=>{ top+=r.sat*n; return "• "+u.ad+" ("+nf2.format(u.kwh)+" kWh) × "+nf0.format(n)+" = "+usd(r.sat*n); });
-      t=["Teklif", ...L, "Toplam: "+usd(top)+" + %"+nf0.format(kdv)+" KDV = "+usd(top*(1+kdv/100)), "Adana teslim, kargo hariç", kur?"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")":""].filter(Boolean).join("\n"); }
+      t=["CATALESS Teklif", ...L, "Toplam: "+usd(top)+" + %"+nf0.format(kdv)+" KDV = "+usd(top*(1+kdv/100)), "Adana teslim, kargo hariç", kur?"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")":""].filter(Boolean).join("\n"); }
     let ok=false; try{ if(navigator.share){ await navigator.share({title:"Fiyat listesi",text:t}); ok=true; } }catch(err){ if(err&&err.name==="AbortError") ok=true; }
     if(!ok){ try{ await navigator.clipboard.writeText(t); toast("Panoya kopyalandı."); }catch(_){ toast("Paylaşılamadı."); } } return; }
   if(a==="yeni"){ S.cfg=yeniCfg(); ls.set(K_CFG,S.cfg); render(); scrollTo({top:0}); return; }
