@@ -62,7 +62,7 @@ window.Paket=function(el,O){
         <div><dt>Kapasite</dt><dd>${nfq.format(r.Ah)} Ah</dd></div><div><dt>Enerji</dt><dd>${nf2.format(r.kwh)} kWh</dd></div><div><dt>Hücre</dt><dd>${esc(r.cell.ad)} · ${esc(r.cell.tip)}</dd></div></dl>
       <div class="merdiven" style="grid-template-columns:repeat(${adimlar.length},minmax(0,1fr))">${adimlar.map(a=>`<div class="adim ${a.cls||""}"><div class="l">${esc(a.l)}</div><div class="v">${usd(a.v)}</div><div class="s">${a.s||""}</div></div>`).join("")}</div>
       <div class="girdi"><label>Birim satış (KDV hariç)<span class="tut">${usd(sat)}</span></label><label>${nf0.format(adet)} adet (KDV hariç)<span class="tut">${usd(sat*adet)}</span></label><label>${nf0.format(adet)} adet (KDV dahil)<span class="tut">${usd(kdvli*adet)}</span></label></div></div>
-    <p class="note" style="margin-top:12px">Özel paket fiyatı, seçilen hücre ve kullanım alanındaki ortalama kasa, BMS ve montaj malzemesi maliyetlerinden hesaplanan tahmini fiyattır; kesin fiyat için Cataless'ten teyit alın. Tutarlar USD, Adana fabrika teslim, kargo hariç.</p>`;
+    <p class="note" style="margin-top:12px">Konfigüratör fiyatı, seçilen hücre ve kullanım alanındaki ortalama kasa, BMS ve montaj malzemesi maliyetlerinden hesaplanan tahmini fiyattır; kesin fiyat için Cataless'ten teyit alın. Tutarlar USD, Adana fabrika teslim, kargo hariç.</p>`;
     const sel=el.querySelector('[data-c="hucre"]'); if(sel) sel.value=c.hucre;
     if(fid){ const e=document.getElementById(fid); if(e){ e.focus({preventScroll:true}); try{ e.setSelectionRange(ss,ss); }catch(_){} } }
     el._son={r,B,sat,kdvli,adet,kur,kdv,ad};

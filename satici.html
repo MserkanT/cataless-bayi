@@ -53,9 +53,9 @@ function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>
 function hesap(u){ const rk=S.rKar[u.id]!=null?+S.rKar[u.id]:(S.kar==null?0:+S.kar); const sat=u.taban*(1+rk/100); return {alis:u.taban, rk, sat, kar:sat-u.taban, kdvli:sat*(1+(+S.kdv||0)/100)}; }
 
 function render(){
-  const D=S.D; if(!D) return; const kur=+S.kur||0, kdv=+S.kdv||0, paketGor=location.hash==="#paket"&&D.paket;
-  $("#tabs").innerHTML=`<a href="#urunler"${paketGor?"":' aria-current="page"'}><span class="n">1</span>Standart ürünler</a>${D.paket?`<a href="#paket"${paketGor?' aria-current="page"':""}><span class="n">2</span>Özel paket</a>`:""}`;
-  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Özel paket</h1><p class="lead">Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; alış fiyatınız ve kârınızla müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
+  const D=S.D; if(!D) return; const kur=+S.kur||0, kdv=+S.kdv||0, paketGor=(location.hash==="#konfigurator"||location.hash==="#paket")&&D.paket;
+  $("#tabs").innerHTML=`<a href="#urunler"${paketGor?"":' aria-current="page"'}><span class="n">1</span>Standart ürünler</a>${D.paket?`<a href="#konfigurator"${paketGor?' aria-current="page"':""}><span class="n">2</span>Konfigüratör</a>`:""}`;
+  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Konfigüratör</h1><p class="lead">Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; alış fiyatınız ve kârınızla müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
     Paket($("#paketAlan"),{veri:D.paket, anahtar:"satici-"+kod, toast,
       basamaklar:f=>({alis:f, adimlar:[{l:"Alış fiyatınız",v:f,s:"KDV hariç · Adana teslim, kargo hariç",cls:"alis"}]})}); return; }
   const gruplar=[]; for(const u of D.urunler){ let g=gruplar.find(x=>x.k===u.grup); if(!g){ g={k:u.grup,u:[]}; gruplar.push(g); } g.u.push(u); }
