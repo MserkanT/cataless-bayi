@@ -1,0 +1,102 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CATALESS Ürün Reçeteleri</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="assets/ortak.css">
+<style>
+.duzen{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.duzen{grid-template-columns:minmax(0,1fr)}}
+.menu{position:sticky;top:calc(env(safe-area-inset-top,0px) + 112px);background:var(--surface);border:1px solid var(--line);border-radius:6px;max-height:calc(100vh - 140px);overflow:auto}
+@media (max-width:900px){.menu{position:static;max-height:none}.menu.dar-gizle{display:none}}
+.menu h3{margin:0;padding:10px 14px 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.menu a{display:flex;justify-content:space-between;gap:8px;padding:7px 14px;color:var(--ink);text-decoration:none;font-size:13px;border-left:3px solid transparent}
+.menu a:hover{background:var(--surface-2)}
+.menu a[aria-current="page"]{background:var(--accent-soft);border-left-color:var(--accent);font-weight:700;color:var(--accent)}
+.menu a span{color:var(--ink-3);font-size:11.5px;white-space:nowrap}
+.sayfa-bas{display:flex;gap:10px 16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.sayfa-bas .grow{flex:1;min-width:240px}
+.sayfa-bas h1{margin:0}
+.sayfa-no{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+table.t td.num small{color:var(--ink-3)}
+table.t tr.ara td{background:var(--surface-2);font-weight:600;color:var(--ink-2);font-size:12.5px}
+.toplamlar{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:18px;margin-top:14px;align-items:start}
+@media (max-width:760px){.toplamlar{grid-template-columns:minmax(0,1fr)}}
+dl.top dd.b{font-size:20px}
+.gezin{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ozet-tablo td b{color:var(--accent)}
+@media print{header.top,.menu,.gezin,.btns{display:none!important}.duzen{display:block}body{background:#fff}.panel{border-color:#ccc}}
+</style>
+</head><body>
+<header class="top">
+  <div class="wrap"><div class="row1">
+    <div class="brand"><img src="assets/logo.png" alt="CATALESS Energy Storage Systems"><small id="altBaslik">Ürün Reçeteleri</small></div>
+    <div class="sync" id="sync"><span class="dot"></span><span id="syncText">Yükleniyor…</span></div>
+  </div></div>
+  <div class="tabbar"><div class="wrap"><nav class="tabs" aria-label="Bölüm" id="tabs"></nav></div></div>
+</header>
+<main class="wrap" id="app"><div class="panel"><div class="empty"><b>Reçeteler yükleniyor.</b></div></div></main>
+<script>
+{
+"use strict";
+const $=q=>document.querySelector(q);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf2=new Intl.NumberFormat("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}), nf4=new Intl.NumberFormat("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:4}), nfq=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:3});
+const usd=v=>v==null||!isFinite(v)?"–":nf2.format(v)+" $", bf=v=>!v?"–":(v<1?nf4:nf2).format(v)+" $";
+const trDate=s=>{ if(!s) return "–"; const [y,m,d]=String(s).slice(0,10).split("-"); return d+"."+m+"."+y; };
+const setSync=(c,t)=>{ $("#sync").className="sync "+c; $("#syncText").textContent=t; };
+const SEKTOR={"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Manlift / Temizlik","ESS":"Enerji Depolama (ESS)"};
+const BIRIM={"ADET":"adet","MT":"m","M2":"m²","GRAM":"g","KG":"kg"};
+const kod=new URLSearchParams(location.search).get("k")||"";
+let D=null;
+function urunAdi(u){ const ek=/^Eklemli Manlift/i.test(u.ad), t=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim();
+  const tur={"FORKLIFT":"Forklift Aküsü","TRANSPALET":"Transpalet Aküsü","MANLIFT / TEMİZLİK":ek?"Eklemli Manlift Aküsü":"Manlift Aküsü","ESS":"Enerji Depolama Ünitesi"}[u.grup]||"Lityum Akü";
+  return "Cataless "+t+" "+tur; }
+const kodu=u=>/^YENİ|ile aynı/.test(u.model||"")?"":u.model;
+function ozet(){
+  let g=null; const rows=D.urunler.map((u,i)=>{ const h=u.grup!==g?`<tr class="grp"><td colspan="5">${esc(SEKTOR[u.grup]||u.grup)}</td></tr>`:""; g=u.grup;
+    return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a><div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}</div></td><td class="num">${u.satirlar.length}</td><td class="num">${usd(u.malzeme)}</td><td class="num">${usd(u.toplam-u.malzeme)}</td><td class="num"><b>${usd(u.toplam)}</b></td></tr>`; }).join("");
+  return `<div class="sayfa-bas"><div class="grow"><div class="sayfa-no">Özet</div><h1 class="view">Ürün reçeteleri</h1></div></div>
+  <p class="lead">${esc(D.firma)} için hazırlanan Cataless standart ürün reçeteleri. Her ürünün sayfasında kullanılan malzemeler, miktarları ve fiyat dökümü yer alır. Tutarlar USD, KDV hariç, Adana fabrika teslim.</p>
+  <div class="panel"><div class="tablebox"><table class="t ozet-tablo"><thead><tr><th>Ürün</th><th class="num">Kalem</th><th class="num">Malzeme</th><th class="num">İşçilik ve giderler</th><th class="num">Toplam</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function urunSayfa(u,i){
+  const sp=u.spek||{}; let g=null, ara=0; const satir=[];
+  u.satirlar.forEach((s,j)=>{ if(s.grup!==g){ if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(g)} ara toplamı</td><td class="num">${usd(ara)}</td></tr>`); g=s.grup; ara=0; satir.push(`<tr class="grp"><td colspan="5">${esc(g)}</td></tr>`); }
+    ara+=s.tutar; satir.push(`<tr><td>${esc(s.ad)}</td><td class="num">${nfq.format(s.miktar)} <small>${esc(BIRIM[s.birim]||s.birim)}</small></td><td class="num">${bf(s.fiyat)}</td><td class="num"><small>/ ${esc(BIRIM[s.birim]||s.birim)}</small></td><td class="num">${usd(s.tutar)}</td></tr>`); });
+  if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(g)} ara toplamı</td><td class="num">${usd(ara)}</td></tr>`);
+  const onc=D.urunler[i-1], son=D.urunler[i+1];
+  return `<div class="sayfa-bas"><div class="grow"><div class="sayfa-no">Sayfa ${i+1} / ${D.urunler.length} · ${esc(SEKTOR[u.grup]||u.grup)}</div><h1 class="view">${esc(urunAdi(u))}</h1></div></div>
+  <dl class="oz" style="border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px">
+    ${kodu(u)?`<div><dt>Model</dt><dd>${esc(kodu(u))}</dd></div>`:""}
+    <div><dt>Nominal gerilim</dt><dd>${esc(sp.v_nom?sp.v_nom+" V":(u.V||"–"))}</dd></div><div><dt>Kapasite</dt><dd>${esc(u.Ah||"–")}</dd></div><div><dt>Enerji</dt><dd>${u.kwh?nf2.format(u.kwh)+" kWh":"–"}</dd></div>
+    <div><dt>Konfigürasyon</dt><dd>${esc(sp.config||"–")}</dd></div><div><dt>Hücre</dt><dd>${esc(u.hucre||"–")}${u.hucreAdet?" × "+u.hucreAdet:""}</dd></div></dl>
+  <div class="panel"><div class="ph"><h2>Malzeme listesi</h2><span class="note">${u.satirlar.length} kalem</span></div>
+    <div class="tablebox"><table class="t"><thead><tr><th>Malzeme</th><th class="num">Miktar</th><th class="num">Birim fiyat</th><th class="num"></th><th class="num">Tutar</th></tr></thead><tbody>${satir.join("")}</tbody></table></div></div>
+  <div class="toplamlar"><div class="note">Miktarlar 1 adet ürün içindir. Birim fiyatlar USD, KDV hariçtir. İşçilik ve genel giderler malzeme toplamı üzerinden hesaplanır.</div>
+    <div class="panel"><div class="pb"><dl class="top" style="max-width:none">
+      <dt>Malzeme toplamı</dt><dd>${usd(u.malzeme)}</dd>
+      ${u.gider.map(x=>`<dt>${esc(x.ad)} (%${nf2.format(x.oran*100).replace(",00","")})</dt><dd>${usd(x.tutar)}</dd>`).join("")}
+      <dt><b>Toplam (1 adet)</b></dt><dd class="b">${usd(u.toplam)}</dd>
+      <dt class="note" style="grid-column:1/-1">USD, KDV hariç · Adana fabrika teslim, kargo hariç</dt></dl></div></div></div>
+  <div class="gezin">${onc?`<a class="btn" href="#${esc(onc.id)}">← ${esc(urunAdi(onc))}</a>`:`<a class="btn" href="#ozet">← Özet</a>`}${son?`<a class="btn primary" href="#${esc(son.id)}">${esc(urunAdi(son))} →</a>`:`<a class="btn" href="#ozet">Özet</a>`}</div>`;
+}
+function render(){
+  if(!D) return; const h=location.hash.slice(1), i=D.urunler.findIndex(u=>u.id===h);
+  $("#tabs").innerHTML=`<a aria-current="page">${esc(D.firma)} · ${D.urunler.length} ürün</a>`;
+  let g=null; const menu=`<a href="#ozet"${i<0?' aria-current="page"':""}><b>Özet</b></a>`+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(SEKTOR[u.grup]||u.grup)}</h3>`:""; g=u.grup;
+    return t+`<a href="#${esc(u.id)}"${u.id===h?' aria-current="page"':""}>${esc(u.ad.replace(/^Eklemli Manlift\s*/i,""))}<span>${usd(u.toplam)}</span></a>`; }).join("");
+  $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="Ürünler">${menu}</nav><div>${i<0?ozet():urunSayfa(D.urunler[i],i)}</div></div>`;
+}
+addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
+(async()=>{ if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err","Geçersiz link"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Bu link eksik ya da hatalı.</b></div></div>`; return; }
+  try{ const r=await fetch("data/recete/"+kod+".json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw r.status; D=await r.json();
+    $("#altBaslik").textContent=D.firma+" · Ürün Reçeteleri"; document.title="CATALESS · "+D.firma+" ürün reçeteleri"; setSync("ok","Güncelleme "+trDate(D.tarih)); render(); }
+  catch(e){ setSync("err","Yüklenemedi"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Reçeteler yüklenemedi.</b><br>Linki kontrol edip sayfayı yenileyin.</div></div>`; } })();
+}
+</script>
+</body></html>
