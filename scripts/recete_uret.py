@@ -32,7 +32,7 @@ for p in K["urunler"]:
     u = S.get(p["id"], {}); sp = P.get(p["id"], {})
     urunler.append({"id": p["id"], "ad": p["ad"], "grup": p["grup"], "model": sp.get("code") or p["model"],
                     "kwh": u.get("kwh"), "V": u.get("V"), "Ah": u.get("Ah"), "hucre": u.get("hucre"), "hucreAdet": u.get("hucreAdet"),
-                    "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff") if k in sp},
+                    "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en") if k in sp},
                     "satirlar": satir, "malzeme": mal, "gider": gider, "toplam": round(mal + sum(g["tutar"] for g in gider), 2)})
 out = {"firma": firma, "tarih": "", "para": "USD", "urunler": urunler}
 import datetime; out["tarih"] = datetime.date.today().isoformat()

@@ -56,6 +56,9 @@ let D=null;
 function urunAdi(u){ const ek=/^Eklemli Manlift/i.test(u.ad), t=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim();
   const tur={"FORKLIFT":"Forklift Aküsü","TRANSPALET":"Transpalet Aküsü","MANLIFT / TEMİZLİK":ek?"Eklemli Manlift Aküsü":"Manlift Aküsü","ESS":"Enerji Depolama Ünitesi"}[u.grup]||"Lityum Akü";
   return "Cataless "+t+" "+tur; }
+function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>{ const L=b.split("\n"), h=L.shift(), it=[];
+    for(const l of L){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
+    return `<div class="sb"><h4>${esc(h)}</h4><ul>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<li><span>${esc(i.slice(0,k))}</span><b>${esc(i.slice(k+1).trim())}</b></li>`:`<li class="tam">${esc(i)}</li>`; }).join("")}</ul></div>`; }).join(""); }
 const kodu=u=>/^YENİ|ile aynı/.test(u.model||"")?"":u.model;
 function ozet(){
   let g=null; const rows=D.urunler.map((u,i)=>{ const h=u.grup!==g?`<tr class="grp"><td colspan="5">${esc(SEKTOR[u.grup]||u.grup)}</td></tr>`:""; g=u.grup;
@@ -75,6 +78,7 @@ function urunSayfa(u,i){
     ${kodu(u)?`<div><dt>Model</dt><dd>${esc(kodu(u))}</dd></div>`:""}
     <div><dt>Nominal gerilim</dt><dd>${esc(sp.v_nom?sp.v_nom+" V":(u.V||"–"))}</dd></div><div><dt>Kapasite</dt><dd>${esc(u.Ah||"–")}</dd></div><div><dt>Enerji</dt><dd>${u.kwh?nf2.format(u.kwh)+" kWh":"–"}</dd></div>
     <div><dt>Konfigürasyon</dt><dd>${esc(sp.config||"–")}</dd></div><div><dt>Hücre</dt><dd>${esc(u.hucre||"–")}${u.hucreAdet?" × "+u.hucreAdet:""}</dd></div></dl>
+  ${sp.spec_tr?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>Teknik özellikler</h2></div><div class="spek" style="padding-top:12px">${spekHtml(sp.spec_tr)}</div></div>`:""}
   <div class="panel"><div class="ph"><h2>Malzeme listesi</h2><span class="note">${u.satirlar.length} kalem</span></div>
     <div class="tablebox"><table class="t"><thead><tr><th>Malzeme</th><th class="num">Miktar</th><th class="num">Birim fiyat</th><th class="num"></th><th class="num">Tutar</th></tr></thead><tbody>${satir.join("")}</tbody></table></div></div>
   <div class="toplamlar"><div class="note">Miktarlar 1 adet ürün içindir. Birim fiyatlar USD, KDV hariçtir. İşçilik ve genel giderler malzeme toplamı üzerinden hesaplanır.</div>
