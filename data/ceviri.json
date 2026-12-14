@@ -1,0 +1,754 @@
+{
+ "grup": {
+  "Hücreler": {
+   "en": "Cells",
+   "es": "Celdas"
+  },
+  "Modül Montaj Malzemeleri": {
+   "en": "Module assembly materials",
+   "es": "Materiales de montaje del módulo"
+  },
+  "Alüminyum Baralar": {
+   "en": "Aluminium busbars",
+   "es": "Barras de aluminio"
+  },
+  "BMS ve Elektronik": {
+   "en": "BMS & electronics",
+   "es": "BMS y electrónica"
+  },
+  "Güç ve Sinyal Kabloları": {
+   "en": "Power & signal cables",
+   "es": "Cables de potencia y señal"
+  },
+  "Kablo Pabuçları ve Uçları": {
+   "en": "Cable lugs & terminals",
+   "es": "Terminales de cable"
+  },
+  "Konnektör ve Soketler": {
+   "en": "Connectors & sockets",
+   "es": "Conectores y zócalos"
+  },
+  "Makaron, Rakor ve Kablo Koruma": {
+   "en": "Heat-shrink, glands & cable protection",
+   "es": "Termorretráctil, prensaestopas y protección de cables"
+  },
+  "Cıvata, Somun ve Pul": {
+   "en": "Bolts, nuts & washers",
+   "es": "Tornillos, tuercas y arandelas"
+  },
+  "Kasa ve Mekanik Parçalar": {
+   "en": "Enclosure & mechanical parts",
+   "es": "Carcasa y piezas mecánicas"
+  },
+  "Ambalaj ve Etiket": {
+   "en": "Packaging & labels",
+   "es": "Embalaje y etiquetas"
+  }
+ },
+ "malzeme": {
+  "15kWh Modül Barası": {
+   "en": "15kWh module busbar",
+   "es": "Barra de módulo 15kWh"
+  },
+  "Alüminyum Bara 2X112X72mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ": {
+   "en": "Aluminium busbar 2X112X72mm aluminium jumper busbar, bent",
+   "es": "Barra de aluminio 2X112X72mm barra puente de aluminio, doblada"
+  },
+  "Alüminyum Bara 2X116X56mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ": {
+   "en": "Aluminium busbar 2X116X56mm aluminium jumper busbar, bent",
+   "es": "Barra de aluminio 2X116X56mm barra puente de aluminio, doblada"
+  },
+  "Alüminyum Bara 2X145X120 ATLAMA BARASI KISA": {
+   "en": "Aluminium busbar 2X145X120 jumper busbar, short",
+   "es": "Barra de aluminio 2X145X120 barra puente, corta"
+  },
+  "Alüminyum Bara 2X156X38 KUTUP BARASI": {
+   "en": "Aluminium busbar 2X156X38 terminal busbar",
+   "es": "Barra de aluminio 2X156X38 barra de polo"
+  },
+  "Alüminyum Bara 2X230X180 ATLAMA BARASI UZUN": {
+   "en": "Aluminium busbar 2X230X180 jumper busbar, long",
+   "es": "Barra de aluminio 2X230X180 barra puente, larga"
+  },
+  "Alüminyum Bara 2X267X40 SERİ BARASI": {
+   "en": "Aluminium busbar 2X267X40 series busbar",
+   "es": "Barra de aluminio 2X267X40 barra serie"
+  },
+  "Alüminyum Bara 2X2OX105mm ALÜMİNYUM PARALELLEME BARASI": {
+   "en": "Aluminium busbar 2X2OX105mm aluminium parallel busbar",
+   "es": "Barra de aluminio 2X2OX105mm barra de paralelo de aluminio"
+  },
+  "Alüminyum Bara 2X40X120 KUTUP BARASI": {
+   "en": "Aluminium busbar 2X40X120 terminal busbar",
+   "es": "Barra de aluminio 2X40X120 barra de polo"
+  },
+  "Alüminyum Bara 2X40X277SERİ BARASI": {
+   "en": "Aluminium busbar 2X40X277 series busbar",
+   "es": "Barra de aluminio 2X40X277 barra serie"
+  },
+  "Alüminyum Bara 2X72X243 ATLAMA BARASI UZUN": {
+   "en": "Aluminium busbar 2X72X243 jumper busbar, long",
+   "es": "Barra de aluminio 2X72X243 barra puente, larga"
+  },
+  "Alüminyum Bara 2X73X113 ATLAMA BARASI KISA": {
+   "en": "Aluminium busbar 2X73X113 jumper busbar, short",
+   "es": "Barra de aluminio 2X73X113 barra puente, corta"
+  },
+  "Alüminyum Bara 2x30x110 mm – Modüller Arası Kısa": {
+   "en": "Aluminium busbar 2x30x110 mm – inter-module, short",
+   "es": "Barra de aluminio 2x30x110 mm – entre módulos, corta"
+  },
+  "Alüminyum Bara 2x30x165 mm – Modül İçi Kısa": {
+   "en": "Aluminium busbar 2x30x165 mm – intra-module, short",
+   "es": "Barra de aluminio 2x30x165 mm – dentro del módulo, corta"
+  },
+  "Alüminyum Bara 2x30x240 mm – Modüller Arası Uzun": {
+   "en": "Aluminium busbar 2x30x240 mm – inter-module, long",
+   "es": "Barra de aluminio 2x30x240 mm – entre módulos, larga"
+  },
+  "Alüminyum Bara 2x30x280 mm – Modül İçi Uzun": {
+   "en": "Aluminium busbar 2x30x280 mm – intra-module, long",
+   "es": "Barra de aluminio 2x30x280 mm – dentro del módulo, larga"
+  },
+  "Alüminyum Bara 2x35x140.1 mm – Seri": {
+   "en": "Aluminium busbar 2x35x140.1 mm – series",
+   "es": "Barra de aluminio 2x35x140,1 mm – serie"
+  },
+  "Alüminyum Bara 2x35x60.7 mm – Kutup": {
+   "en": "Aluminium busbar 2x35x60.7 mm – terminal",
+   "es": "Barra de aluminio 2x35x60,7 mm – polo"
+  },
+  "Alüminyum Bara 2x35x60.7 mm – Seri": {
+   "en": "Aluminium busbar 2x35x60.7 mm – series",
+   "es": "Barra de aluminio 2x35x60,7 mm – serie"
+  },
+  "Alüminyum Bara 2x35x94 mm – Kutup": {
+   "en": "Aluminium busbar 2x35x94 mm – terminal",
+   "es": "Barra de aluminio 2x35x94 mm – polo"
+  },
+  "Alüminyum Bara 2x70x25mm KUTUP BARA": {
+   "en": "Aluminium busbar 2x70x25mm terminal busbar",
+   "es": "Barra de aluminio 2x70x25mm barra de polo"
+  },
+  "Alüminyum Bara 2x70x25mm SERİ BARA": {
+   "en": "Aluminium busbar 2x70x25mm series busbar",
+   "es": "Barra de aluminio 2x70x25mm barra serie"
+  },
+  "Ambalaj 5kWh 100x70 cm": {
+   "en": "Packaging 5kWh 100x70 cm",
+   "es": "Embalaje 5kWh 100x70 cm"
+  },
+  "BMS DALY ESS 16S 100A": {
+   "en": "BMS DALY ESS 16S 100A",
+   "es": "BMS DALY ESS 16S 100A"
+  },
+  "BMS DALY ESS 16S 200A": {
+   "en": "BMS DALY ESS 16S 200A",
+   "es": "BMS DALY ESS 16S 200A"
+  },
+  "BMS Ekranı JK LCD": {
+   "en": "BMS display JK LCD",
+   "es": "Pantalla BMS JK LCD"
+  },
+  "BMS Ekranı UDAN": {
+   "en": "BMS display UDAN",
+   "es": "Pantalla BMS UDAN"
+  },
+  "BMS JK 40A": {
+   "en": "BMS JK 40A",
+   "es": "BMS JK 40A"
+  },
+  "BMS JK B2A8S20P 8S 200A": {
+   "en": "BMS JK B2A8S20P 8S 200A",
+   "es": "BMS JK B2A8S20P 8S 200A"
+  },
+  "BMS JK BD6A24S20P 8–24S 200A": {
+   "en": "BMS JK BD6A24S20P 8–24S 200A",
+   "es": "BMS JK BD6A24S20P 8–24S 200A"
+  },
+  "BMS UDAN + PDU Seti": {
+   "en": "BMS UDAN + PDU set",
+   "es": "Juego BMS UDAN + PDU"
+  },
+  "BMU GCE HV (Kablaj Dahil Set)": {
+   "en": "BMU GCE HV (set incl. wiring)",
+   "es": "BMU GCE HV (juego con cableado)"
+  },
+  "Buton On-Off": {
+   "en": "On-Off button",
+   "es": "Pulsador On-Off"
+  },
+  "Buton Push": {
+   "en": "Push button",
+   "es": "Pulsador"
+  },
+  "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – HV": {
+   "en": "CCS cell contacting system 1P8S 100Ah – HV",
+   "es": "Sistema de conexión de celdas CCS 1P8S 100Ah – HV"
+  },
+  "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – LV": {
+   "en": "CCS cell contacting system 1P8S 100Ah – LV",
+   "es": "Sistema de conexión de celdas CCS 1P8S 100Ah – LV"
+  },
+  "Cıvata M10x20 Altıköşe Başlı (AKB)": {
+   "en": "Bolt M10x20 hex head",
+   "es": "Tornillo M10x20 cabeza hexagonal"
+  },
+  "Cıvata M10x20 Havşa Başlı İmbus": {
+   "en": "Bolt M10x20 countersunk hex socket",
+   "es": "Tornillo M10x20 avellanado allen"
+  },
+  "Cıvata M12x20 Havşa Başlı İmbus": {
+   "en": "Bolt M12x20 countersunk hex socket",
+   "es": "Tornillo M12x20 avellanado allen"
+  },
+  "Cıvata M3x8 Flanşlı Bombe Başlı Torx": {
+   "en": "Bolt M3x8 flanged button head Torx",
+   "es": "Tornillo M3x8 cabeza redonda con brida Torx"
+  },
+  "Cıvata M4x12 Bombe Başlı Torx": {
+   "en": "Bolt M4x12 button head Torx",
+   "es": "Tornillo M4x12 cabeza redonda Torx"
+  },
+  "Cıvata M4x12 Flanşlı Bombe Başlı Torx": {
+   "en": "Bolt M4x12 flanged button head Torx",
+   "es": "Tornillo M4x12 cabeza redonda con brida Torx"
+  },
+  "Cıvata M4x12 Havşa Başlı Torx": {
+   "en": "Bolt M4x12 countersunk Torx",
+   "es": "Tornillo M4x12 avellanado Torx"
+  },
+  "Cıvata M4x16 Flanşlı Bombe Başlı Torx": {
+   "en": "Bolt M4x16 flanged button head Torx",
+   "es": "Tornillo M4x16 cabeza redonda con brida Torx"
+  },
+  "Cıvata M4x8 Havşa Başlı Torx": {
+   "en": "Bolt M4x8 countersunk Torx",
+   "es": "Tornillo M4x8 avellanado Torx"
+  },
+  "Cıvata M5x10 Yıldız Silindir Başlı (YSB)": {
+   "en": "Bolt M5x10 cheese head Phillips",
+   "es": "Tornillo M5x10 cabeza cilíndrica Phillips"
+  },
+  "Cıvata M5x12 Altıköşe Başlı İnox A2 (DIN 933)": {
+   "en": "Bolt M5x12 hex head, stainless A2 (DIN 933)",
+   "es": "Tornillo M5x12 cabeza hexagonal, inox A2 (DIN 933)"
+  },
+  "Cıvata M5x12 Flanşlı Bombe Başlı Torx": {
+   "en": "Bolt M5x12 flanged button head Torx",
+   "es": "Tornillo M5x12 cabeza redonda con brida Torx"
+  },
+  "Cıvata M6x100 İmbus Yarım Diş": {
+   "en": "Bolt M6x100 hex socket, half thread",
+   "es": "Tornillo M6x100 allen, rosca parcial"
+  },
+  "Cıvata M6x12 Altıköşe Başlı (AKB)": {
+   "en": "Bolt M6x12 hex head",
+   "es": "Tornillo M6x12 cabeza hexagonal"
+  },
+  "Cıvata M6x12 Flanşlı Bombe Başlı Torx": {
+   "en": "Bolt M6x12 flanged button head Torx",
+   "es": "Tornillo M6x12 cabeza redonda con brida Torx"
+  },
+  "Cıvata M6x16 Altıköşe Başlı (AKB)": {
+   "en": "Bolt M6x16 hex head",
+   "es": "Tornillo M6x16 cabeza hexagonal"
+  },
+  "Cıvata M6x16 Altıköşe Başlı Krom": {
+   "en": "Bolt M6x16 hex head, chrome",
+   "es": "Tornillo M6x16 cabeza hexagonal, cromado"
+  },
+  "Cıvata M6x16 Flanşlı Bombe Başlı Torx": {
+   "en": "Bolt M6x16 flanged button head Torx",
+   "es": "Tornillo M6x16 cabeza redonda con brida Torx"
+  },
+  "Cıvata M6x180 İmbus": {
+   "en": "Bolt M6x180 hex socket",
+   "es": "Tornillo M6x180 allen"
+  },
+  "Cıvata M6x20 Altıköşe Başlı (AKB)": {
+   "en": "Bolt M6x20 hex head",
+   "es": "Tornillo M6x20 cabeza hexagonal"
+  },
+  "Cıvata M6x20 Altıköşe Başlı Krom": {
+   "en": "Bolt M6x20 hex head, chrome",
+   "es": "Tornillo M6x20 cabeza hexagonal, cromado"
+  },
+  "Cıvata M6x20 Flanşlı Bombe Başlı Torx": {
+   "en": "Bolt M6x20 flanged button head Torx",
+   "es": "Tornillo M6x20 cabeza redonda con brida Torx"
+  },
+  "Cıvata M6x50 Yıldız Silindir Başlı (YSB)": {
+   "en": "Bolt M6x50 cheese head Phillips",
+   "es": "Tornillo M6x50 cabeza cilíndrica Phillips"
+  },
+  "Cıvata M8x40 Altıköşe Başlı Krom": {
+   "en": "Bolt M8x40 hex head, chrome",
+   "es": "Tornillo M8x40 cabeza hexagonal, cromado"
+  },
+  "Destek Parçası PETG (3D Baskı)": {
+   "en": "Support part PETG (3D printed)",
+   "es": "Pieza de soporte PETG (impresión 3D)"
+  },
+  "EVA İzolasyon Hücre Arası – 100Ah": {
+   "en": "EVA inter-cell insulation – 100Ah",
+   "es": "Aislamiento EVA entre celdas – 100Ah"
+  },
+  "EVA İzolasyon Hücre Arası – 105Ah": {
+   "en": "EVA inter-cell insulation – 105Ah",
+   "es": "Aislamiento EVA entre celdas – 105Ah"
+  },
+  "End Plate 100Ah Modül": {
+   "en": "End plate 100Ah module",
+   "es": "Placa final 100Ah módulo"
+  },
+  "End Plate 105Ah Modül": {
+   "en": "End plate 105Ah module",
+   "es": "Placa final 105Ah módulo"
+  },
+  "End Plate 304Ah Modül": {
+   "en": "End plate 304Ah module",
+   "es": "Placa final 304Ah módulo"
+  },
+  "Etiket COM Haberleşme": {
+   "en": "Label COM communication",
+   "es": "Etiqueta COM comunicación"
+  },
+  "Etiket Güvenlik Uyarı": {
+   "en": "Label safety warning",
+   "es": "Etiqueta advertencia de seguridad"
+  },
+  "Etiket Lityum Power": {
+   "en": "Label Lithium Power",
+   "es": "Etiqueta Lithium Power"
+  },
+  "Etiket On-Off": {
+   "en": "Label On-Off",
+   "es": "Etiqueta On-Off"
+  },
+  "Etiket Pozitif / Negatif": {
+   "en": "Label positive / negative",
+   "es": "Etiqueta positivo / negativo"
+  },
+  "Etiket Seti Kalite Kontrol": {
+   "en": "Quality control label set",
+   "es": "Juego de etiquetas de control de calidad"
+  },
+  "FR4 Epoksi Levha 0.5 mm": {
+   "en": "FR4 epoxy sheet 0.5 mm",
+   "es": "Placa epoxi FR4 0,5 mm"
+  },
+  "Kablo 35 mm² – Kırmızı": {
+   "en": "Cable 35 mm² – red",
+   "es": "Cable 35 mm² – rojo"
+  },
+  "Kablo 35 mm² – Siyah": {
+   "en": "Cable 35 mm² – black",
+   "es": "Cable 35 mm² – negro"
+  },
+  "Kablo DT8 (Haberleşme)": {
+   "en": "DT8 cable (communication)",
+   "es": "Cable DT8 (comunicación)"
+  },
+  "Kablo Pabucu Bakır 16 mm² M6 (SKP)": {
+   "en": "Copper cable lug 16 mm² M6 (SKP)",
+   "es": "Terminal de cobre 16 mm² M6 (SKP)"
+  },
+  "Kablo Pabucu Bakır 25 mm² M6 (SKP)": {
+   "en": "Copper cable lug 25 mm² M6 (SKP)",
+   "es": "Terminal de cobre 25 mm² M6 (SKP)"
+  },
+  "Kablo Pabucu Bakır 25 mm² M8 (SKP)": {
+   "en": "Copper cable lug 25 mm² M8 (SKP)",
+   "es": "Terminal de cobre 25 mm² M8 (SKP)"
+  },
+  "Kablo Pabucu Bakır 35 mm² M10 (SKP)": {
+   "en": "Copper cable lug 35 mm² M10 (SKP)",
+   "es": "Terminal de cobre 35 mm² M10 (SKP)"
+  },
+  "Kablo Pabucu Bakır 35 mm² M6 (SKP)": {
+   "en": "Copper cable lug 35 mm² M6 (SKP)",
+   "es": "Terminal de cobre 35 mm² M6 (SKP)"
+  },
+  "Kablo Pabucu Bakır 35 mm² M8 (SKP)": {
+   "en": "Copper cable lug 35 mm² M8 (SKP)",
+   "es": "Terminal de cobre 35 mm² M8 (SKP)"
+  },
+  "Kablo Pabucu Bakır 70 mm² M10 (SKP)": {
+   "en": "Copper cable lug 70 mm² M10 (SKP)",
+   "es": "Terminal de cobre 70 mm² M10 (SKP)"
+  },
+  "Kablo Pabucu Bakır 70 mm² M6 (SKP)": {
+   "en": "Copper cable lug 70 mm² M6 (SKP)",
+   "es": "Terminal de cobre 70 mm² M6 (SKP)"
+  },
+  "Kablo Pabucu Bakır 70 mm² M8 (SKP)": {
+   "en": "Copper cable lug 70 mm² M8 (SKP)",
+   "es": "Terminal de cobre 70 mm² M8 (SKP)"
+  },
+  "Kablo Pabucu İzoleli 0.5–1.5 mm² M6": {
+   "en": "Insulated cable lug 0.5–1.5 mm² M6",
+   "es": "Terminal aislado 0,5–1,5 mm² M6"
+  },
+  "Kablo Pabucu İzoleli 4–6 mm² M8": {
+   "en": "Insulated cable lug 4–6 mm² M8",
+   "es": "Terminal aislado 4–6 mm² M8"
+  },
+  "Kablo Pabucu İzolesiz 4 mm (Gwest)": {
+   "en": "Non-insulated terminal 4 mm (Gwest)",
+   "es": "Terminal sin aislar 4 mm (Gwest)"
+  },
+  "Kablo Power (Şebeke) 3x1.5 mm²": {
+   "en": "Mains power cable 3x1.5 mm²",
+   "es": "Cable de red 3x1,5 mm²"
+  },
+  "Kablo Rakoru PG21": {
+   "en": "Cable gland PG21",
+   "es": "Prensaestopas PG21"
+  },
+  "Kablo Sense (Sinyal) 0.5 mm²": {
+   "en": "Sense (signal) cable 0.5 mm²",
+   "es": "Cable de señal (sense) 0,5 mm²"
+  },
+  "Kablo SİAF Silikon 16 mm² – Kırmızı": {
+   "en": "SiAF silicone cable 16 mm² – red",
+   "es": "Cable de silicona SiAF 16 mm² – rojo"
+  },
+  "Kablo SİAF Silikon 16 mm² – Siyah": {
+   "en": "SiAF silicone cable 16 mm² – black",
+   "es": "Cable de silicona SiAF 16 mm² – negro"
+  },
+  "Kablo SİAF Silikon 25 mm² – Kırmızı": {
+   "en": "SiAF silicone cable 25 mm² – red",
+   "es": "Cable de silicona SiAF 25 mm² – rojo"
+  },
+  "Kablo SİAF Silikon 25 mm² – Siyah": {
+   "en": "SiAF silicone cable 25 mm² – black",
+   "es": "Cable de silicona SiAF 25 mm² – negro"
+  },
+  "Kablo SİAF Silikon 70 mm² – Kırmızı": {
+   "en": "SiAF silicone cable 70 mm² – red",
+   "es": "Cable de silicona SiAF 70 mm² – rojo"
+  },
+  "Kablo SİAF Silikon 70 mm² – Siyah": {
+   "en": "SiAF silicone cable 70 mm² – black",
+   "es": "Cable de silicona SiAF 70 mm² – negro"
+  },
+  "Kablo Çorabı 12 mm": {
+   "en": "Braided sleeve 12 mm",
+   "es": "Malla protectora 12 mm"
+  },
+  "Kablo Çorabı 6 mm": {
+   "en": "Braided sleeve 6 mm",
+   "es": "Malla protectora 6 mm"
+  },
+  "Kablo Çorabı – Kırmızı": {
+   "en": "Braided sleeve – red",
+   "es": "Malla protectora – rojo"
+  },
+  "Kablo Çorabı – Siyah": {
+   "en": "Braided sleeve – black",
+   "es": "Malla protectora – negro"
+  },
+  "Kasa 15kWh LV": {
+   "en": "Enclosure 15kWh LV",
+   "es": "Carcasa 15kWh LV"
+  },
+  "Kasa Forklift 80V 304Ah Ağırlıklı (Tek Parça, 650 kg)": {
+   "en": "Enclosure forklift 80V 304Ah, ballasted (one piece, 650 kg)",
+   "es": "Carcasa carretilla 80V 304Ah, con lastre (una pieza, 650 kg)"
+  },
+  "Kasa Manlift 24V 304Ah (Ağırlıksız)": {
+   "en": "Enclosure manlift 24V 304Ah (no ballast)",
+   "es": "Carcasa plataforma 24V 304Ah (sin lastre)"
+  },
+  "Kasa Manlift 48V 315Ah": {
+   "en": "Enclosure manlift 48V 315Ah",
+   "es": "Carcasa plataforma 48V 315Ah"
+  },
+  "Kasa Manlift 48V 420Ah": {
+   "en": "Enclosure manlift 48V 420Ah",
+   "es": "Carcasa plataforma 48V 420Ah"
+  },
+  "Kasa Parçası REMA DIN 320 Kapağı (Forklift)": {
+   "en": "REMA DIN 320 cover (forklift)",
+   "es": "Tapa REMA DIN 320 (carretilla)"
+  },
+  "Kasa Parçası REMA DIN 320 Tutucu (Forklift)": {
+   "en": "REMA DIN 320 holder (forklift)",
+   "es": "Soporte REMA DIN 320 (carretilla)"
+  },
+  "Kasa T15": {
+   "en": "Enclosure T15",
+   "es": "Carcasa T15"
+  },
+  "Kasa T16": {
+   "en": "Enclosure T16",
+   "es": "Carcasa T16"
+  },
+  "Kasa T17": {
+   "en": "Enclosure T17",
+   "es": "Carcasa T17"
+  },
+  "Koli 22x53x66 cm": {
+   "en": "Carton box 22x53x66 cm",
+   "es": "Caja de cartón 22x53x66 cm"
+  },
+  "Konnektör Bolt M10 – Siyah": {
+   "en": "Connector Bolt M10 – black",
+   "es": "Conector Bolt M10 – negro"
+  },
+  "Konnektör Bolt M10 – Turuncu": {
+   "en": "Connector Bolt M10 – orange",
+   "es": "Conector Bolt M10 – naranja"
+  },
+  "Konnektör Bolt M6 120A – Siyah (LSE120A)": {
+   "en": "Connector Bolt M6 120A – black (LSE120A)",
+   "es": "Conector Bolt M6 120A – negro (LSE120A)"
+  },
+  "Konnektör Bolt M6 120A – Turuncu (LSE120A)": {
+   "en": "Connector Bolt M6 120A – orange (LSE120A)",
+   "es": "Conector Bolt M6 120A – naranja (LSE120A)"
+  },
+  "Konnektör CN06 120A – Siyah": {
+   "en": "Connector CN06 120A – black",
+   "es": "Conector CN06 120A – negro"
+  },
+  "Konnektör CN06 120A – Turuncu": {
+   "en": "Connector CN06 120A – orange",
+   "es": "Conector CN06 120A – naranja"
+  },
+  "Konnektör CN08 250A – Siyah": {
+   "en": "Connector CN08 250A – black",
+   "es": "Conector CN08 250A – negro"
+  },
+  "Konnektör CN08 250A – Turuncu": {
+   "en": "Connector CN08 250A – orange",
+   "es": "Conector CN08 250A – naranja"
+  },
+  "Konnektör Mike 8'li – Dişi": {
+   "en": "Connector Mike 8-pin – female",
+   "es": "Conector Mike 8 pines – hembra"
+  },
+  "Konnektör Mike 8'li – Erkek": {
+   "en": "Connector Mike 8-pin – male",
+   "es": "Conector Mike 8 pines – macho"
+  },
+  "Konnektör REMA DIN 320A – Dişi": {
+   "en": "Connector REMA DIN 320A – female",
+   "es": "Conector REMA DIN 320A – hembra"
+  },
+  "Konnektör REMA DIN 320A – Erkek": {
+   "en": "Connector REMA DIN 320A – male",
+   "es": "Conector REMA DIN 320A – macho"
+  },
+  "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)": {
+   "en": "Connector Weipu IP68 LV 5-pin – socket (SP1712/S5)",
+   "es": "Conector Weipu IP68 LV 5 pines – zócalo (SP1712/S5)"
+  },
+  "Kulp Katlanabilir Uzun": {
+   "en": "Handle, folding, long",
+   "es": "Asa plegable larga"
+  },
+  "Kulp Krom": {
+   "en": "Handle, chrome",
+   "es": "Asa cromada"
+  },
+  "Kulp Kısa Katlanır": {
+   "en": "Handle, folding, short",
+   "es": "Asa plegable corta"
+  },
+  "Kulp Plastik Gömme": {
+   "en": "Handle, recessed plastic",
+   "es": "Asa empotrada de plástico"
+  },
+  "Kutu Seti ESS 5kWh HV": {
+   "en": "Enclosure set ESS 5kWh HV",
+   "es": "Juego de carcasa ESS 5kWh HV"
+  },
+  "Kutu Seti ESS 5kWh LV Eco": {
+   "en": "Enclosure set ESS 5kWh LV Eco",
+   "es": "Juego de carcasa ESS 5kWh LV Eco"
+  },
+  "Kutu Seti ESS 5kWh LV Pro": {
+   "en": "Enclosure set ESS 5kWh LV Pro",
+   "es": "Juego de carcasa ESS 5kWh LV Pro"
+  },
+  "Kutu Seti Forklift 48V 420Ah": {
+   "en": "Enclosure set forklift 48V 420Ah",
+   "es": "Juego de carcasa carretilla 48V 420Ah"
+  },
+  "Kutu Seti Forklift 48V 608Ah": {
+   "en": "Enclosure set forklift 48V 608Ah",
+   "es": "Juego de carcasa carretilla 48V 608Ah"
+  },
+  "Kutu Seti Forklift 80V 420Ah": {
+   "en": "Enclosure set forklift 80V 420Ah",
+   "es": "Juego de carcasa carretilla 80V 420Ah"
+  },
+  "Kutu Seti Forklift 80V 608Ah": {
+   "en": "Enclosure set forklift 80V 608Ah",
+   "es": "Juego de carcasa carretilla 80V 608Ah"
+  },
+  "Kutu Seti Transpalet 24V (Şarj Aletli)": {
+   "en": "Enclosure set pallet truck 24V (with charger)",
+   "es": "Juego de carcasa transpaleta 24V (con cargador)"
+  },
+  "LFP Prizmatik Hücre CALB 72AH": {
+   "en": "LFP prismatic cell CALB 72AH",
+   "es": "Celda prismática LFP CALB 72AH"
+  },
+  "LFP Prizmatik Hücre EVE LF100LA": {
+   "en": "LFP prismatic cell EVE LF100LA",
+   "es": "Celda prismática LFP EVE LF100LA"
+  },
+  "LFP Prizmatik Hücre EVE LF105": {
+   "en": "LFP prismatic cell EVE LF105",
+   "es": "Celda prismática LFP EVE LF105"
+  },
+  "LFP Prizmatik Hücre EVE LF304": {
+   "en": "LFP prismatic cell EVE LF304",
+   "es": "Celda prismática LFP EVE LF304"
+  },
+  "Makaron 12.7 mm – Kırmızı": {
+   "en": "Heat-shrink tube 12.7 mm – red",
+   "es": "Tubo termorretráctil 12,7 mm – rojo"
+  },
+  "Makaron 12.7 mm – Siyah": {
+   "en": "Heat-shrink tube 12.7 mm – black",
+   "es": "Tubo termorretráctil 12,7 mm – negro"
+  },
+  "Makaron 16 mm – Kırmızı": {
+   "en": "Heat-shrink tube 16 mm – red",
+   "es": "Tubo termorretráctil 16 mm – rojo"
+  },
+  "Makaron 16 mm – Siyah": {
+   "en": "Heat-shrink tube 16 mm – black",
+   "es": "Tubo termorretráctil 16 mm – negro"
+  },
+  "Makaron 2 mm – Siyah": {
+   "en": "Heat-shrink tube 2 mm – black",
+   "es": "Tubo termorretráctil 2 mm – negro"
+  },
+  "Makaron 20 mm – Kırmızı": {
+   "en": "Heat-shrink tube 20 mm – red",
+   "es": "Tubo termorretráctil 20 mm – rojo"
+  },
+  "Makaron 20 mm – Siyah": {
+   "en": "Heat-shrink tube 20 mm – black",
+   "es": "Tubo termorretráctil 20 mm – negro"
+  },
+  "Mapa M12": {
+   "en": "Eye bolt M12",
+   "es": "Cáncamo M12"
+  },
+  "Modül Çemberi DPP Mavi 15x0.90 mm": {
+   "en": "Module strap DPP blue 15x0.90 mm",
+   "es": "Fleje de módulo DPP azul 15x0,90 mm"
+  },
+  "Pop Perçin M4x6": {
+   "en": "Blind rivet M4x6",
+   "es": "Remache ciego M4x6"
+  },
+  "Pul M5": {
+   "en": "Washer M5",
+   "es": "Arandela M5"
+  },
+  "Pul M6 Kalın (2 mm)": {
+   "en": "Washer M6 thick (2 mm)",
+   "es": "Arandela M6 gruesa (2 mm)"
+  },
+  "REMA Haberleşme Pin Seti (Dişi + Erkek)": {
+   "en": "REMA communication pin set (female + male)",
+   "es": "Juego de pines de comunicación REMA (hembra + macho)"
+  },
+  "REMA Yuvası Metal": {
+   "en": "REMA housing, metal",
+   "es": "Alojamiento REMA metálico"
+  },
+  "Rondela M10 Yaylı": {
+   "en": "Spring washer M10",
+   "es": "Arandela de muelle M10"
+  },
+  "Rondela M4 Tırtıklı": {
+   "en": "Serrated washer M4",
+   "es": "Arandela dentada M4"
+  },
+  "Sigorta MTA Megaval 200A": {
+   "en": "Fuse MTA Megaval 200A",
+   "es": "Fusible MTA Megaval 200A"
+  },
+  "Soket Power – On-Off Butonlu": {
+   "en": "Power socket with On-Off switch",
+   "es": "Zócalo de red con interruptor On-Off"
+  },
+  "Somun M6 Flanşlı Fiberli": {
+   "en": "Nut M6 flanged, nylon insert",
+   "es": "Tuerca M6 con brida, autoblocante"
+  },
+  "Somun Perçin M4": {
+   "en": "Rivet nut M4",
+   "es": "Tuerca remachable M4"
+  },
+  "Somun Perçin M5": {
+   "en": "Rivet nut M5",
+   "es": "Tuerca remachable M5"
+  },
+  "Somun Perçin M6": {
+   "en": "Rivet nut M6",
+   "es": "Tuerca remachable M6"
+  },
+  "Somun ve Pul Somun M8": {
+   "en": "Nut M8",
+   "es": "Tuerca M8"
+  },
+  "Somun ve Pul Somun M8 Flanşlı Fiberli": {
+   "en": "Nut M8 flanged, nylon insert",
+   "es": "Tuerca M8 con brida, autoblocante"
+  },
+  "Spacer M3x20": {
+   "en": "Spacer M3x20",
+   "es": "Separador M3x20"
+  },
+  "Strafor Levha 40x16x4.5 cm (14 dns)": {
+   "en": "EPS foam sheet 40x16x4.5 cm (14 dns)",
+   "es": "Plancha de EPS 40x16x4,5 cm (14 dns)"
+  },
+  "Strafor Levha 50x16x2.5 cm (14 dns)": {
+   "en": "EPS foam sheet 50x16x2.5 cm (14 dns)",
+   "es": "Plancha de EPS 50x16x2,5 cm (14 dns)"
+  },
+  "Strafor Levha 50x63x2 cm (14 dns)": {
+   "en": "EPS foam sheet 50x63x2 cm (14 dns)",
+   "es": "Plancha de EPS 50x63x2 cm (14 dns)"
+  },
+  "Strafor Levha 63x16x3 cm (14 dns)": {
+   "en": "EPS foam sheet 63x16x3 cm (14 dns)",
+   "es": "Plancha de EPS 63x16x3 cm (14 dns)"
+  },
+  "UV Baskı": {
+   "en": "UV print",
+   "es": "Impresión UV"
+  },
+  "Wi-Fi Modülü": {
+   "en": "Wi-Fi module",
+   "es": "Módulo Wi-Fi"
+  },
+  "Yükseltme Somunu M3x20": {
+   "en": "Standoff M3x20",
+   "es": "Separador roscado M3x20"
+  },
+  "Yükseltme Somunu M3x8": {
+   "en": "Standoff M3x8",
+   "es": "Separador roscado M3x8"
+  },
+  "Ürün Etiketi": {
+   "en": "Product label",
+   "es": "Etiqueta de producto"
+  },
+  "Şarj Aleti 24V 50A": {
+   "en": "Charger 24V 50A",
+   "es": "Cargador 24V 50A"
+  }
+ }
+}

@@ -1,5 +1,6 @@
 """Müşteriye/ortağa verilecek ürün reçetesi + fiyat dökümü dosyasını üretir.
-Kullanım: python3 scripts/recete_uret.py <katalog.json> <kod> "<Firma adı>" [carpan=1.05]
+Kullanım: python3 scripts/recete_uret.py <katalog.json> <kod> "<Firma adı>" [carpan=1.05] [kar_payi=0.5]
+kar_payi verilirse sayfada satış fiyatı + kâr paylaşımı (Cataless payı = kâr × kar_payi) hesabı açılır.
 <katalog.json>: Üretim Planlama veritabanındaki katalog/v1 (gerçek fiyatlar; repoya KONMAZ).
 Her malzeme birim fiyatı × carpan yazılır; gider kalemleri (işçilik %12, amortisman/yönetim %3,
 garanti %3, finans %2) bu malzeme toplamı üzerinden hesaplanır. E-Bike ürünleri dahil edilmez.
@@ -8,6 +9,7 @@ import json, sys, os
 R = os.path.join(os.path.dirname(__file__), "..", "data")
 kat, kod, firma = sys.argv[1], sys.argv[2], sys.argv[3]
 carpan = float(sys.argv[4]) if len(sys.argv) > 4 else 1.05
+kar_payi = float(sys.argv[5]) if len(sys.argv) > 5 else None
 K = json.load(open(kat)); K = K.get("data", K)
 if K["malzemeler"] and isinstance(K["malzemeler"][0], list):  # kısa biçim: [id, ad, birim, fiyat, grup]
     K = {"malzemeler": [dict(zip(("id", "ad", "birim", "fiyat", "grup"), m)) for m in K["malzemeler"]],
@@ -32,9 +34,9 @@ for p in K["urunler"]:
     u = S.get(p["id"], {}); sp = P.get(p["id"], {})
     urunler.append({"id": p["id"], "ad": p["ad"], "grup": p["grup"], "model": sp.get("code") or p["model"],
                     "kwh": u.get("kwh"), "V": u.get("V"), "Ah": u.get("Ah"), "hucre": u.get("hucre"), "hucreAdet": u.get("hucreAdet"),
-                    "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "agirlik_kg") if k in sp},
+                    "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "spec_es", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "olcu_not_es", "olcu_eks_es", "agirlik_kg") if k in sp},
                     "satirlar": satir, "malzeme": mal, "gider": gider, "toplam": round(mal + sum(g["tutar"] for g in gider), 2)})
-out = {"firma": firma, "tarih": "", "para": "USD", "urunler": urunler}
+out = {"firma": firma, "tarih": "", "para": "USD", **({"kar_payi": kar_payi} if kar_payi else {}), "urunler": urunler}
 import datetime; out["tarih"] = datetime.date.today().isoformat()
 json.dump(out, open(f"{R}/recete/{kod}.json", "w"), ensure_ascii=False, indent=1)
 for u in urunler: print(f'{u["model"]:16} {u["ad"][:30]:30} malzeme {u["malzeme"]:9.2f}  toplam {u["toplam"]:9.2f}  ({len(u["satirlar"])} kalem)')
