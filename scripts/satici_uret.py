@@ -19,7 +19,7 @@ for b in B["bayiler"]:
         sp = P.get(u["id"], {})
         urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} |
                        {"model": sp.get("code") or u.get("model"), "taban": taban,
-                        "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en") if k in sp}})
+                        "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "agirlik_kg") if k in sp}})
     # Özel paket: her aile için birim değerler × (1 + sektör oranı) × (1 + min. kâr); maliyet ve oranlar dosyada yok
     AILE = {"FORKLIFT": "FORKLIFT", "TRANSPALET": "TRANSPALET", "MANLIFT": "MANLIFT / TEMİZLİK", "ESS": "ESS", "E-BIKE": "E-BIKE", "TÜMÜ": "MANLIFT / TEMİZLİK"}
     fiyat = {}

@@ -47,9 +47,14 @@ const S={D:null, sepet:ls.get("sepet",{}), kar:ls.get("kar",null), rKar:ls.get("
 function ozellik(u){ const nmc=/21700|18650|NMC/i.test(u.hucre||""), sp=u.spek||{};
   return {kim:nmc?"Li-ion NMC":"LiFePO₄ (LFP)", hucre:(u.hucre||"–")+" · "+(nmc?"Silindirik":"Prizmatik"), adet:u.hucreAdet?nf0.format(u.hucreAdet)+" adet":"–",
     vnom:sp.v_nom?sp.v_nom+" V":(u.V||"–"), cfg:sp.config||"–", vs:sp.v_charge?sp.v_charge+" V":"–", vk:sp.v_cutoff?sp.v_cutoff+" V":"–", Ah:u.Ah||"–", kwh:nf2.format(u.kwh)+" kWh"}; }
+function ugHtml(sp,en){ if(!sp||!sp.gorsel) return "";
+  const ad=en?"Overall dimensions":"Dış ölçü", ol=en?sp.olcu_en:sp.olcu, ek=en?sp.olcu_eks_en:sp.olcu_eks, nt=en?sp.olcu_not_en:sp.olcu_not;
+  const kg=sp.agirlik_kg?`<div class="ug-kg"><span>${en?"Weight":"Ağırlık"}</span><b>${new Intl.NumberFormat(en?"en-US":"tr-TR").format(sp.agirlik_kg)} kg</b></div>`:"";
+  return `<div class="ug"><figure><img src="${esc(sp.gorsel)}" alt="${en?"3D view":"3D görünüş"}" loading="lazy"></figure>
+    <div class="ug-bilgi"><div class="ug-olcu"><span>${ad} <small>(${esc(ek)})</small></span><b>${esc(ol)}</b><small>${esc(nt)}</small></div>${kg}</div></div>`; }
 function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>{ const L=b.split("\n"), h=L.shift(), it=[];
     for(const l of L){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
-    return `<div class="sb"><h4>${esc(h)}</h4><ul>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<li><span>${esc(i.slice(0,k))}</span><b>${esc(i.slice(k+1).trim())}</b></li>`:`<li class="tam">${esc(i)}</li>`; }).join("")}</ul></div>`; }).join(""); }
+    return `<div class="sb"><h4>${esc(h)}</h4><ul>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<li${/^(Ağırlık|Weight)$/.test(i.slice(0,k).trim())?' class="vurgu"':""}><span>${esc(i.slice(0,k))}</span><b>${esc(i.slice(k+1).trim())}</b></li>`:`<li class="tam">${esc(i)}</li>`; }).join("")}</ul></div>`; }).join(""); }
 function hesap(u){ const rk=S.rKar[u.id]!=null?+S.rKar[u.id]:(S.kar==null?0:+S.kar); const sat=u.taban*(1+rk/100); return {alis:u.taban, rk, sat, kar:sat-u.taban, kdvli:sat*(1+(+S.kdv||0)/100)}; }
 
 function render(){
@@ -70,7 +75,7 @@ function render(){
       return `<div class="dk"><div class="dh"><div class="grow"><h3>${esc(u.ad)}</h3><div class="note">${esc(SEKTOR[g.k]||g.k)} · ${esc(u.model)}</div></div><button class="btn sm" data-sec="${esc(u.id)}">Seçimden çıkar</button></div>
         <dl class="oz"><div><dt>Nominal gerilim</dt><dd>${esc(o.vnom)}</dd></div><div><dt>Kapasite</dt><dd>${esc(o.Ah)}</dd></div><div><dt>Enerji</dt><dd>${esc(o.kwh)}</dd></div><div><dt>Konfigürasyon</dt><dd>${esc(o.cfg)}</dd></div>
           <div><dt>Şarj / kesme gerilimi</dt><dd>${esc(o.vs)} / ${esc(o.vk)}</dd></div><div><dt>Kimya</dt><dd>${esc(o.kim)}</dd></div><div><dt>Hücre</dt><dd>${esc(o.hucre)}</dd></div><div><dt>Hücre sayısı</dt><dd>${esc(o.adet)}</dd></div></dl>
-        ${metin?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${S.dil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${S.dil==="en"}">EN</button></span></summary><div class="spek">${spekHtml(metin)}</div></details>`:""}
+        ${ugHtml(sp,S.dil==="en")}${metin?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${S.dil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${S.dil==="en"}">EN</button></span></summary><div class="spek">${spekHtml(metin)}</div></details>`:""}
         <div class="merdiven">
           <div class="adim alis"><div class="l">Alış fiyatınız</div><div class="v">${usd(r.alis)}</div><div class="s">KDV hariç · Adana teslim, kargo hariç${kur?"<br>"+tl(r.alis*kur):""}</div></div>
           <div class="adim sat"><div class="l">Satış fiyatınız</div><div class="v">${usd(r.sat)}</div><div class="s">KDV hariç · kârınız %${nf1.format(r.rk)} = ${usd(r.kar)}${kur?"<br>"+tl(r.sat*kur):""}</div></div>
