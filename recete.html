@@ -318,7 +318,7 @@ function render(){
   for(const b of document.querySelectorAll("#dilSec button")) b.setAttribute("aria-pressed",b.dataset.dil===dil);
   if(!D){ if(SIFRELI) kilitEkrani(false); return; } const h=location.hash.slice(1), i=D.urunler.findIndex(u=>u.id===h);
   $("#altBaslik").textContent=D.firma+" · "+tx("baslik"); document.title="CATALESS · "+D.firma+" · "+tx("baslik"); setSync("ok",tx("guncel")+" "+tarih(D.tarih));
-  $("#tabs").innerHTML=`<a aria-current="page">${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
+  $("#tabs").innerHTML=`<a aria-current="page">${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+(IC()?`<a href="planlama.html">Üretim Planlama</a>`:"")+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
   let g=null; const tkA=TK&&h==="teklif"; const menu=`<a href="#ozet"${i<0&&!tkA?' aria-current="page"':""}><b>${tx("ozet")}</b></a>`+(TK?`<a href="#teklif"${tkA?' aria-current="page"':""}><b>${tt("menu")}</b><span>${TEK.satirlar.length||""}</span></a>`:"")+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(sektor(u.grup))}</h3>`:""; g=u.grup; const x=hesap(u);
     return t+`<a href="#${esc(u.id)}"${u.id===h?' aria-current="page"':""}>${esc(u.ad.replace(/^Eklemli Manlift\s*/i,""))}<span>${x?para(x.f,x.pb):usd(u.toplam)}</span></a>`; }).join("");
   $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="${tx("urunK")}">${menu}</nav><div>${i<0?(tkA?teklifSayfa():ozet()):urunSayfa(D.urunler[i],i)}</div></div>`;

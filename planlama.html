@@ -1,0 +1,51 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CATALESS Üretim Planlama</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="assets/ortak.css">
+</head><body>
+<header class="top"><div class="wrap"><div class="row1">
+  <div class="brand"><img src="assets/logo.png" alt="CATALESS Energy Storage Systems"><small>Üretim · Satınalma · Stok</small></div>
+  <div class="sync" id="sync"><span class="dot"></span><span id="syncText">Şifre ile korunuyor</span></div>
+</div></div><div class="tabbar"><div class="wrap"><nav class="tabs"></nav></div></div></header>
+<main class="wrap" id="app"><div class="panel"><div class="empty"><b>Yükleniyor…</b></div></div></main>
+<script>
+{
+"use strict";
+const $=q=>document.querySelector(q);
+const SK="recete-sifre-yonetim-y7ybse";
+let V=null;
+async function coz(v,pw){
+  const raw=Uint8Array.from(atob(v.veri),c=>c.charCodeAt(0)), salt=raw.slice(8,16), ct=raw.slice(16);
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:v.iter,hash:"SHA-256"},km,384));
+  const key=await crypto.subtle.importKey("raw",bits.slice(0,32),"AES-CBC",false,["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-CBC",iv:bits.slice(32)},key,ct)); }
+function ac(html){ document.open(); document.write(html); document.close(); }
+function kilit(hata){
+  $("#app").innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><div class="ph"><h2>Üretim Planlama · şifre</h2></div>
+    <form id="kilit" class="pb" style="display:flex;flex-direction:column;gap:12px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px">Şifre<input class="inp wide" id="sifre" type="password" autocomplete="current-password" style="font-size:16px;padding:8px 10px"></label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="hatirla" checked> Bu cihazda hatırla</label>
+      ${hata?'<div class="banner bad" style="margin:0">Şifre yanlış.</div>':""}
+      <button class="btn primary" type="submit">Aç</button></form>
+    <div class="note" style="padding:0 16px 14px">Aynı şifre ürün listesi, fiyat ve TDS sayfasını da açar.</div></div>`;
+  setTimeout(()=>$("#sifre")&&$("#sifre").focus(),50); }
+async function dene(pw,hatirla){
+  let html; try{ html=await coz(V,pw); }catch(_){ return false; }
+  try{ (hatirla?localStorage:sessionStorage).setItem(SK,pw); }catch(_){}
+  ac(html); return true; }
+document.addEventListener("submit",async e=>{ if(e.target.id!=="kilit") return; e.preventDefault();
+  const b=e.target.querySelector("button"); b.disabled=true; b.textContent="Açılıyor…";
+  if(!await dene($("#sifre").value,$("#hatirla").checked)) kilit(true); });
+(async()=>{
+  try{ const r=await fetch("data/planlama.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw 0; V=await r.json(); }
+  catch(_){ $("#app").innerHTML='<div class="panel"><div class="empty"><b>Yüklenemedi.</b><br>Bağlantıyı kontrol edip sayfayı yenileyin.</div></div>'; return; }
+  let pw=null; try{ pw=localStorage.getItem(SK); if(pw){ if(await dene(pw,true)) return; } pw=sessionStorage.getItem(SK); if(pw&&await dene(pw,false)) return; }catch(_){}
+  kilit(false); })();
+}
+</script>
+</body></html>

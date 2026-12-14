@@ -1,0 +1,28 @@
+"""Üretim Planlama uygulamasını (sipariş, ihtiyaç-stok, satınalma talebi, yönetim raporu, stok,
+onaylanan talepler, reçeteler) şifreli olarak bu siteye koyar: planlama.html açılışta şifre sorar.
+Kaynak: cataless-uretim-recete/webapp/CATALESS_Uretim_Planlama_cevrimdisi.html (gerçek fiyatlar; açık hali repoya KONMAZ).
+Kullanım: SIFRE='<şifre>' python3 scripts/planlama_uret.py [kaynak.html]
+Şifre recete.html?k=yonetim-y7ybse ile aynı olmalı (tek girişle ikisi de açılır)."""
+import os, sys, json, subprocess, base64
+B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+src = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Desktop/GitHub/cataless-uretim-recete/webapp/CATALESS_Uretim_Planlama_cevrimdisi.html")
+sifre = os.environ.get("SIFRE") or sys.exit("SIFRE ortam değişkeni gerekli")
+IC_KOD = "yonetim-y7ybse"; ITER = 300000
+h = open(src, encoding="utf-8").read()
+def R(a, b):
+    global h
+    assert h.count(a) == 1, a[:60]; h = h.replace(a, b)
+R(re_ := '<span>Çevrimdışı sürüm · kayıtlar bu bilgisayardaki tarayıcıda tutulur (reçeteler 14.12.2026).</span>',
+  '<span>Kayıtlar bu cihazın tarayıcısında tutulur · başka cihaza geçerken <b>Yedek al</b> / <b>Yedeği yükle</b> kullanın.</span>')
+R('<a href="#recete"><span class="n">7</span>Reçeteler ve Fiyatlar</a>',
+  f'<a href="#recete"><span class="n">7</span>Reçeteler ve Fiyatlar</a>\n      <a href="recete.html?k={IC_KOD}"><span class="n">8</span>Ürün Listesi · Fiyat · TDS</a>\n'
+  f'      <a href="#" onclick="try{{localStorage.removeItem(\'recete-sifre-{IC_KOD}\');sessionStorage.removeItem(\'recete-sifre-{IC_KOD}\')}}catch(_){{}};location.href=\'planlama.html\';return false">Çıkış</a>')
+R('<title>CATALESS Üretim Planlama</title>', '<title>CATALESS Üretim Planlama</title><meta name="robots" content="noindex">')
+h = h.replace('border:1px solid #E3A36A;background:#fff;', 'border:1px solid #E3A36A;background:#fff;color:#8A4A12;')
+ham = h.encode()
+env = {**os.environ, "SIFRE": sifre}
+sif = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256", "-salt", "-pass", "env:SIFRE"], input=ham, capture_output=True, check=True, env=env).stdout
+geri = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256", "-pass", "env:SIFRE"], input=sif, capture_output=True, check=True, env=env).stdout
+assert geri == ham
+json.dump({"sifreli": 1, "alg": "openssl-aes-256-cbc-pbkdf2-sha256", "iter": ITER, "veri": base64.b64encode(sif).decode()}, open(os.path.join(B, "data/planlama.json"), "w"))
+print(f"data/planlama.json ({len(sif)//1024} KB şifreli)")
