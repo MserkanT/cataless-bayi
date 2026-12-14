@@ -98,7 +98,7 @@ const T={
   malzemeListe:"Malzeme listesi",miktar:"Miktar",birimFiyat:"Birim fiyat",tutar:"Tutar",araToplam:"ara toplamı",
   not1:"Miktarlar 1 adet ürün içindir. Birim fiyatlar USD, KDV hariçtir. İşçilik ve genel giderler malzeme toplamı üzerinden hesaplanır.",
   malzemeTop:"Malzeme toplamı",toplam1:"Toplam maliyet (1 adet)",teslim:"USD, KDV hariç · Adana fabrika teslim, kargo hariç",
-  fiyatBaslik:"Satış fiyatı ve kâr paylaşımı",fiyatGir:"Müşteriye satış fiyatı (1 adet)",paraBirim:"Para birimi",kurEt:"Kur: 1 EUR = ? USD",kurOto:t=>`Avrupa Merkez Bankası kuru · ${t}`,kurEl:"Elle girildi",kurSifirla:"Güncel kuru kullan",kurYok:"EUR ile hesap için kuru girin.",kurNot:"Cataless maliyeti USD’dir; EUR seçildiğinde bu kurla çevrilir.",karOran:"Maliyet üzerine kâr (%)",fiyatOrn:"ör. 6500",
+  fiyatBaslik:"Satış fiyatı ve kâr paylaşımı",fiyatGir:"Müşteriye satış fiyatı (1 adet)",karMarj:"Kâr marjı (satış fiyatı üzerinden)",fiyatBaslikIc:"Satış fiyatı ve kâr",icNot:"Satış fiyatını siz belirlersiniz; fiyat bu cihazda saklanır ve TDS’ye eklenir. Maliyetler gerçek Cataless maliyetidir: müşteriyle paylaşmayın.",icLead:"Cataless standart ürün reçeteleri, gerçek maliyetlerle (satış ve yönetim için, iç kullanım). Her ürün sayfasında malzeme ve maliyet dökümü, satış fiyatı ve kâr hesabı, müşteriye verilecek teknik detaylar (TDS) ve teknik broşürler yer alır. Tutarlar USD, KDV hariç, Adana fabrika teslim.",eksik:n=>`Bu üründe ${n} malzemenin fiyatı henüz girilmedi (kırmızı satırlar); maliyet bu kalemler kadar eksik olabilir.`,fiyatsiz:"fiyat yok",sifreBaslik:"Bu sayfa şifre ile korunuyor",sifre:"Şifre",hatirla:"Bu cihazda hatırla",gir:"Aç",sifreYanlis:"Şifre yanlış.",cikis:"Çıkış",cozuluyor:"Açılıyor…",paraBirim:"Para birimi",kurEt:"Kur: 1 EUR = ? USD",kurOto:t=>`Avrupa Merkez Bankası kuru · ${t}`,kurEl:"Elle girildi",kurSifirla:"Güncel kuru kullan",kurYok:"EUR ile hesap için kuru girin.",kurNot:"Cataless maliyeti USD’dir; EUR seçildiğinde bu kurla çevrilir.",karOran:"Maliyet üzerine kâr (%)",fiyatOrn:"ör. 6500",
   payNot:p=>`Anlaşma gereği kâr %${nf0.format(p*100)} / %${nf0.format(100-p*100)} paylaşılır. Satış fiyatını siz belirlersiniz; fiyat bu cihazda saklanır ve TDS'ye eklenir.`,
   cataPay:"Cataless kâr payı",vtPay:"Sizin kâr payınız",odeme:"Cataless'e ödenecek tutar",odemeNot:"maliyet + Cataless kâr payı",zarar:"Satış fiyatı maliyetin altında.",fiyatYok:"Kâr paylaşımını görmek için satış fiyatını girin.",
   tds:"Teknik detaylar (TDS) — teklife eklenecek",tdsDil:"TDS dili",fiyatEkle:"Fiyatı ekle",adet:"Adet",kopyala:"Kopyala",yazdir:"Yazdır / PDF",kopyalandi:"TDS kopyalandı.",kopyaHata:"Kopyalanamadı; metni seçip kopyalayın.",
@@ -116,7 +116,7 @@ const T={
   malzemeListe:"Bill of materials",miktar:"Qty",birimFiyat:"Unit price",tutar:"Amount",araToplam:"subtotal",
   not1:"Quantities are for 1 unit. Unit prices in USD, excl. VAT. Labour and overheads are calculated on the material total.",
   malzemeTop:"Material total",toplam1:"Total cost (1 unit)",teslim:"USD, excl. VAT · ex-works Adana, freight excluded",
-  fiyatBaslik:"Selling price & profit share",fiyatGir:"Selling price to customer (1 unit)",paraBirim:"Currency",kurEt:"Rate: 1 EUR = ? USD",kurOto:t=>`European Central Bank rate · ${t}`,kurEl:"Entered manually",kurSifirla:"Use current rate",kurYok:"Enter the exchange rate to calculate in EUR.",kurNot:"Cataless cost is in USD; with EUR it is converted at this rate.",karOran:"Mark-up on cost (%)",fiyatOrn:"e.g. 6500",
+  fiyatBaslik:"Selling price & profit share",fiyatGir:"Selling price to customer (1 unit)",karMarj:"Profit margin (on selling price)",fiyatBaslikIc:"Selling price & profit",icNot:"You set the selling price; it is stored on this device and added to the TDS. Costs are real Cataless costs: do not share them with customers.",icLead:"Cataless standard product bills of materials at real cost (internal use for sales and management). Each product page shows the material and cost breakdown, the selling price and profit calculation, the technical data sheet (TDS) for quotations and the technical brochures. Amounts in USD, excl. VAT, ex-works Adana.",eksik:n=>`${n} materials in this product have no price yet (red rows); the cost may be understated by these items.`,fiyatsiz:"no price",sifreBaslik:"This page is password protected",sifre:"Password",hatirla:"Remember on this device",gir:"Open",sifreYanlis:"Wrong password.",cikis:"Log out",cozuluyor:"Opening…",paraBirim:"Currency",kurEt:"Rate: 1 EUR = ? USD",kurOto:t=>`European Central Bank rate · ${t}`,kurEl:"Entered manually",kurSifirla:"Use current rate",kurYok:"Enter the exchange rate to calculate in EUR.",kurNot:"Cataless cost is in USD; with EUR it is converted at this rate.",karOran:"Mark-up on cost (%)",fiyatOrn:"e.g. 6500",
   payNot:p=>`Under our agreement the profit is shared ${nf0.format(p*100)}% / ${nf0.format(100-p*100)}%. You set the selling price; it is stored on this device and added to the TDS.`,
   cataPay:"Cataless profit share",vtPay:"Your profit share",odeme:"Amount payable to Cataless",odemeNot:"cost + Cataless profit share",zarar:"Selling price is below cost.",fiyatYok:"Enter a selling price to see the profit share.",
   tds:"Technical data sheet (TDS) — for your quotation",tdsDil:"TDS language",fiyatEkle:"Include price",adet:"Qty",kopyala:"Copy",yazdir:"Print / PDF",kopyalandi:"TDS copied.",kopyaHata:"Could not copy; select the text and copy it.",
@@ -133,7 +133,7 @@ const T={
   malzemeListe:"Lista de materiales",miktar:"Cant.",birimFiyat:"Precio unitario",tutar:"Importe",araToplam:"subtotal",
   not1:"Cantidades para 1 unidad. Precios unitarios en USD, sin IVA. La mano de obra y los gastos generales se calculan sobre el total de materiales.",
   malzemeTop:"Total materiales",toplam1:"Coste total (1 unidad)",teslim:"USD, sin IVA · en fábrica Adana, sin transporte",
-  fiyatBaslik:"Precio de venta y reparto de beneficios",fiyatGir:"Precio de venta al cliente (1 unidad)",paraBirim:"Moneda",kurEt:"Cambio: 1 EUR = ? USD",kurOto:t=>`Cambio del Banco Central Europeo · ${t}`,kurEl:"Introducido manualmente",kurSifirla:"Usar cambio actual",kurYok:"Introduzca el tipo de cambio para calcular en EUR.",kurNot:"El coste Cataless está en USD; en EUR se convierte con este cambio.",karOran:"Margen sobre coste (%)",fiyatOrn:"p. ej. 6500",
+  fiyatBaslik:"Precio de venta y reparto de beneficios",fiyatGir:"Precio de venta al cliente (1 unidad)",karMarj:"Margen de beneficio (sobre precio de venta)",fiyatBaslikIc:"Precio de venta y beneficio",icNot:"Usted fija el precio de venta; se guarda en este dispositivo y se añade a la TDS. Los costes son los costes reales de Cataless: no los comparta con clientes.",icLead:"Listas de materiales de los productos estándar de Cataless a coste real (uso interno para ventas y dirección). Cada página de producto incluye el desglose de materiales y costes, el cálculo del precio de venta y del beneficio, la ficha técnica (TDS) para ofertas y los folletos técnicos. Importes en USD, sin IVA, en fábrica Adana.",eksik:n=>`${n} materiales de este producto aún no tienen precio (filas en rojo); el coste puede estar infravalorado en esa medida.`,fiyatsiz:"sin precio",sifreBaslik:"Esta página está protegida con contraseña",sifre:"Contraseña",hatirla:"Recordar en este dispositivo",gir:"Abrir",sifreYanlis:"Contraseña incorrecta.",cikis:"Cerrar sesión",cozuluyor:"Abriendo…",paraBirim:"Moneda",kurEt:"Cambio: 1 EUR = ? USD",kurOto:t=>`Cambio del Banco Central Europeo · ${t}`,kurEl:"Introducido manualmente",kurSifirla:"Usar cambio actual",kurYok:"Introduzca el tipo de cambio para calcular en EUR.",kurNot:"El coste Cataless está en USD; en EUR se convierte con este cambio.",karOran:"Margen sobre coste (%)",fiyatOrn:"p. ej. 6500",
   payNot:p=>`Según nuestro acuerdo, el beneficio se reparte ${nf0.format(p*100)} % / ${nf0.format(100-p*100)} %. Usted fija el precio de venta; se guarda en este dispositivo y se añade a la TDS.`,
   cataPay:"Parte de beneficio Cataless",vtPay:"Su parte de beneficio",odeme:"Importe a pagar a Cataless",odemeNot:"coste + parte de beneficio Cataless",zarar:"El precio de venta es inferior al coste.",fiyatYok:"Introduzca un precio de venta para ver el reparto.",
   tds:"Ficha técnica (TDS) — para su oferta",tdsDil:"Idioma TDS",fiyatEkle:"Incluir precio",adet:"Cant.",kopyala:"Copiar",yazdir:"Imprimir / PDF",kopyalandi:"TDS copiada.",kopyaHata:"No se pudo copiar; seleccione el texto y cópielo.",
@@ -155,7 +155,32 @@ const URUN_BROSUR={p01:["forklift48"],p02:["forklift48"],p03:["forklift80"],p04:
 const brosurLink=(a,d)=>`assets/brosur/${a}_${d}.pdf`;
 const brosurSatir=a=>`<div class="br"><b>${esc(BROSUR[a][dil])}</b>${DILLER.map(d=>`<a class="btn sm${d===dil?" primary":""}" href="${brosurLink(a,d)}" download="CATALESS_${a}_${d.toUpperCase()}.pdf">${tx("indir")}<small>${d.toUpperCase()}</small></a>`).join("")}</div>`;
 
-let D=null, C={grup:{},malzeme:{}};
+let D=null, C={grup:{},malzeme:{}}, SIFRELI=null;
+const SK="recete-sifre-"+kod;
+async function coz(v,pw){
+  const raw=Uint8Array.from(atob(v.veri),c=>c.charCodeAt(0)), salt=raw.slice(8,16), ct=raw.slice(16);
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:v.iter,hash:"SHA-256"},km,384));
+  const key=await crypto.subtle.importKey("raw",bits.slice(0,32),"AES-CBC",false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-CBC",iv:bits.slice(32)},key,ct))); }
+function kilitEkrani(hata){
+  $("#altBaslik").textContent=tx("baslik"); $("#tabs").innerHTML=""; setSync("",tx("sifreBaslik"));
+  $("#app").innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><div class="ph"><h2>${tx("sifreBaslik")}</h2></div>
+    <form id="kilit" class="pb" style="display:flex;flex-direction:column;gap:12px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px">${tx("sifre")}<input class="inp wide" id="sifre" type="password" autocomplete="current-password" autofocus style="font-size:16px;padding:8px 10px"></label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="hatirla" checked> ${tx("hatirla")}</label>
+      ${hata?`<div class="banner bad" style="margin:0">${tx("sifreYanlis")}</div>`:""}
+      <button class="btn primary" type="submit">${tx("gir")}</button></form></div>`;
+  setTimeout(()=>$("#sifre")&&$("#sifre").focus(),50); }
+async function ac(pw,hatirla){
+  try{ D=await coz(SIFRELI,pw); }catch(_){ D=null; return false; }
+  try{ (hatirla?localStorage:sessionStorage).setItem(SK,pw); }catch(_){}
+  return true; }
+document.addEventListener("submit",async e=>{ if(e.target.id!=="kilit") return; e.preventDefault();
+  const b=e.target.querySelector("button"); b.disabled=true; b.textContent=tx("cozuluyor");
+  if(await ac($("#sifre").value,$("#hatirla").checked)){ render(); if(fiyatAcik()&&!KUR_OTO){ if(await kurGetir()) render(); } } else kilitEkrani(true); });
+document.addEventListener("click",e=>{ if(e.target.id!=="cikis") return; e.preventDefault();
+  try{ localStorage.removeItem(SK); sessionStorage.removeItem(SK); }catch(_){} D=null; kilitEkrani(false); });
 const kodu=u=>/^YENİ|ile aynı/.test(u.model||"")?"":u.model;
 const sektor=g=>tx("sektor")[g]||g;
 function urunAdi(u,d){ d=d||dil; const ek=/^Eklemli Manlift/i.test(u.ad), t=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim();
@@ -170,6 +195,8 @@ let FIYAT={}; try{ FIYAT=JSON.parse(localStorage.getItem(FK)||"{}")||{}; }catch(
 const fiyatYaz=()=>{ try{ localStorage.setItem(FK,JSON.stringify(FIYAT)); }catch(_){} };
 const parse=s=>{ s=String(s||"").trim().replace(/\s/g,""); if(!s) return null; if(/,\d{1,2}$/.test(s)) s=s.replace(/\./g,"").replace(",","."); else s=s.replace(/,/g,""); const v=+s; return isFinite(v)?v:null; };
 const pay=()=>+D.kar_payi||0;
+const IC=()=>!!D&&D.mod==="ic";
+const fiyatAcik=()=>pay()>0||IC();
 const KK="recete-kur-"+kod, PK="recete-pb-"+kod;
 let KUR_EL=0, KUR_OTO=0, KUR_TARIH="", SON_PB="USD";
 try{ KUR_EL=+localStorage.getItem(KK)||0; if(!(KUR_EL>=0.5&&KUR_EL<=3)) KUR_EL=0; SON_PB=localStorage.getItem(PK)==="EUR"?"EUR":"USD"; }catch(_){}
@@ -207,25 +234,26 @@ function tdsMetin(u,d){
   return s; }
 
 function fiyatPanel(u){
-  if(!pay()) return "";
+  if(!fiyatAcik()) return "";
   const h=hesap(u), p=pay(), pb=pbOf(u), k=kurOf(pb), eur=pb==="EUR", P=v=>para(v,pb);
   const usdEk=v=>eur&&k?` <small style="color:var(--ink-3);font-weight:500">≈ ${usd(v*k)}</small>`:"";
   const sonuc=h?`<dl><dt>${tx("maliyet")}</dt><dd>${P(h.m)}${eur?` <small style="color:var(--ink-3);font-weight:500">(${usd(u.toplam)})</small>`:""}</dd><dt>${tx("satis")}</dt><dd>${P(h.f)}</dd>
       <dt><b>${tx("kar")}</b></dt><dd class="${h.kar<0?"neg":""}">${P(h.kar)} <small style="color:var(--ink-3);font-weight:500">(${pc(h.oran*100)})</small></dd>
-      <div class="ayrac"></div><dt>${tx("cataPay")} (${pc(p*100)})</dt><dd class="cl">${P(h.cl)}</dd>
+      ${IC()?`<div class="ayrac"></div><dt><b>${tx("karMarj")}</b></dt><dd class="vt buyuk">${pc(h.kar/h.f*100)}</dd>${eur?`<dt>${tx("kar")} (USD)</dt><dd>${usd(h.kar*k)}</dd>`:""}</dl>`
+      :`<div class="ayrac"></div><dt>${tx("cataPay")} (${pc(p*100)})</dt><dd class="cl">${P(h.cl)}</dd>
       <dt><b>${tx("vtPay")} (${pc(100-p*100)})</b></dt><dd class="vt buyuk">${P(h.vt)}</dd>
-      <div class="ayrac"></div><dt><b>${tx("odeme")}</b><br><small style="color:var(--ink-3)">${tx("odemeNot")}</small></dt><dd class="buyuk">${P(h.odeme)}${usdEk(h.odeme)}</dd></dl>
+      <div class="ayrac"></div><dt><b>${tx("odeme")}</b><br><small style="color:var(--ink-3)">${tx("odemeNot")}</small></dt><dd class="buyuk">${P(h.odeme)}${usdEk(h.odeme)}</dd></dl>`}
       ${h.kar<0?`<div class="banner bad" style="margin:10px 0 0">${tx("zarar")}</div>`:""}`
     :`<div class="note" style="padding:6px 0">${eur&&!k?tx("kurYok"):tx("fiyatYok")}</div><dl><dt>${tx("maliyet")}</dt><dd>${k?P(u.toplam/k):"–"}${eur?` <small style="color:var(--ink-3);font-weight:500">(${usd(u.toplam)})</small>`:""}</dd></dl>`;
   const kurNotu=KUR_EL?`${tx("kurEl")} · <a href="#" data-act="kurOto">${tx("kurSifirla")}</a>`:(KUR_OTO?esc(tx("kurOto")(tarih(KUR_TARIH))):"");
-  return `<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("fiyatBaslik")}</h2></div><div class="fk">
+  return `<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${IC()?tx("fiyatBaslikIc"):tx("fiyatBaslik")}</h2></div><div class="fk">
     <div class="gir"><div class="iki" style="align-items:end"><label>${tx("paraBirim")}<div class="seg" id="pbSec">${["USD","EUR"].map(x=>`<button type="button" data-pb="${x}" aria-pressed="${x===pb}">${x==="USD"?"USD $":"EUR €"}</button>`).join("")}</div></label>
       ${eur?`<label>${tx("kurEt")}<input class="inp" id="kur" inputmode="decimal" value="${k?esc(new Intl.NumberFormat(LOC[dil],{minimumFractionDigits:4,maximumFractionDigits:4}).format(k)):""}"></label>`:""}</div>
       ${eur?`<div class="note" id="kurNotu">${kurNotu}<br>${tx("kurNot")}</div>`:""}
       <label>${tx("fiyatGir")}<input class="inp" id="fiyat" inputmode="decimal" placeholder="${tx("fiyatOrn")}" value="${h?esc(nf2.format(h.f)):""}" data-id="${esc(u.id)}"></label>
       <div class="iki"><label>${tx("karOran")}<input class="inp" id="oran" inputmode="decimal" value="${h?esc(nf0.format(h.oran*100)):""}" data-id="${esc(u.id)}"></label>
       <label>${tx("maliyet")}<input class="inp" id="mlyt" value="${k?esc(P(u.toplam/k)):"–"}" disabled></label></div>
-      <div class="note">${esc(tx("payNot")(p))}</div></div>
+      <div class="note">${esc(IC()?tx("icNot"):tx("payNot")(p))}</div></div>
     <div class="sonuc" id="sonuc">${sonuc}</div></div></div>`; }
 
 function tdsPanel(u){ const d=tdsDil||dil;
@@ -237,20 +265,20 @@ function tdsPanel(u){ const d=tdsDil||dil;
     <pre class="tds" id="tdsMetin">${esc(tdsMetin(u,d))}</pre></div>`; }
 
 function ozet(){
-  let g=null; const p=pay();
+  let g=null; const p=fiyatAcik();
   const rows=D.urunler.map(u=>{ const h=u.grup!==g?`<tr class="grp"><td colspan="${p?7:5}">${esc(sektor(u.grup))}</td></tr>`:""; g=u.grup; const x=hesap(u);
     return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a><div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}</div></td><td class="num">${u.satirlar.length}</td><td class="num">${usd(u.malzeme)}</td><td class="num">${usd(u.toplam-u.malzeme)}</td><td class="num"><b>${usd(u.toplam)}</b></td>`
-      +(p?`<td class="num">${x?para(x.f,x.pb):"–"}</td><td class="num" style="color:var(--ok);font-weight:700">${x?para(x.vt,x.pb):"–"}</td>`:"")+`</tr>`; }).join("");
+      +(p?`<td class="num">${x?para(x.f,x.pb):"–"}</td><td class="num" style="color:var(--ok);font-weight:700">${x?para(IC()?x.kar:x.vt,x.pb):"–"}</td>`:"")+`</tr>`; }).join("");
   const aileler=[...new Set(D.urunler.flatMap(u=>URUN_BROSUR[u.id]||[]))];
   return `<div class="sayfa-bas"><div class="grow"><div class="sayfa-no">${tx("ozet")}</div><h1 class="view">${tx("urunRecete")}</h1></div></div>
-  <p class="lead">${esc(tx("ozetLead")(D.firma))}</p>
-  <div class="panel" style="margin-bottom:14px"><div class="tablebox"><table class="t ozet-tablo"><thead><tr><th>${tx("urunK")}</th><th class="num">${tx("kalem")}</th><th class="num">${tx("malzeme")}</th><th class="num">${tx("iscilikGider")}</th><th class="num">${tx("maliyet")}</th>${p?`<th class="num">${tx("satis")}</th><th class="num">${tx("payiniz")}</th>`:""}</tr></thead><tbody>${rows}</tbody></table></div></div>
+  <p class="lead">${esc(IC()?tx("icLead"):tx("ozetLead")(D.firma))}</p>
+  <div class="panel" style="margin-bottom:14px"><div class="tablebox"><table class="t ozet-tablo"><thead><tr><th>${tx("urunK")}</th><th class="num">${tx("kalem")}</th><th class="num">${tx("malzeme")}</th><th class="num">${tx("iscilikGider")}</th><th class="num">${tx("maliyet")}</th>${p?`<th class="num">${tx("satis")}</th><th class="num">${IC()?tx("kar"):tx("payiniz")}</th>`:""}</tr></thead><tbody>${rows}</tbody></table></div></div>
   <div class="panel"><div class="ph"><h2>${tx("brosur")}</h2><span class="note">${tx("tumBrosur")}</span></div>${aileler.map(brosurSatir).join("")}</div>`;
 }
 function urunSayfa(u,i){
   const sp=u.spek||{}; let g=null, ara=0; const satir=[];
   u.satirlar.forEach(s=>{ if(s.grup!==g){ if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(gAd(g))} ${tx("araToplam")}</td><td class="num">${usd(ara)}</td></tr>`); g=s.grup; ara=0; satir.push(`<tr class="grp"><td colspan="5">${esc(gAd(g))}</td></tr>`); }
-    ara+=s.tutar; satir.push(`<tr><td>${esc(mAd(s.ad))}</td><td class="num">${nfq.format(s.miktar)} <small>${esc(birim(s.birim))}</small></td><td class="num">${bf(s.fiyat)}</td><td class="num"><small>/ ${esc(birim(s.birim))}</small></td><td class="num">${usd(s.tutar)}</td></tr>`); });
+    ara+=s.tutar; satir.push(`<tr${IC()&&s.eksik?' style="color:var(--bad)"':""}><td>${esc(mAd(s.ad))}${IC()&&s.eksik?` <span class="chip bad">${tx("fiyatsiz")}</span>`:""}</td><td class="num">${nfq.format(s.miktar)} <small>${esc(birim(s.birim))}</small></td><td class="num">${bf(s.fiyat)}</td><td class="num"><small>/ ${esc(birim(s.birim))}</small></td><td class="num">${usd(s.tutar)}</td></tr>`); });
   if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(gAd(g))} ${tx("araToplam")}</td><td class="num">${usd(ara)}</td></tr>`);
   const onc=D.urunler[i-1], son=D.urunler[i+1], br=URUN_BROSUR[u.id]||[];
   return `<div class="sayfa-bas"><div class="grow"><div class="sayfa-no">${tx("sayfa")} ${i+1} / ${D.urunler.length} · ${esc(sektor(u.grup))}</div><h1 class="view">${esc(urunAdi(u))}</h1></div></div>
@@ -258,6 +286,7 @@ function urunSayfa(u,i){
     ${kodu(u)?`<div><dt>${tx("model")}</dt><dd>${esc(kodu(u))}</dd></div>`:""}
     <div><dt>${tx("nomGer")}</dt><dd>${esc(sp.v_nom?(dil==="en"?sp.v_nom.replace(",","."):sp.v_nom)+" V":(u.V||"–"))}</dd></div><div><dt>${tx("kapasite")}</dt><dd>${esc(u.Ah||"–")}</dd></div><div><dt>${tx("enerji")}</dt><dd>${u.kwh?nf2.format(u.kwh)+" kWh":"–"}</dd></div>
     <div><dt>${tx("konf")}</dt><dd>${esc(sp.config||"–")}</dd></div><div><dt>${tx("hucre")}</dt><dd>${esc(u.hucre||"–")}${u.hucreAdet?" × "+u.hucreAdet:""}</dd></div></dl>
+  ${IC()&&u.eksik?`<div class="banner warn">${esc(tx("eksik")(u.eksik))}</div>`:""}
   ${fiyatPanel(u)}
   ${sp.gorsel?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("gorunus")}</h2></div>${ugHtml(sp)}</div>`:""}
   ${spekMetin(sp,dil)?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("teknik")}</h2></div><div class="spek" style="padding-top:12px">${spekHtml(spekMetin(sp,dil))}</div></div>`:""}
@@ -277,9 +306,9 @@ const aktif=()=>D&&D.urunler.find(u=>u.id===location.hash.slice(1));
 function render(){
   document.documentElement.lang=dil;
   for(const b of document.querySelectorAll("#dilSec button")) b.setAttribute("aria-pressed",b.dataset.dil===dil);
-  if(!D) return; const h=location.hash.slice(1), i=D.urunler.findIndex(u=>u.id===h);
+  if(!D){ if(SIFRELI) kilitEkrani(false); return; } const h=location.hash.slice(1), i=D.urunler.findIndex(u=>u.id===h);
   $("#altBaslik").textContent=D.firma+" · "+tx("baslik"); document.title="CATALESS · "+D.firma+" · "+tx("baslik"); setSync("ok",tx("guncel")+" "+tarih(D.tarih));
-  $("#tabs").innerHTML=`<a aria-current="page">${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`;
+  $("#tabs").innerHTML=`<a aria-current="page">${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
   let g=null; const menu=`<a href="#ozet"${i<0?' aria-current="page"':""}><b>${tx("ozet")}</b></a>`+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(sektor(u.grup))}</h3>`:""; g=u.grup; const x=hesap(u);
     return t+`<a href="#${esc(u.id)}"${u.id===h?' aria-current="page"':""}>${esc(u.ad.replace(/^Eklemli Manlift\s*/i,""))}<span>${x?para(x.f,x.pb):usd(u.toplam)}</span></a>`; }).join("");
   $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="${tx("urunK")}">${menu}</nav><div>${i<0?ozet():urunSayfa(D.urunler[i],i)}</div></div>`;
@@ -338,7 +367,10 @@ addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
 (async()=>{ render(); setSync("",tx("yuk"));
   if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err",tx("gecersiz")); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${tx("linkHata")}</b></div></div>`; return; }
   try{ const [r,c]=await Promise.all([fetch("data/recete/"+kod+".json?t="+Date.now(),{cache:"no-store"}),fetch("data/ceviri.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null)]);
-    if(!r.ok) throw r.status; D=await r.json(); if(c&&c.ok) C=await c.json(); render(); if(+D.kar_payi&&!KUR_OTO){ if(await kurGetir()) render(); } }
+    if(!r.ok) throw r.status; const j=await r.json(); if(c&&c.ok) C=await c.json();
+    if(j.sifreli){ SIFRELI=j; let pw=null; try{ pw=localStorage.getItem(SK)||sessionStorage.getItem(SK); }catch(_){}
+      if(!(pw&&await ac(pw,!!localStorage.getItem(SK)))){ D=null; kilitEkrani(false); return; } } else D=j;
+    render(); if(fiyatAcik()&&!KUR_OTO){ if(await kurGetir()) render(); } }
   catch(e){ setSync("err",tx("yuklenemedi")); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${tx("yukHata")}</b></div></div>`; } })();
 }
 </script>

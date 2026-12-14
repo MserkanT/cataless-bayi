@@ -27,7 +27,7 @@ for p in K["urunler"]:
     satir = []
     for mid, q in p["recete"].items():
         m = M[mid]; bf = round((m["fiyat"] or 0) * carpan, 4)
-        satir.append({"grup": m["grup"], "ad": m["ad"], "birim": m["birim"], "miktar": round(q, 4), "fiyat": bf, "tutar": round(q * bf, 4)})
+        satir.append({"grup": m["grup"], "ad": m["ad"], "birim": m["birim"], "miktar": round(q, 4), "fiyat": bf, "tutar": round(q * bf, 4), **({"eksik": 1} if not m.get("fiyat") else {})})
     satir.sort(key=lambda x: (GRUP_SIRA.index(x["grup"]) if x["grup"] in GRUP_SIRA else 99, x["ad"]))
     mal = round(sum(x["tutar"] for x in satir), 2)
     gider = [{"ad": a, "oran": o, "tutar": round(mal * o, 2)} for a, o in GIDER]
@@ -38,6 +38,6 @@ for p in K["urunler"]:
                     "satirlar": satir, "malzeme": mal, "gider": gider, "toplam": round(mal + sum(g["tutar"] for g in gider), 2)})
 out = {"firma": firma, "tarih": "", "para": "USD", **({"kar_payi": kar_payi} if kar_payi else {}), "urunler": urunler}
 import datetime; out["tarih"] = datetime.date.today().isoformat()
-json.dump(out, open(f"{R}/recete/{kod}.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.environ.get("RECETE_OUT") or f"{R}/recete/{kod}.json", "w"), ensure_ascii=False, indent=1)
 for u in urunler: print(f'{u["model"]:16} {u["ad"][:30]:30} malzeme {u["malzeme"]:9.2f}  toplam {u["toplam"]:9.2f}  ({len(u["satirlar"])} kalem)')
 print(f"recete.html?k={kod}")
