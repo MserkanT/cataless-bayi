@@ -121,11 +121,11 @@
    "E-BIKE": {
     "kasaKwh": 35.8092,
     "bms": 5.5248,
-    "modul": 0.0844,
+    "modul": 0.0555,
     "bara": 0.0,
     "civata": 0.0,
     "kablo": 0.2641,
-    "pabuc": 0.255,
+    "pabuc": 0.3402,
     "konn": 0.0,
     "makaron": 1.127,
     "ambalaj": 0.0,
@@ -144,14 +144,14 @@
     }
    },
    "ESS": {
-    "kasaKwh": 10.7389,
-    "bms": 112.0011,
-    "modul": 3.093,
-    "bara": 0.0917,
-    "civata": 3.5271,
+    "kasaKwh": 10.7388,
+    "bms": 111.4916,
+    "modul": 3.6487,
+    "bara": 0.1677,
+    "civata": 3.7289,
     "kablo": 5.5821,
-    "pabuc": 14.2665,
-    "konn": 28.7787,
+    "pabuc": 13.5995,
+    "konn": 24.8298,
     "makaron": 0.0751,
     "ambalaj": 13.125,
     "hucre": {
@@ -169,16 +169,16 @@
     }
    },
    "FORKLIFT": {
-    "kasaKwh": 98.3839,
+    "kasaKwh": 98.3838,
     "bms": 804.5957,
-    "modul": 4.1502,
-    "bara": 0.5307,
-    "civata": 8.2413,
+    "modul": 4.5249,
+    "bara": 0.5745,
+    "civata": 13.3376,
     "kablo": 84.2553,
-    "pabuc": 22.3939,
-    "konn": 39.4593,
-    "makaron": 0.1231,
-    "ambalaj": 11.8541,
+    "pabuc": 29.0447,
+    "konn": 38.0783,
+    "makaron": 0.122,
+    "ambalaj": 7.1124,
     "hucre": {
      "LF105": 40.0075,
      "LF100LA": 47.0459,
@@ -194,16 +194,16 @@
     }
    },
    "MANLIFT": {
-    "kasaKwh": 16.8951,
-    "bms": 258.8816,
-    "modul": 1.6963,
-    "bara": 0.8074,
-    "civata": 4.9943,
-    "kablo": 57.4696,
-    "pabuc": 10.4011,
-    "konn": 12.0603,
+    "kasaKwh": 17.2013,
+    "bms": 243.5348,
+    "modul": 1.9431,
+    "bara": 0.6576,
+    "civata": 5.5354,
+    "kablo": 43.8825,
+    "pabuc": 11.8408,
+    "konn": 13.202,
     "makaron": 1.5548,
-    "ambalaj": 10.7428,
+    "ambalaj": 8.0571,
     "hucre": {
      "LF105": 41.4364,
      "LF100LA": 48.7261,
@@ -219,16 +219,16 @@
     }
    },
    "TRANSPALET": {
-    "kasaKwh": 34.2322,
-    "bms": 77.7924,
-    "modul": 1.7877,
-    "bara": 0.6444,
-    "civata": 5.4991,
+    "kasaKwh": 35.365,
+    "bms": 474.6924,
+    "modul": 2.5815,
+    "bara": 0.6911,
+    "civata": 5.7617,
     "kablo": 20.7078,
-    "pabuc": 16.3767,
-    "konn": 20.715,
+    "pabuc": 12.3282,
+    "konn": 8.0142,
     "makaron": 0.3701,
-    "ambalaj": 12.7008,
+    "ambalaj": 3.1752,
     "hucre": {
      "LF105": 42.8652,
      "LF100LA": 50.4063,
@@ -244,16 +244,16 @@
     }
    },
    "TÜMÜ": {
-    "kasaKwh": 39.3781,
-    "bms": 326.8172,
-    "modul": 2.4524,
-    "bara": 0.5158,
-    "civata": 5.1369,
-    "kablo": 45.7033,
-    "pabuc": 13.8311,
-    "konn": 21.9095,
-    "makaron": 0.7788,
-    "ambalaj": 10.7742,
+    "kasaKwh": 39.5989,
+    "bms": 357.4103,
+    "modul": 2.8187,
+    "bara": 0.4888,
+    "civata": 6.6637,
+    "kablo": 40.5272,
+    "pabuc": 15.5234,
+    "konn": 20.0557,
+    "makaron": 0.7785,
+    "ambalaj": 7.7048,
     "hucre": {
      "LF105": 41.4364,
      "LF100LA": 48.7261,
@@ -271,7 +271,7 @@
   }
  },
  "guncelleme": "2026-12-04",
- "surum": "2026-12-04.4",
+ "surum": "2026-12-14.1",
  "urunler": [
   {
    "id": "p01",
@@ -283,7 +283,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 64,
    "model": "CL48FR420",
-   "taban": 5920.63,
+   "taban": 5951.31,
    "spek": {
     "config": "16S4P",
     "v_nom": "51,2",
@@ -303,7 +303,7 @@
    "hucre": "EVE LF304",
    "hucreAdet": 32,
    "model": "CL48FR608",
-   "taban": 6573.63,
+   "taban": 6641.57,
    "spek": {
     "config": "16S2P",
     "v_nom": "51,2",
@@ -383,7 +383,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 8,
    "model": "CL24TR105",
-   "taban": 1028.37,
+   "taban": 1016.54,
    "spek": {
     "config": "8S1P",
     "v_nom": "25,6",
@@ -403,7 +403,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 16,
    "model": "CL24TR210",
-   "taban": 1398.11,
+   "taban": 1383.49,
    "spek": {
     "config": "8S2P",
     "v_nom": "25,6",
@@ -423,14 +423,14 @@
    "hucre": "CALB 72AH",
    "hucreAdet": 8,
    "model": "CL24EM72-T15",
-   "taban": 377.35,
+   "taban": 375.09,
    "spek": {
     "config": "8S1P",
     "v_nom": "25,6",
     "v_charge": "28,8",
     "v_cutoff": "22,4",
-    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A",
-    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A"
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch"
    }
   },
   {
@@ -443,7 +443,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 8,
    "model": "CL24EM105-T16",
-   "taban": 513.67,
+   "taban": 520.06,
    "spek": {
     "config": "8S1P",
     "v_nom": "25,6",
@@ -463,7 +463,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 16,
    "model": "CL24EM210-T17",
-   "taban": 943.99,
+   "taban": 916.43,
    "spek": {
     "config": "8S2P",
     "v_nom": "25,6",
@@ -483,7 +483,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 16,
    "model": "CL48EM105-T17",
-   "taban": 941.15,
+   "taban": 868.24,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -503,14 +503,14 @@
    "hucre": "EVE LF105",
    "hucreAdet": 32,
    "model": "CL48EM210-T18",
-   "taban": 1677.66,
+   "taban": 1550.24,
    "spek": {
     "config": "16S2P",
     "v_nom": "51,2",
     "v_charge": "57,6",
     "v_cutoff": "44,8",
-    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
-    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M10\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M10\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
    }
   },
   {
@@ -583,7 +583,7 @@
    "hucre": "EVE LF100LA",
    "hucreAdet": 16,
    "model": "CL48ES100-HV",
-   "taban": 1034.16,
+   "taban": 1028.93,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -603,7 +603,7 @@
    "hucre": "EVE LF100LA",
    "hucreAdet": 16,
    "model": "CL48ES100-LVP",
-   "taban": 1004.42,
+   "taban": 1017.01,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -623,7 +623,7 @@
    "hucre": "EVE LF100LA",
    "hucreAdet": 16,
    "model": "CL48ES100-LVE",
-   "taban": 977.24,
+   "taban": 987.3,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -663,7 +663,7 @@
    "hucre": "21700 5Ah",
    "hucreAdet": 30,
    "model": "CL36EB15",
-   "taban": 142.15,
+   "taban": 141.25,
    "spek": {
     "config": "10S3P",
     "v_nom": "36",
@@ -683,7 +683,7 @@
    "hucre": "21700 5Ah",
    "hucreAdet": 40,
    "model": "CL36EB20",
-   "taban": 180.12,
+   "taban": 179.22,
    "spek": {
     "config": "10S4P",
     "v_nom": "36",

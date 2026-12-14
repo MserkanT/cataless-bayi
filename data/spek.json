@@ -80,8 +80,8 @@
   "kwh": "1,84",
   "v_charge": "28,8",
   "v_cutoff": "22,4",
-  "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A",
-  "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A"
+  "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton",
+  "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch"
  },
  "p08": {
   "code": "CL24EM105-T16",
@@ -128,8 +128,8 @@
   "kwh": "10,8",
   "v_charge": "57,6",
   "v_cutoff": "44,8",
-  "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
-  "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+  "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M10\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+  "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M10\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
  },
  "p12": {
   "code": "CL48ML315",

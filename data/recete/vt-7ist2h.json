@@ -1,6 +1,6 @@
 {
  "firma": "VT Endüstriyel",
- "tarih": "2026-12-10",
+ "tarih": "2026-12-14",
  "para": "USD",
  "urunler": [
   {
@@ -26,7 +26,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 64,
+     "miktar": 64.0,
      "fiyat": 28.35,
      "tutar": 1814.4
     },
@@ -34,7 +34,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 68,
+     "miktar": 68.0,
      "fiyat": 0.0451,
      "tutar": 3.0668
     },
@@ -42,55 +42,63 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 8.0,
      "fiyat": 4.41,
      "tutar": 35.28
     },
     {
      "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.42,
+     "fiyat": 21.0,
+     "tutar": 8.82
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
      "ad": "Modül Çemberi DPP Mavi 15x0.90 mm",
      "birim": "MT",
-     "miktar": 27.2,
+     "miktar": 15.0,
      "fiyat": 0.0704,
-     "tutar": 1.9149
+     "tutar": 1.056
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x30x110 mm – Modüller Arası Kısa",
+     "ad": "Alüminyum Bara 2X156X38 KUTUP BARASI",
      "birim": "GRAM",
-     "miktar": 35.64,
+     "miktar": 256.0,
      "fiyat": 0.0105,
-     "tutar": 0.3742
+     "tutar": 2.688
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x30x165 mm – Modül İçi Kısa",
+     "ad": "Alüminyum Bara 2X40X277SERİ BARASI",
      "birim": "GRAM",
-     "miktar": 213.84,
+     "miktar": 720.0,
      "fiyat": 0.0105,
-     "tutar": 2.2453
+     "tutar": 7.56
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x30x240 mm – Modüller Arası Uzun",
+     "ad": "Alüminyum Bara 2X72X243 ATLAMA BARASI UZUN",
      "birim": "GRAM",
-     "miktar": 38.88,
+     "miktar": 60.0,
      "fiyat": 0.0105,
-     "tutar": 0.4082
+     "tutar": 0.63
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x30x280 mm – Modül İçi Uzun",
+     "ad": "Alüminyum Bara 2X73X113 ATLAMA BARASI KISA",
      "birim": "GRAM",
-     "miktar": 544.32,
+     "miktar": 74.0,
      "fiyat": 0.0105,
-     "tutar": 5.7154
+     "tutar": 0.777
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı UDAN",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 108.15,
      "tutar": 108.15
     },
@@ -98,9 +106,25 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS UDAN + PDU Seti",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 462.0,
      "tutar": 462.0
+    },
+    {
+     "grup": "BMS ve Elektronik",
+     "ad": "Wi-Fi Modülü",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Güç ve Sinyal Kabloları",
+     "ad": "Kablo DT8 (Haberleşme)",
+     "birim": "MT",
+     "miktar": 2.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -120,33 +144,41 @@
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 70 mm² M6 (SKP)",
+     "ad": "Kablo Pabucu Bakır 70 mm² M10 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
+     "miktar": 4.0,
      "fiyat": 2.8197,
-     "tutar": 16.9182
+     "tutar": 11.2788
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 70 mm² M8 (SKP)",
+     "ad": "Kablo Pabucu Bakır 70 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 2.8197,
      "tutar": 5.6394
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
+     "ad": "Kablo Pabucu Bakır 70 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 0.0783,
-     "tutar": 0.0783
+     "miktar": 6.0,
+     "fiyat": 2.8197,
+     "tutar": 16.9182
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
+     "birim": "ADET",
+     "miktar": 23.0,
+     "fiyat": 0.0291,
+     "tutar": 0.6693
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Siyah",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -154,15 +186,31 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Turuncu",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 4.725,
      "tutar": 4.725
     },
     {
      "grup": "Konnektör ve Soketler",
+     "ad": "Konnektör Mike 8'li – Dişi",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Konnektör ve Soketler",
+     "ad": "Konnektör Mike 8'li – Erkek",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Dişi",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 8.19,
      "tutar": 8.19
     },
@@ -170,17 +218,33 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Erkek",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 7.875,
      "tutar": 7.875
     },
     {
      "grup": "Konnektör ve Soketler",
-     "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
+     "ad": "REMA Haberleşme Pin Seti (Dişi + Erkek)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 2.4465,
-     "tutar": 2.4465
+     "miktar": 2.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Makaron, Rakor ve Kablo Koruma",
+     "ad": "Kablo Çorabı – Kırmızı",
+     "birim": "MT",
+     "miktar": 2.7,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Makaron, Rakor ve Kablo Koruma",
+     "ad": "Kablo Çorabı – Siyah",
+     "birim": "MT",
+     "miktar": 1.9,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Makaron, Rakor ve Kablo Koruma",
@@ -208,117 +272,173 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M10x20 Altıköşe Başlı (AKB)",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.2014,
+     "tutar": 0.8056
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M10x20 Havşa Başlı İmbus",
+     "birim": "ADET",
+     "miktar": 38.0,
+     "fiyat": 0.2014,
+     "tutar": 7.6532
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M12x20 Havşa Başlı İmbus",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.2014,
+     "tutar": 0.8056
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x12 Havşa Başlı Torx",
+     "birim": "ADET",
+     "miktar": 40.0,
+     "fiyat": 0.0291,
+     "tutar": 1.164
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 36,
+     "miktar": 16.0,
      "fiyat": 0.0291,
-     "tutar": 1.0476
+     "tutar": 0.4656
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M5x12 Altıköşe Başlı İnox A2 (DIN 933)",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.0246,
-     "tutar": 0.0492
+     "miktar": 20.0,
+     "fiyat": 0.0291,
+     "tutar": 0.582
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Altıköşe Başlı Krom",
+     "ad": "Cıvata M6x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 40,
+     "miktar": 12.0,
+     "fiyat": 0.0291,
+     "tutar": 0.3492
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x180 İmbus",
+     "birim": "ADET",
+     "miktar": 16.0,
+     "fiyat": 0.1678,
+     "tutar": 2.6848
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
+     "birim": "ADET",
+     "miktar": 4.0,
      "fiyat": 0.0698,
-     "tutar": 2.792
+     "tutar": 0.2792
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
+     "ad": "Cıvata M6x50 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 12,
+     "miktar": 4.0,
+     "fiyat": 0.0698,
+     "tutar": 0.2792
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Pop Perçin M4x6",
+     "birim": "ADET",
+     "miktar": 23.0,
      "fiyat": 0.0,
      "tutar": 0.0
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
+     "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.2014,
-     "tutar": 0.4028
-    },
-    {
-     "grup": "Cıvata, Somun ve Pul",
-     "ad": "Pul M5",
-     "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.0255,
-     "tutar": 0.051
-    },
-    {
-     "grup": "Cıvata, Somun ve Pul",
-     "ad": "Pul M6 Kalın (2 mm)",
-     "birim": "ADET",
-     "miktar": 40,
+     "miktar": 23.0,
      "fiyat": 0.0269,
-     "tutar": 1.076
+     "tutar": 0.6187
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Somun ve Pul Somun M8",
+     "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.1052,
-     "tutar": 0.2104
+     "miktar": 56.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
+     "ad": "Somun Perçin M5",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.1061,
-     "tutar": 0.2122
+     "miktar": 12.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 52.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Forklift 48V 420Ah",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1638.0,
      "tutar": 1638.0
     },
     {
-     "grup": "Ambalaj ve Etiket",
-     "ad": "Ürün Etiketi",
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Mapa M12",
      "birim": "ADET",
-     "miktar": 4,
-     "fiyat": 2.1,
-     "tutar": 8.4
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "REMA Yuvası Metal",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     }
    ],
-   "malzeme": 4195.45,
+   "malzeme": 4217.2,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 503.45
+     "tutar": 506.06
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 125.86
+     "tutar": 126.52
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 125.86
+     "tutar": 126.52
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 83.91
+     "tutar": 84.34
     }
    ],
-   "toplam": 5034.53
+   "toplam": 5060.64
   },
   {
    "id": "p02",
@@ -343,7 +463,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF304",
      "birim": "ADET",
-     "miktar": 32,
+     "miktar": 32.0,
      "fiyat": 68.25,
      "tutar": 2184.0
     },
@@ -351,7 +471,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 304Ah Modül",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 8.0,
      "fiyat": 4.2,
      "tutar": 33.6
     },
@@ -359,9 +479,9 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "FR4 Epoksi Levha 0.5 mm",
      "birim": "M2",
-     "miktar": 4.5675,
+     "miktar": 6.4,
      "fiyat": 21.0,
-     "tutar": 95.9175
+     "tutar": 134.4
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -373,41 +493,41 @@
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x40x120 mm – Modül İçi Kısa",
+     "ad": "Alüminyum Bara 2X145X120 ATLAMA BARASI KISA",
      "birim": "GRAM",
-     "miktar": 207.36,
+     "miktar": 190.0,
      "fiyat": 0.0105,
-     "tutar": 2.1773
+     "tutar": 1.995
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x40x130 mm – Modüller Arası Kısa",
+     "ad": "Alüminyum Bara 2X230X180 ATLAMA BARASI UZUN",
      "birim": "GRAM",
-     "miktar": 56.16,
+     "miktar": 165.0,
      "fiyat": 0.0105,
-     "tutar": 0.5897
+     "tutar": 1.7325
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x40x265 mm – Modül İçi Uzun",
+     "ad": "Alüminyum Bara 2X267X40 SERİ BARASI",
      "birim": "GRAM",
-     "miktar": 686.88,
+     "miktar": 672.0,
      "fiyat": 0.0105,
-     "tutar": 7.2122
+     "tutar": 7.056
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x40x320 mm – Modüller Arası Uzun",
+     "ad": "Alüminyum Bara 2X40X120 KUTUP BARASI",
      "birim": "GRAM",
-     "miktar": 69.12,
+     "miktar": 50.0,
      "fiyat": 0.0105,
-     "tutar": 0.7258
+     "tutar": 0.525
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı UDAN",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 108.15,
      "tutar": 108.15
     },
@@ -415,9 +535,17 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS UDAN + PDU Seti",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 462.0,
      "tutar": 462.0
+    },
+    {
+     "grup": "Güç ve Sinyal Kabloları",
+     "ad": "Kablo DT8 (Haberleşme)",
+     "birim": "MT",
+     "miktar": 2.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -437,33 +565,41 @@
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 70 mm² M6 (SKP)",
+     "ad": "Kablo Pabucu Bakır 70 mm² M10 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
+     "miktar": 4.0,
      "fiyat": 2.8197,
-     "tutar": 16.9182
+     "tutar": 11.2788
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 70 mm² M8 (SKP)",
+     "ad": "Kablo Pabucu Bakır 70 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 2.8197,
      "tutar": 5.6394
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
+     "ad": "Kablo Pabucu Bakır 70 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 0.0783,
-     "tutar": 0.0783
+     "miktar": 6.0,
+     "fiyat": 2.8197,
+     "tutar": 16.9182
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
+     "birim": "ADET",
+     "miktar": 17.0,
+     "fiyat": 0.0291,
+     "tutar": 0.4947
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Siyah",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -471,15 +607,31 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Turuncu",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 4.725,
      "tutar": 4.725
     },
     {
      "grup": "Konnektör ve Soketler",
+     "ad": "Konnektör Mike 8'li – Dişi",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Konnektör ve Soketler",
+     "ad": "Konnektör Mike 8'li – Erkek",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Dişi",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 8.19,
      "tutar": 8.19
     },
@@ -487,29 +639,21 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Erkek",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 7.875,
      "tutar": 7.875
     },
     {
      "grup": "Konnektör ve Soketler",
-     "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
+     "ad": "REMA Haberleşme Pin Seti (Dişi + Erkek)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 2.4465,
-     "tutar": 2.4465
+     "miktar": 2.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Makaron 16 mm – Kırmızı",
-     "birim": "MT",
-     "miktar": 0.01,
-     "fiyat": 0.4476,
-     "tutar": 0.0045
-    },
-    {
-     "grup": "Makaron, Rakor ve Kablo Koruma",
-     "ad": "Makaron 16 mm – Siyah",
      "birim": "MT",
      "miktar": 0.01,
      "fiyat": 0.4476,
@@ -525,117 +669,157 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M10x20 Altıköşe Başlı (AKB)",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.2014,
+     "tutar": 0.8056
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M10x20 Havşa Başlı İmbus",
+     "birim": "ADET",
+     "miktar": 38.0,
+     "fiyat": 0.2014,
+     "tutar": 7.6532
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M12x20 Havşa Başlı İmbus",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.2014,
+     "tutar": 0.8056
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x12 Havşa Başlı Torx",
+     "birim": "ADET",
+     "miktar": 40.0,
+     "fiyat": 0.0291,
+     "tutar": 1.164
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 36,
+     "miktar": 16.0,
      "fiyat": 0.0291,
-     "tutar": 1.0476
+     "tutar": 0.4656
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M5x12 Altıköşe Başlı İnox A2 (DIN 933)",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.0246,
-     "tutar": 0.0492
+     "miktar": 4.0,
+     "fiyat": 0.0291,
+     "tutar": 0.1164
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Altıköşe Başlı Krom",
+     "ad": "Cıvata M6x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 40,
+     "miktar": 12.0,
+     "fiyat": 0.0291,
+     "tutar": 0.3492
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
+     "birim": "ADET",
+     "miktar": 28.0,
      "fiyat": 0.0698,
-     "tutar": 2.792
+     "tutar": 1.9544
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
+     "ad": "Cıvata M6x50 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 12,
+     "miktar": 4.0,
+     "fiyat": 0.0698,
+     "tutar": 0.2792
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Pop Perçin M4x6",
+     "birim": "ADET",
+     "miktar": 17.0,
      "fiyat": 0.0,
      "tutar": 0.0
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
+     "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.2014,
-     "tutar": 0.4028
-    },
-    {
-     "grup": "Cıvata, Somun ve Pul",
-     "ad": "Pul M5",
-     "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.0255,
-     "tutar": 0.051
-    },
-    {
-     "grup": "Cıvata, Somun ve Pul",
-     "ad": "Pul M6 Kalın (2 mm)",
-     "birim": "ADET",
-     "miktar": 40,
+     "miktar": 17.0,
      "fiyat": 0.0269,
-     "tutar": 1.076
+     "tutar": 0.4573
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Somun ve Pul Somun M8",
+     "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.1052,
-     "tutar": 0.2104
+     "miktar": 56.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
+     "ad": "Somun Perçin M5",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.1061,
-     "tutar": 0.2122
+     "miktar": 12.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 52.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Forklift 48V 608Ah",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1638.0,
      "tutar": 1638.0
     },
     {
-     "grup": "Ambalaj ve Etiket",
-     "ad": "Ürün Etiketi",
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Mapa M12",
      "birim": "ADET",
-     "miktar": 4,
-     "fiyat": 2.1,
-     "tutar": 8.4
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     }
    ],
-   "malzeme": 4658.19,
+   "malzeme": 4706.33,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 558.98
+     "tutar": 564.76
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 139.75
+     "tutar": 141.19
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 139.75
+     "tutar": 141.19
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 93.16
+     "tutar": 94.13
     }
    ],
-   "toplam": 5589.83
+   "toplam": 5647.6
   },
   {
    "id": "p03",
@@ -1595,7 +1779,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 8.0,
      "fiyat": 28.35,
      "tutar": 226.8
     },
@@ -1603,7 +1787,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 9,
+     "miktar": 9.0,
      "fiyat": 0.0451,
      "tutar": 0.4059
     },
@@ -1611,9 +1795,17 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 4.41,
      "tutar": 8.82
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.2,
+     "fiyat": 21.0,
+     "tutar": 4.2
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -1627,23 +1819,23 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 22.9446,
+     "miktar": 24.0,
      "fiyat": 0.0105,
-     "tutar": 0.2409
+     "tutar": 0.252
     },
     {
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Seri",
      "birim": "GRAM",
-     "miktar": 80.3061,
+     "miktar": 84.0,
      "fiyat": 0.0105,
-     "tutar": 0.8432
+     "tutar": 0.882
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 9.45,
      "tutar": 9.45
     },
@@ -1651,7 +1843,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -1659,7 +1851,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Şarj Aleti 24V 50A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 262.5,
      "tutar": 262.5
     },
@@ -1667,7 +1859,7 @@
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo Power (Şebeke) 3x1.5 mm²",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -1691,7 +1883,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 16 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.9847,
      "tutar": 1.9694
     },
@@ -1699,15 +1891,23 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 6.0,
      "fiyat": 0.9847,
-     "tutar": 7.8776
+     "tutar": 5.9082
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0291,
+     "tutar": 0.2619
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -1715,23 +1915,15 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
     {
      "grup": "Konnektör ve Soketler",
-     "ad": "Konnektör REMA 80A – Dişi",
-     "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
-    },
-    {
-     "grup": "Konnektör ve Soketler",
      "ad": "Soket Power – On-Off Butonlu",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 2.1,
      "tutar": 2.1
     },
@@ -1739,7 +1931,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 12 mm",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.0525,
      "tutar": 0.0525
     },
@@ -1747,7 +1939,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 6 mm",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.0525,
      "tutar": 0.105
     },
@@ -1777,25 +1969,33 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
-     "birim": "ADET",
-     "miktar": 16,
-     "fiyat": 0.0291,
-     "tutar": 0.4656
-    },
-    {
-     "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 36,
+     "miktar": 36.0,
      "fiyat": 0.0291,
      "tutar": 1.0476
     },
     {
      "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 16.0,
+     "fiyat": 0.0291,
+     "tutar": 0.4656
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 0.1678,
      "tutar": 0.6712
     },
@@ -1803,59 +2003,131 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 10,
+     "miktar": 14.0,
      "fiyat": 0.0698,
-     "tutar": 0.698
+     "tutar": 0.9772
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Yıldız Silindir Başlı (YSB)",
+     "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 4,
-     "fiyat": 0.0698,
-     "tutar": 0.2792
+     "miktar": 9.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Rondela M4 Tırtıklı",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0269,
+     "tutar": 0.2421
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
+     "birim": "ADET",
+     "miktar": 52.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 20.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kulp Kısa Katlanır",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 2.0141,
+     "tutar": 4.0282
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Transpalet 24V (Şarj Aletli)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 79.8,
      "tutar": 79.8
     },
     {
      "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Güvenlik Uyarı",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Lityum Power",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket On-Off",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Pozitif / Negatif",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Seti Kalite Kontrol",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 1.0,
      "fiyat": 2.1,
-     "tutar": 8.4
+     "tutar": 2.1
     }
    ],
-   "malzeme": 680.14,
+   "malzeme": 672.31,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 81.62
+     "tutar": 80.68
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 20.4
+     "tutar": 20.17
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 20.4
+     "tutar": 20.17
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 13.6
+     "tutar": 13.45
     }
    ],
-   "toplam": 816.16
+   "toplam": 806.78
   },
   {
    "id": "p06",
@@ -1880,7 +2152,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 16.0,
      "fiyat": 28.35,
      "tutar": 453.6
     },
@@ -1888,7 +2160,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 18,
+     "miktar": 18.0,
      "fiyat": 0.0451,
      "tutar": 0.8118
     },
@@ -1896,9 +2168,17 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 4.41,
      "tutar": 17.64
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.4,
+     "fiyat": 21.0,
+     "tutar": 8.4
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -1912,23 +2192,23 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x140.1 mm – Seri",
      "birim": "GRAM",
-     "miktar": 158.8734,
+     "miktar": 180.0,
      "fiyat": 0.0105,
-     "tutar": 1.6682
+     "tutar": 1.89
     },
     {
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x94 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 71.064,
+     "miktar": 72.0,
      "fiyat": 0.0105,
-     "tutar": 0.7462
+     "tutar": 0.756
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 9.45,
      "tutar": 9.45
     },
@@ -1936,7 +2216,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -1944,7 +2224,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Şarj Aleti 24V 50A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 262.5,
      "tutar": 262.5
     },
@@ -1952,7 +2232,7 @@
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo Power (Şebeke) 3x1.5 mm²",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -1976,7 +2256,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 16 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.9847,
      "tutar": 1.9694
     },
@@ -1984,15 +2264,23 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 10,
+     "miktar": 6.0,
      "fiyat": 0.9847,
-     "tutar": 9.847
+     "tutar": 5.9082
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
+     "birim": "ADET",
+     "miktar": 10.0,
+     "fiyat": 0.0291,
+     "tutar": 0.291
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2000,23 +2288,15 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
     {
      "grup": "Konnektör ve Soketler",
-     "ad": "Konnektör REMA 80A – Dişi",
-     "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
-    },
-    {
-     "grup": "Konnektör ve Soketler",
      "ad": "Soket Power – On-Off Butonlu",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 2.1,
      "tutar": 2.1
     },
@@ -2024,7 +2304,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 12 mm",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.0525,
      "tutar": 0.0525
     },
@@ -2032,7 +2312,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 6 mm",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.0525,
      "tutar": 0.105
     },
@@ -2062,25 +2342,33 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
-     "birim": "ADET",
-     "miktar": 16,
-     "fiyat": 0.0291,
-     "tutar": 0.4656
-    },
-    {
-     "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 36,
+     "miktar": 36.0,
      "fiyat": 0.0291,
      "tutar": 1.0476
     },
     {
      "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 16.0,
+     "fiyat": 0.0291,
+     "tutar": 0.4656
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 8.0,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
@@ -2088,23 +2376,47 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 14,
+     "miktar": 14.0,
      "fiyat": 0.0698,
      "tutar": 0.9772
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Yıldız Silindir Başlı (YSB)",
+     "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 4,
-     "fiyat": 0.0698,
-     "tutar": 0.2792
+     "miktar": 10.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Rondela M4 Tırtıklı",
+     "birim": "ADET",
+     "miktar": 10.0,
+     "fiyat": 0.0269,
+     "tutar": 0.269
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
+     "birim": "ADET",
+     "miktar": 52.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 20.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Kısa Katlanır",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -2112,43 +2424,83 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Transpalet 24V (Şarj Aletli)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 79.8,
      "tutar": 79.8
     },
     {
      "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Güvenlik Uyarı",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Lityum Power",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket On-Off",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Pozitif / Negatif",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Seti Kalite Kontrol",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 1.0,
      "fiyat": 2.1,
-     "tutar": 8.4
+     "tutar": 2.1
     }
    ],
-   "malzeme": 924.68,
+   "malzeme": 915.01,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 110.96
+     "tutar": 109.8
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 27.74
+     "tutar": 27.45
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 27.74
+     "tutar": 27.45
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 18.49
+     "tutar": 18.3
     }
    ],
-   "toplam": 1109.61
+   "toplam": 1098.01
   },
   {
    "id": "p07",
@@ -2165,15 +2517,15 @@
     "v_nom": "25,6",
     "v_charge": "28,8",
     "v_cutoff": "22,4",
-    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A",
-    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A"
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch"
    },
    "satirlar": [
     {
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre CALB 72AH",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 8.0,
      "fiyat": 19.6875,
      "tutar": 157.5
     },
@@ -2181,63 +2533,79 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "FR4 Epoksi Levha 0.5 mm",
      "birim": "M2",
-     "miktar": 0.1654,
+     "miktar": 0.1,
      "fiyat": 21.0,
-     "tutar": 3.4734
+     "tutar": 2.1
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x35x60.7 mm – Kutup",
+     "ad": "Alüminyum Bara 2x70x25mm KUTUP BARA",
      "birim": "GRAM",
-     "miktar": 22.9446,
+     "miktar": 18.0,
      "fiyat": 0.0105,
-     "tutar": 0.2409
+     "tutar": 0.189
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x35x60.7 mm – Seri",
+     "ad": "Alüminyum Bara 2x70x25mm SERİ BARA",
      "birim": "GRAM",
-     "miktar": 80.3061,
+     "miktar": 70.0,
      "fiyat": 0.0105,
-     "tutar": 0.8432
+     "tutar": 0.735
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK 40A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 42.0,
      "tutar": 42.0
     },
     {
-     "grup": "Güç ve Sinyal Kabloları",
-     "ad": "Kablo SİAF Silikon 25 mm² – Kırmızı",
-     "birim": "MT",
-     "miktar": 0.5,
-     "fiyat": 4.5652,
-     "tutar": 2.2826
+     "grup": "BMS ve Elektronik",
+     "ad": "Buton Push",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 1.4441,
+     "tutar": 1.4441
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
-     "ad": "Kablo SİAF Silikon 25 mm² – Siyah",
+     "ad": "Kablo SİAF Silikon 16 mm² – Kırmızı",
      "birim": "MT",
      "miktar": 0.5,
-     "fiyat": 4.5652,
-     "tutar": 2.2826
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Güç ve Sinyal Kabloları",
+     "ad": "Kablo SİAF Silikon 16 mm² – Siyah",
+     "birim": "MT",
+     "miktar": 0.5,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
+     "ad": "Kablo Pabucu Bakır 16 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
+     "miktar": 6.0,
      "fiyat": 0.9847,
      "tutar": 5.9082
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0291,
+     "tutar": 0.2619
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2245,7 +2613,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2277,31 +2645,71 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12,
-     "fiyat": 0.0291,
-     "tutar": 0.3492
-    },
-    {
-     "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M4x12 Havşa Başlı Torx",
-     "birim": "ADET",
-     "miktar": 20,
+     "miktar": 20.0,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
     {
      "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x12 Havşa Başlı Torx",
+     "birim": "ADET",
+     "miktar": 20.0,
+     "fiyat": 0.0291,
+     "tutar": 0.582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x16 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 0.0578,
      "tutar": 0.2312
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Pop Perçin M4x6",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Rondela M4 Tırtıklı",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0269,
+     "tutar": 0.2421
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun M6 Flanşlı Fiberli",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.1061,
+     "tutar": 0.2122
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
+     "birim": "ADET",
+     "miktar": 54.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T15",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 37.1805,
      "tutar": 37.1805
     },
@@ -2309,35 +2717,75 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Kısa Katlanır",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 2.0141,
      "tutar": 2.0141
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Güvenlik Uyarı",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket On-Off",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Pozitif / Negatif",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Seti Kalite Kontrol",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Ürün Etiketi",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 2.1,
+     "tutar": 2.1
     }
    ],
-   "malzeme": 258.18,
+   "malzeme": 256.63,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 30.98
+     "tutar": 30.8
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 7.75
+     "tutar": 7.7
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 7.75
+     "tutar": 7.7
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 5.16
+     "tutar": 5.13
     }
    ],
-   "toplam": 309.82
+   "toplam": 307.96
   },
   {
    "id": "p08",
@@ -2362,7 +2810,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 8.0,
      "fiyat": 28.35,
      "tutar": 226.8
     },
@@ -2370,17 +2818,25 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 9.0,
      "fiyat": 0.0451,
-     "tutar": 0.3608
+     "tutar": 0.4059
     },
     {
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 4.41,
      "tutar": 8.82
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.2,
+     "fiyat": 21.0,
+     "tutar": 4.2
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -2394,23 +2850,23 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 22.9446,
+     "miktar": 24.0,
      "fiyat": 0.0105,
-     "tutar": 0.2409
+     "tutar": 0.252
     },
     {
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Seri",
      "birim": "GRAM",
-     "miktar": 80.3061,
+     "miktar": 84.0,
      "fiyat": 0.0105,
-     "tutar": 0.8432
+     "tutar": 0.882
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -2418,7 +2874,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Buton Push",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.4441,
      "tutar": 1.4441
     },
@@ -2442,15 +2898,23 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
+     "miktar": 6.0,
      "fiyat": 0.9847,
      "tutar": 5.9082
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0291,
+     "tutar": 0.2619
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2458,7 +2922,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2490,23 +2954,39 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 24.0,
      "fiyat": 0.0291,
-     "tutar": 0.4656
+     "tutar": 0.6984
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x12 Havşa Başlı Torx",
+     "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 28,
+     "miktar": 12.0,
      "fiyat": 0.0291,
-     "tutar": 0.8148
+     "tutar": 0.3492
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 0.1678,
      "tutar": 0.6712
     },
@@ -2514,51 +2994,123 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 2.0,
      "fiyat": 0.0698,
-     "tutar": 0.2792
+     "tutar": 0.1396
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Pop Perçin M4x6",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Rondela M4 Tırtıklı",
+     "birim": "ADET",
+     "miktar": 9.0,
+     "fiyat": 0.0269,
+     "tutar": 0.2421
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
+     "birim": "ADET",
+     "miktar": 36.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T16",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 37.1805,
      "tutar": 37.1805
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kulp Katlanabilir Uzun",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 2.0141,
+     "tutar": 4.0282
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Güvenlik Uyarı",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket On-Off",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Pozitif / Negatif",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Seti Kalite Kontrol",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 2.0,
      "fiyat": 2.1,
-     "tutar": 8.4
+     "tutar": 4.2
     }
    ],
-   "malzeme": 351.44,
+   "malzeme": 355.82,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 42.17
+     "tutar": 42.7
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 10.54
+     "tutar": 10.67
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 10.54
+     "tutar": 10.67
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 7.03
+     "tutar": 7.12
     }
    ],
-   "toplam": 421.72
+   "toplam": 426.98
   },
   {
    "id": "p09",
@@ -2583,7 +3135,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 16.0,
      "fiyat": 28.35,
      "tutar": 453.6
     },
@@ -2591,7 +3143,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 18,
+     "miktar": 18.0,
      "fiyat": 0.0451,
      "tutar": 0.8118
     },
@@ -2599,9 +3151,17 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 4.41,
      "tutar": 17.64
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.4,
+     "fiyat": 21.0,
+     "tutar": 8.4
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -2613,33 +3173,33 @@
     },
     {
      "grup": "Alüminyum Baralar",
+     "ad": "Alüminyum Bara 2X112X72mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
+     "birim": "GRAM",
+     "miktar": 37.0,
+     "fiyat": 0.0105,
+     "tutar": 0.3885
+    },
+    {
+     "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x140.1 mm – Seri",
      "birim": "GRAM",
-     "miktar": 158.8734,
+     "miktar": 180.0,
      "fiyat": 0.0105,
-     "tutar": 1.6682
+     "tutar": 1.89
     },
     {
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x94 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 71.064,
+     "miktar": 72.0,
      "fiyat": 0.0105,
-     "tutar": 0.7462
-    },
-    {
-     "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 3x40 mm – Kat Atlama (Bükümlü)",
-     "birim": "GRAM",
-     "miktar": 123.12,
-     "fiyat": 0.0105,
-     "tutar": 1.2928
+     "tutar": 0.756
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 9.45,
      "tutar": 9.45
     },
@@ -2647,63 +3207,71 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 42.0,
      "tutar": 42.0
     },
     {
      "grup": "BMS ve Elektronik",
-     "ad": "Buton Push",
+     "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 1.4441,
-     "tutar": 1.4441
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
-     "ad": "Kablo 35 mm² – Kırmızı",
+     "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
-     "miktar": 1.5,
-     "fiyat": 12.3082,
-     "tutar": 18.4623
+     "miktar": 0.5,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
-     "ad": "Kablo 35 mm² – Siyah",
+     "ad": "Kablo SİAF Silikon 25 mm² – Kırmızı",
      "birim": "MT",
      "miktar": 1.5,
-     "fiyat": 12.3082,
-     "tutar": 18.4623
+     "fiyat": 4.5652,
+     "tutar": 6.8478
+    },
+    {
+     "grup": "Güç ve Sinyal Kabloları",
+     "ad": "Kablo SİAF Silikon 25 mm² – Siyah",
+     "birim": "MT",
+     "miktar": 1.5,
+     "fiyat": 4.5652,
+     "tutar": 6.8478
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 35 mm² M6 (SKP)",
+     "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
-     "fiyat": 1.3875,
-     "tutar": 8.325
+     "miktar": 6.0,
+     "fiyat": 0.9847,
+     "tutar": 5.9082
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 35 mm² M8 (SKP)",
+     "ad": "Kablo Pabucu Bakır 25 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 1.3427,
-     "tutar": 2.6854
+     "miktar": 2.0,
+     "fiyat": 0.9847,
+     "tutar": 1.9694
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 0.0783,
-     "tutar": 0.0783
+     "miktar": 10.0,
+     "fiyat": 0.0291,
+     "tutar": 0.291
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2711,7 +3279,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2719,7 +3287,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 2.4465,
      "tutar": 2.4465
     },
@@ -2751,75 +3319,203 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 20.0,
      "fiyat": 0.0291,
-     "tutar": 0.4656
+     "tutar": 0.582
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 22,
+     "miktar": 16.0,
      "fiyat": 0.0291,
-     "tutar": 0.6402
+     "tutar": 0.4656
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x180 Altıköşe Başlı Krom",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 6.0,
+     "fiyat": 0.0291,
+     "tutar": 0.1746
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x12 Altıköşe Başlı (AKB)",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0315,
+     "tutar": 0.063
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x180 İmbus",
+     "birim": "ADET",
+     "miktar": 8.0,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Havşa Başlı Torx",
+     "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 6,
-     "fiyat": 0.0291,
-     "tutar": 0.1746
+     "miktar": 2.0,
+     "fiyat": 0.2014,
+     "tutar": 0.4028
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Pop Perçin M4x6",
+     "birim": "ADET",
+     "miktar": 10.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Rondela M4 Tırtıklı",
+     "birim": "ADET",
+     "miktar": 10.0,
+     "fiyat": 0.0269,
+     "tutar": 0.269
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
+     "birim": "ADET",
+     "miktar": 46.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 8.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun ve Pul Somun M8",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.1052,
+     "tutar": 0.2104
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.1061,
+     "tutar": 0.2122
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Destek Parçası PETG (3D Baskı)",
+     "birim": "KG",
+     "miktar": 0.02,
+     "fiyat": 1.05,
+     "tutar": 0.021
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T17",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 51.975,
      "tutar": 51.975
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kulp Katlanabilir Uzun",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 2.0141,
+     "tutar": 4.0282
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket COM Haberleşme",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Güvenlik Uyarı",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket On-Off",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Pozitif / Negatif",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Seti Kalite Kontrol",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 2.0,
      "fiyat": 2.1,
-     "tutar": 8.4
+     "tutar": 4.2
     }
    ],
-   "malzeme": 645.86,
+   "malzeme": 627.0,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 77.5
+     "tutar": 75.24
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 19.38
+     "tutar": 18.81
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 19.38
+     "tutar": 18.81
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 12.92
+     "tutar": 12.54
     }
    ],
-   "toplam": 775.04
+   "toplam": 752.4
   },
   {
    "id": "p10",
@@ -2844,7 +3540,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 16.0,
      "fiyat": 28.35,
      "tutar": 453.6
     },
@@ -2852,7 +3548,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 18,
+     "miktar": 18.0,
      "fiyat": 0.0451,
      "tutar": 0.8118
     },
@@ -2860,9 +3556,17 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 4.41,
      "tutar": 17.64
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.8,
+     "fiyat": 21.0,
+     "tutar": 16.8
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -2874,89 +3578,105 @@
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x35x140.1 mm – Seri",
+     "ad": "Alüminyum Bara 2X112X72mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
      "birim": "GRAM",
-     "miktar": 397.1835,
+     "miktar": 37.0,
      "fiyat": 0.0105,
-     "tutar": 4.1704
+     "tutar": 0.3885
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 2x35x94 mm – Kutup",
+     "ad": "Alüminyum Bara 2x35x60.7 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 35.532,
+     "miktar": 48.0,
      "fiyat": 0.0105,
-     "tutar": 0.3731
+     "tutar": 0.504
     },
     {
      "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 3x40 mm – Kat Atlama (Bükümlü)",
+     "ad": "Alüminyum Bara 2x35x60.7 mm – Seri",
      "birim": "GRAM",
-     "miktar": 123.12,
+     "miktar": 168.0,
      "fiyat": 0.0105,
-     "tutar": 1.2928
+     "tutar": 1.764
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 9.45,
      "tutar": 9.45
     },
     {
      "grup": "BMS ve Elektronik",
-     "ad": "BMS JK B2A8S20P 8S 200A",
+     "ad": "BMS JK BD6A24S20P 8–24S 200A",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 42.0,
-     "tutar": 42.0
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "BMS ve Elektronik",
-     "ad": "Buton Push",
+     "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 1.4441,
-     "tutar": 1.4441
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
-     "ad": "Kablo 35 mm² – Kırmızı",
+     "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
-     "miktar": 1.5,
-     "fiyat": 12.3082,
-     "tutar": 18.4623
+     "miktar": 0.5,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
-     "ad": "Kablo 35 mm² – Siyah",
+     "ad": "Kablo SİAF Silikon 25 mm² – Kırmızı",
      "birim": "MT",
      "miktar": 1.5,
-     "fiyat": 12.3082,
-     "tutar": 18.4623
+     "fiyat": 4.5652,
+     "tutar": 6.8478
+    },
+    {
+     "grup": "Güç ve Sinyal Kabloları",
+     "ad": "Kablo SİAF Silikon 25 mm² – Siyah",
+     "birim": "MT",
+     "miktar": 1.5,
+     "fiyat": 4.5652,
+     "tutar": 6.8478
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu Bakır 35 mm² M6 (SKP)",
+     "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 5,
-     "fiyat": 1.3875,
-     "tutar": 6.9375
+     "miktar": 6.0,
+     "fiyat": 0.9847,
+     "tutar": 5.9082
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
+     "ad": "Kablo Pabucu Bakır 25 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 0.0783,
-     "tutar": 0.0783
+     "miktar": 2.0,
+     "fiyat": 0.9847,
+     "tutar": 1.9694
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
+     "birim": "ADET",
+     "miktar": 28.0,
+     "fiyat": 0.0291,
+     "tutar": 0.8148
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2964,7 +3684,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2972,7 +3692,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 2.4465,
      "tutar": 2.4465
     },
@@ -3004,75 +3724,203 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 20.0,
      "fiyat": 0.0291,
-     "tutar": 0.4656
+     "tutar": 0.582
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 22,
+     "miktar": 16.0,
      "fiyat": 0.0291,
-     "tutar": 0.6402
+     "tutar": 0.4656
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x180 Altıköşe Başlı Krom",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 6.0,
+     "fiyat": 0.0291,
+     "tutar": 0.1746
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x12 Altıköşe Başlı (AKB)",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0315,
+     "tutar": 0.063
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x180 İmbus",
+     "birim": "ADET",
+     "miktar": 8.0,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Havşa Başlı Torx",
+     "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 6,
-     "fiyat": 0.0291,
-     "tutar": 0.1746
+     "miktar": 2.0,
+     "fiyat": 0.2014,
+     "tutar": 0.4028
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Pop Perçin M4x6",
+     "birim": "ADET",
+     "miktar": 28.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Rondela M4 Tırtıklı",
+     "birim": "ADET",
+     "miktar": 28.0,
+     "fiyat": 0.0269,
+     "tutar": 0.7532
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
+     "birim": "ADET",
+     "miktar": 46.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 8.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun ve Pul Somun M8",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.1052,
+     "tutar": 0.2104
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 0.1061,
+     "tutar": 0.2122
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Destek Parçası PETG (3D Baskı)",
+     "birim": "KG",
+     "miktar": 0.02,
+     "fiyat": 1.05,
+     "tutar": 0.021
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T17",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 51.975,
      "tutar": 51.975
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kulp Katlanabilir Uzun",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 2.0141,
+     "tutar": 4.0282
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket COM Haberleşme",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Güvenlik Uyarı",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket On-Off",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Pozitif / Negatif",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Seti Kalite Kontrol",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 2.0,
      "fiyat": 2.1,
-     "tutar": 8.4
+     "tutar": 4.2
     }
    ],
-   "malzeme": 643.92,
+   "malzeme": 594.03,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 77.27
+     "tutar": 71.28
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 19.32
+     "tutar": 17.82
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 19.32
+     "tutar": 17.82
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 12.88
+     "tutar": 11.88
     }
    ],
-   "toplam": 772.71
+   "toplam": 712.83
   },
   {
    "id": "p11",
@@ -3089,15 +3937,15 @@
     "v_nom": "51,2",
     "v_charge": "57,6",
     "v_cutoff": "44,8",
-    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
-    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
+    "spec_tr": "TEKNİK ÖZELLİKLER\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M10\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
+    "spec_en": "TECHNICAL SPECIFICATIONS\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M10\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)"
    },
    "satirlar": [
     {
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 32,
+     "miktar": 32.0,
      "fiyat": 28.35,
      "tutar": 907.2
     },
@@ -3105,7 +3953,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 34,
+     "miktar": 34.0,
      "fiyat": 0.0451,
      "tutar": 1.5334
     },
@@ -3113,127 +3961,143 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 4.0,
      "fiyat": 4.41,
-     "tutar": 35.28
+     "tutar": 17.64
     },
     {
      "grup": "Modül Montaj Malzemeleri",
      "ad": "Modül Çemberi DPP Mavi 15x0.90 mm",
      "birim": "MT",
-     "miktar": 27.2,
+     "miktar": 12.8,
      "fiyat": 0.0704,
-     "tutar": 1.9149
+     "tutar": 0.9011
+    },
+    {
+     "grup": "Alüminyum Baralar",
+     "ad": "Alüminyum Bara 2X112X72mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
+     "birim": "GRAM",
+     "miktar": 37.0,
+     "fiyat": 0.0105,
+     "tutar": 0.3885
     },
     {
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x140.1 mm – Seri",
      "birim": "GRAM",
-     "miktar": 370.7046,
+     "miktar": 420.0,
      "fiyat": 0.0105,
-     "tutar": 3.8924
+     "tutar": 4.41
     },
     {
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x94 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 71.064,
+     "miktar": 72.0,
      "fiyat": 0.0105,
-     "tutar": 0.7462
-    },
-    {
-     "grup": "Alüminyum Baralar",
-     "ad": "Alüminyum Bara 3x40 mm – Kat Atlama (Bükümlü)",
-     "birim": "GRAM",
-     "miktar": 123.12,
-     "fiyat": 0.0105,
-     "tutar": 1.2928
+     "tutar": 0.756
     },
     {
      "grup": "BMS ve Elektronik",
-     "ad": "BMS JK B2A8S20P 8S 200A",
+     "ad": "BMS JK BD6A24S20P 8–24S 200A",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 42.0,
-     "tutar": 42.0
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "BMS ve Elektronik",
+     "ad": "Buton Push",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 1.4441,
+     "tutar": 1.4441
+    },
+    {
+     "grup": "BMS ve Elektronik",
+     "ad": "Sigorta MTA Megaval 200A",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo 35 mm² – Kırmızı",
      "birim": "MT",
-     "miktar": 2.7,
+     "miktar": 1.5,
      "fiyat": 12.3082,
-     "tutar": 33.2321
+     "tutar": 18.4623
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo 35 mm² – Siyah",
      "birim": "MT",
-     "miktar": 1.9,
+     "miktar": 1.5,
      "fiyat": 12.3082,
-     "tutar": 23.3856
+     "tutar": 18.4623
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
-     "ad": "Kablo Sense (Sinyal) 0.5 mm²",
+     "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
-     "miktar": 20.4,
-     "fiyat": 0.179,
-     "tutar": 3.6516
+     "miktar": 0.5,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu Bakır 35 mm² M10 (SKP)",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 1.3427,
+     "tutar": 2.6854
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 35 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 4.0,
      "fiyat": 1.3875,
-     "tutar": 1.3875
+     "tutar": 5.55
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 35 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 2.0,
      "fiyat": 1.3427,
-     "tutar": 1.3427
+     "tutar": 2.6854
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu İzoleli 0.5–1.5 mm² M6",
+     "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 17,
-     "fiyat": 0.0329,
-     "tutar": 0.5593
-    },
-    {
-     "grup": "Kablo Pabuçları ve Uçları",
-     "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
-     "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 0.0783,
-     "tutar": 0.0783
+     "miktar": 36.0,
+     "fiyat": 0.0291,
+     "tutar": 1.0476
     },
     {
      "grup": "Konnektör ve Soketler",
-     "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
+     "ad": "Konnektör Bolt M10 – Siyah",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 1.6002,
-     "tutar": 1.6002
+     "miktar": 1.0,
+     "fiyat": 4.725,
+     "tutar": 4.725
     },
     {
      "grup": "Konnektör ve Soketler",
-     "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
+     "ad": "Konnektör Bolt M10 – Turuncu",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 1.6002,
-     "tutar": 1.6002
+     "miktar": 1.0,
+     "fiyat": 4.725,
+     "tutar": 4.725
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 2.4465,
      "tutar": 2.4465
     },
@@ -3263,65 +4127,105 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
+     "ad": "Cıvata M10x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 36,
+     "miktar": 4.0,
+     "fiyat": 0.2014,
+     "tutar": 0.8056
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x12 Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 20.0,
      "fiyat": 0.0291,
-     "tutar": 1.0476
+     "tutar": 0.582
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M5x12 Altıköşe Başlı İnox A2 (DIN 933)",
+     "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.0246,
-     "tutar": 0.0492
+     "miktar": 16.0,
+     "fiyat": 0.0291,
+     "tutar": 0.4656
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Altıköşe Başlı Krom",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 40,
-     "fiyat": 0.0698,
-     "tutar": 2.792
+     "miktar": 6.0,
+     "fiyat": 0.0291,
+     "tutar": 0.1746
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
+     "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "miktar": 2.0,
+     "fiyat": 0.0291,
+     "tutar": 0.0582
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x180 İmbus",
+     "birim": "ADET",
+     "miktar": 8.0,
+     "fiyat": 0.1678,
+     "tutar": 1.3424
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.2014,
      "tutar": 0.4028
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Pul M5",
+     "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 0.0255,
-     "tutar": 0.051
+     "miktar": 36.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Pul M6 Kalın (2 mm)",
+     "ad": "Rondela M10 Yaylı",
      "birim": "ADET",
-     "miktar": 40,
+     "miktar": 2.0,
      "fiyat": 0.0269,
-     "tutar": 1.076
+     "tutar": 0.0538
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Rondela M4 Tırtıklı",
+     "birim": "ADET",
+     "miktar": 36.0,
+     "fiyat": 0.0269,
+     "tutar": 0.9684
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
+     "birim": "ADET",
+     "miktar": 46.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 8.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.1052,
      "tutar": 0.2104
     },
@@ -3329,51 +4233,115 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.1061,
      "tutar": 0.2122
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa T18",
+     "ad": "Destek Parçası PETG (3D Baskı)",
+     "birim": "KG",
+     "miktar": 0.02,
+     "fiyat": 1.05,
+     "tutar": 0.021
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kasa T17",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 70.35,
-     "tutar": 70.35
+     "miktar": 1.0,
+     "fiyat": 51.975,
+     "tutar": 51.975
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kulp Katlanabilir Uzun",
+     "birim": "ADET",
+     "miktar": 2.0,
+     "fiyat": 2.0141,
+     "tutar": 4.0282
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket COM Haberleşme",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Güvenlik Uyarı",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Lityum Power",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket On-Off",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Pozitif / Negatif",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Etiket Seti Kalite Kontrol",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 2.0,
      "fiyat": 2.1,
-     "tutar": 8.4
+     "tutar": 4.2
     }
    ],
-   "malzeme": 1147.82,
+   "malzeme": 1060.65,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 137.74
+     "tutar": 127.28
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 34.43
+     "tutar": 31.82
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 34.43
+     "tutar": 31.82
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 22.96
+     "tutar": 21.21
     }
    ],
-   "toplam": 1377.38
+   "toplam": 1272.78
   },
   {
    "id": "p12",
@@ -4277,7 +5245,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF100LA",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 16.0,
      "fiyat": 33.3375,
      "tutar": 533.4
     },
@@ -4285,7 +5253,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – HV",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 8.925,
      "tutar": 17.85
     },
@@ -4293,7 +5261,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 100Ah",
      "birim": "ADET",
-     "miktar": 18,
+     "miktar": 18.0,
      "fiyat": 0.0441,
      "tutar": 0.7938
     },
@@ -4301,9 +5269,17 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 100Ah Modül",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 3.15,
      "tutar": 12.6
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.4,
+     "fiyat": 21.0,
+     "tutar": 8.4
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -4314,10 +5290,18 @@
      "tutar": 0.3661
     },
     {
+     "grup": "Alüminyum Baralar",
+     "ad": "Alüminyum Bara 2X116X56mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
+     "birim": "GRAM",
+     "miktar": 27.0,
+     "fiyat": 0.0105,
+     "tutar": 0.2835
+    },
+    {
      "grup": "BMS ve Elektronik",
      "ad": "BMU GCE HV (Kablaj Dahil Set)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 84.1785,
      "tutar": 84.1785
     },
@@ -4341,25 +5325,25 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
+     "miktar": 4.0,
      "fiyat": 0.9847,
-     "tutar": 5.9082
+     "tutar": 3.9388
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Siyah",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 1.0,
      "fiyat": 5.5965,
-     "tutar": 11.193
+     "tutar": 5.5965
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Turuncu",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 1.0,
      "fiyat": 5.5965,
-     "tutar": 11.193
+     "tutar": 5.5965
     },
     {
      "grup": "Makaron, Rakor ve Kablo Koruma",
@@ -4379,73 +5363,89 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
+     "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 30,
+     "miktar": 15.0,
      "fiyat": 0.0291,
-     "tutar": 0.873
+     "tutar": 0.4365
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x8 Havşa Başlı Torx",
+     "birim": "ADET",
+     "miktar": 22.0,
+     "fiyat": 0.0291,
+     "tutar": 0.6402
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x10 Yıldız Silindir Başlı (YSB)",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.0698,
+     "tutar": 0.2792
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
+     "birim": "ADET",
+     "miktar": 10.0,
+     "fiyat": 0.0291,
+     "tutar": 0.291
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x100 İmbus Yarım Diş",
      "birim": "ADET",
-     "miktar": 8,
+     "miktar": 8.0,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Alt Kasa",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 50.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh BMS ve Sigorta Tutucu",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
-    },
-    {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Rack Kabin Kulağı",
-     "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 1.26,
-     "tutar": 2.52
-    },
-    {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Ön Kapak – HV",
-     "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
-    },
-    {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Üst Kapak",
-     "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 8.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Krom",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 2.0141,
      "tutar": 4.0282
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kutu Seti ESS 5kWh HV",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 36.12,
+     "tutar": 36.12
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Ambalaj 5kWh 100x70 cm",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Koli 22x53x66 cm",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 3.3511,
      "tutar": 3.3511
     },
@@ -4453,7 +5453,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 40x16x4.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.2346,
      "tutar": 0.2346
     },
@@ -4461,7 +5461,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x16x2.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.162,
      "tutar": 0.162
     },
@@ -4469,7 +5469,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x63x2 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.5585,
      "tutar": 1.117
     },
@@ -4477,7 +5477,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 63x16x3 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.2681,
      "tutar": 0.5362
     },
@@ -4485,35 +5485,35 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "UV Baskı",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 5.25,
      "tutar": 5.25
     }
    ],
-   "malzeme": 732.82,
+   "malzeme": 729.12,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 87.94
+     "tutar": 87.49
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 21.98
+     "tutar": 21.87
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 21.98
+     "tutar": 21.87
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 14.66
+     "tutar": 14.58
     }
    ],
-   "toplam": 879.38
+   "toplam": 874.93
   },
   {
    "id": "p15",
@@ -4538,7 +5538,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF100LA",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 16.0,
      "fiyat": 33.3375,
      "tutar": 533.4
     },
@@ -4546,7 +5546,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – LV",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 8.925,
      "tutar": 17.85
     },
@@ -4554,7 +5554,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 100Ah",
      "birim": "ADET",
-     "miktar": 18,
+     "miktar": 18.0,
      "fiyat": 0.0441,
      "tutar": 0.7938
     },
@@ -4562,9 +5562,17 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 100Ah Modül",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 3.15,
      "tutar": 12.6
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.4,
+     "fiyat": 21.0,
+     "tutar": 8.4
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -4575,10 +5583,26 @@
      "tutar": 0.3661
     },
     {
+     "grup": "Alüminyum Baralar",
+     "ad": "Alüminyum Bara 2X116X56mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
+     "birim": "GRAM",
+     "miktar": 27.0,
+     "fiyat": 0.0105,
+     "tutar": 0.2835
+    },
+    {
+     "grup": "Alüminyum Baralar",
+     "ad": "Alüminyum Bara 2X2OX105mm ALÜMİNYUM PARALELLEME BARASI",
+     "birim": "GRAM",
+     "miktar": 24.0,
+     "fiyat": 0.0105,
+     "tutar": 0.252
+    },
+    {
      "grup": "BMS ve Elektronik",
      "ad": "BMS DALY ESS 16S 100A",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 61.5825,
      "tutar": 61.5825
     },
@@ -4586,7 +5610,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Buton On-Off",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.4441,
      "tutar": 1.4441
     },
@@ -4610,7 +5634,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
+     "miktar": 6.0,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -4618,7 +5642,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.0783,
      "tutar": 0.0783
     },
@@ -4626,7 +5650,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Siyah",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 5.5965,
      "tutar": 11.193
     },
@@ -4634,7 +5658,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Turuncu",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 5.5965,
      "tutar": 11.193
     },
@@ -4656,73 +5680,113 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
+     "ad": "Cıvata M3x8 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 30,
+     "miktar": 12.0,
      "fiyat": 0.0291,
-     "tutar": 0.873
+     "tutar": 0.3492
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x100 İmbus Yarım Diş",
+     "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 8,
-     "fiyat": 0.1678,
-     "tutar": 1.3424
+     "miktar": 20.0,
+     "fiyat": 0.0291,
+     "tutar": 0.582
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Alt Kasa",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x8 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 22.0,
+     "fiyat": 0.0291,
+     "tutar": 0.6402
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh BMS ve Sigorta Tutucu",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x10 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 4.0,
+     "fiyat": 0.0698,
+     "tutar": 0.2792
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Rack Kabin Kulağı",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 1.26,
-     "tutar": 2.52
+     "miktar": 12.0,
+     "fiyat": 0.0291,
+     "tutar": 0.3492
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Ön Kapak – LV Pro",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 58.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Üst Kapak",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 8.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Spacer M3x20",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Yükseltme Somunu M3x20",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Yükseltme Somunu M3x8",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Krom",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 2.0141,
      "tutar": 4.0282
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kutu Seti ESS 5kWh LV Pro",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 36.12,
+     "tutar": 36.12
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Ambalaj 5kWh 100x70 cm",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Koli 22x53x66 cm",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 3.3511,
      "tutar": 3.3511
     },
@@ -4730,7 +5794,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 40x16x4.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.2346,
      "tutar": 0.2346
     },
@@ -4738,7 +5802,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x16x2.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.162,
      "tutar": 0.162
     },
@@ -4746,7 +5810,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x63x2 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.5585,
      "tutar": 1.117
     },
@@ -4754,7 +5818,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 63x16x3 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.2681,
      "tutar": 0.5362
     },
@@ -4762,35 +5826,35 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "UV Baskı",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 5.25,
      "tutar": 5.25
     }
    ],
-   "malzeme": 711.75,
+   "malzeme": 720.67,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 85.41
+     "tutar": 86.48
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 21.35
+     "tutar": 21.62
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 21.35
+     "tutar": 21.62
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 14.23
+     "tutar": 14.41
     }
    ],
-   "toplam": 854.09
+   "toplam": 864.8
   },
   {
    "id": "p16",
@@ -4815,7 +5879,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF100LA",
      "birim": "ADET",
-     "miktar": 16,
+     "miktar": 16.0,
      "fiyat": 33.3375,
      "tutar": 533.4
     },
@@ -4823,7 +5887,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – LV",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 8.925,
      "tutar": 17.85
     },
@@ -4831,7 +5895,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 100Ah",
      "birim": "ADET",
-     "miktar": 18,
+     "miktar": 18.0,
      "fiyat": 0.0441,
      "tutar": 0.7938
     },
@@ -4839,9 +5903,17 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 100Ah Modül",
      "birim": "ADET",
-     "miktar": 4,
+     "miktar": 4.0,
      "fiyat": 3.15,
      "tutar": 12.6
+    },
+    {
+     "grup": "Modül Montaj Malzemeleri",
+     "ad": "FR4 Epoksi Levha 0.5 mm",
+     "birim": "M2",
+     "miktar": 0.4,
+     "fiyat": 21.0,
+     "tutar": 8.4
     },
     {
      "grup": "Modül Montaj Malzemeleri",
@@ -4852,20 +5924,20 @@
      "tutar": 0.3661
     },
     {
-     "grup": "BMS ve Elektronik",
-     "ad": "BMS DALY ESS 16S 100A",
-     "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 61.5825,
-     "tutar": 61.5825
+     "grup": "Alüminyum Baralar",
+     "ad": "Alüminyum Bara 2X116X56mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
+     "birim": "GRAM",
+     "miktar": 27.0,
+     "fiyat": 0.0105,
+     "tutar": 0.2835
     },
     {
      "grup": "BMS ve Elektronik",
-     "ad": "Buton On-Off",
+     "ad": "BMS DALY ESS 16S 100A",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 1.4441,
-     "tutar": 1.4441
+     "miktar": 1.0,
+     "fiyat": 61.5825,
+     "tutar": 61.5825
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -4887,15 +5959,23 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6,
+     "miktar": 6.0,
      "fiyat": 0.9847,
      "tutar": 5.9082
+    },
+    {
+     "grup": "Kablo Pabuçları ve Uçları",
+     "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0783,
+     "tutar": 0.0783
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -4903,7 +5983,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -4925,73 +6005,113 @@
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
+     "ad": "Cıvata M3x8 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 30,
+     "miktar": 12.0,
      "fiyat": 0.0291,
-     "tutar": 0.873
+     "tutar": 0.3492
     },
     {
      "grup": "Cıvata, Somun ve Pul",
-     "ad": "Cıvata M6x100 İmbus Yarım Diş",
+     "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 8,
-     "fiyat": 0.1678,
-     "tutar": 1.3424
+     "miktar": 12.0,
+     "fiyat": 0.0291,
+     "tutar": 0.3492
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Alt Kasa",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M4x8 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 22.0,
+     "fiyat": 0.0291,
+     "tutar": 0.6402
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh BMS ve Sigorta Tutucu",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x10 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 4.0,
+     "fiyat": 0.0698,
+     "tutar": 0.2792
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Rack Kabin Kulağı",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2,
-     "fiyat": 1.26,
-     "tutar": 2.52
+     "miktar": 12.0,
+     "fiyat": 0.0291,
+     "tutar": 0.3492
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Ön Kapak – LV Eco",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Cıvata M6x12 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 2.0,
+     "fiyat": 0.0315,
+     "tutar": 0.063
     },
     {
-     "grup": "Kasa ve Mekanik Parçalar",
-     "ad": "Kasa Parçası 5kWh Üst Kapak",
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 1,
-     "fiyat": 8.4,
-     "tutar": 8.4
+     "miktar": 50.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Somun Perçin M6",
+     "birim": "ADET",
+     "miktar": 8.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Spacer M3x20",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
+    },
+    {
+     "grup": "Cıvata, Somun ve Pul",
+     "ad": "Yükseltme Somunu M3x20",
+     "birim": "ADET",
+     "miktar": 4.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Krom",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 2.0141,
      "tutar": 4.0282
+    },
+    {
+     "grup": "Kasa ve Mekanik Parçalar",
+     "ad": "Kutu Seti ESS 5kWh LV Eco",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 36.12,
+     "tutar": 36.12
+    },
+    {
+     "grup": "Ambalaj ve Etiket",
+     "ad": "Ambalaj 5kWh 100x70 cm",
+     "birim": "ADET",
+     "miktar": 1.0,
+     "fiyat": 0.0,
+     "tutar": 0.0
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Koli 22x53x66 cm",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 3.3511,
      "tutar": 3.3511
     },
@@ -4999,7 +6119,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 40x16x4.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.2346,
      "tutar": 0.2346
     },
@@ -5007,7 +6127,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x16x2.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 0.162,
      "tutar": 0.162
     },
@@ -5015,7 +6135,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x63x2 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.5585,
      "tutar": 1.117
     },
@@ -5023,7 +6143,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 63x16x3 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2,
+     "miktar": 2.0,
      "fiyat": 0.2681,
      "tutar": 0.5362
     },
@@ -5031,35 +6151,35 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "UV Baskı",
      "birim": "ADET",
-     "miktar": 1,
+     "miktar": 1.0,
      "fiyat": 5.25,
      "tutar": 5.25
     }
    ],
-   "malzeme": 692.49,
+   "malzeme": 699.62,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 83.1
+     "tutar": 83.95
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 20.77
+     "tutar": 20.99
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 20.77
+     "tutar": 20.99
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 13.85
+     "tutar": 13.99
     }
    ],
-   "toplam": 830.98
+   "toplam": 839.54
   },
   {
    "id": "p17",
