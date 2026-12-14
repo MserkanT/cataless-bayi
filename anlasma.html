@@ -59,6 +59,9 @@ let taslak=ls.get(TK,null);
 const bayi=()=>S.BAY&&S.BAY.bayiler.find(b=>b.id===bid);
 function aktif(b){ const t=taslak||{}; return {oran:{...b.oran,...(t.oran||{})}, minKar:{...(b.minKar||{}),...(t.minKar||{})}, istisna:t.istisna?{...t.istisna}:{...(b.istisna||{})}}; }
 function satir(u,a){ const ist=+a.istisna[u.id]>0?+a.istisna[u.id]:null; const anl=ist??u.b*(1+(+a.oran[u.grup]||0)); return {mal:u.b, ist, anl, taban:anl*(1+(+a.minKar[u.grup]||0))}; }
+function urunHucre(u){ const sp=S.SPEK[u.id]||{};
+  const ic=`<b>${esc(u.ad)}</b><div class="note">${esc(kodu(u))} · ${nf2.format(u.kwh)} kWh</div>${sp.olcu?`<div class="ath-olcu">${esc(sp.olcu)} <span>(${esc(sp.olcu_eks||"")})</span></div>`:""}${sp.agirlik_kg?`<span class="ath-kg">${new Intl.NumberFormat("tr-TR").format(sp.agirlik_kg)} kg</span>`:""}`;
+  return sp.gorsel?`<div class="ath"><a href="${esc(sp.gorsel)}" target="_blank" rel="noopener" title="3D görünüşü büyüt"><img src="${esc(sp.gorsel)}" alt="${esc(u.ad)} 3D görünüş" loading="lazy"></a><div>${ic}</div></div>`:ic; }
 const kodu=u=>(S.SPEK[u.id]&&S.SPEK[u.id].code)||u.model;
 const saticiLink=b=>new URL("satici.html?k="+encodeURIComponent(b.kod),location.href).href;
 
@@ -87,7 +90,7 @@ function render(){
   const bolum=SIRA.map(g=>{ const U=S.STD.urunler.filter(u=>u.grup===g); if(!U.length) return "";
     return `<section class="sektor"><div class="sh"><h2>${esc(SEKTOR[g])}</h2><span class="note">anlaşılan oran <b>${pc(+a.oran[g]||0)}</b> · satıcıya min. kâr <b>${pc(+a.minKar[g]||0)}</b></span></div>
     <div class="panel"><div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">Cataless maliyeti</th><th class="num">Anlaşma</th><th class="num">Anlaşılan fiyat<br><span class="note">bayi alışı</span></th><th class="num">Satıcıya taban fiyat<br><span class="note">min. kâr dahil</span></th></tr></thead><tbody>
-    ${U.map(u=>{ const r=satir(u,a); return `<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(kodu(u))} · ${nf2.format(u.kwh)} kWh</div></td>
+    ${U.map(u=>{ const r=satir(u,a); return `<tr><td>${urunHucre(u)}</td>
       <td class="num mal">${usd(r.mal)}</td>
       <td class="num">${D?`<input class="inp" id="i-${esc(u.id)}" data-ist="${esc(u.id)}" inputmode="decimal" placeholder="${esc(nf2.format(u.b*(1+(+a.oran[g]||0))))}" value="${r.ist!=null?fin(r.ist):""}" aria-label="${esc(u.ad)} özel fiyat">`:(r.ist!=null?`<span class="chip warn">özel fiyat</span>`:`<span class="note">${pc(+a.oran[g]||0)}</span>`)}</td>
       <td class="num anl">${usd(r.anl)}</td><td class="num sat">${usd(r.taban)}</td></tr>`; }).join("")}
