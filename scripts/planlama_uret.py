@@ -19,6 +19,19 @@ R('<a href="#recete"><span class="n">7</span>Reçeteler ve Fiyatlar</a>',
   f'      <a href="#" onclick="try{{localStorage.removeItem(\'recete-sifre-{IC_KOD}\');sessionStorage.removeItem(\'recete-sifre-{IC_KOD}\')}}catch(_){{}};location.href=\'planlama.html\';return false">Çıkış</a>')
 R('<title>CATALESS Üretim Planlama</title>', '<title>CATALESS Üretim Planlama</title><meta name="robots" content="noindex">')
 h = h.replace('border:1px solid #E3A36A;background:#fff;', 'border:1px solid #E3A36A;background:#fff;color:#8A4A12;')
+# SUPA_URL + SUPA_KEY (anon/publishable) verilirse kayıtlar tarayıcı yerine ortak Supabase veritabanında tutulur.
+SUPA_URL, SUPA_KEY = os.environ.get("SUPA_URL"), os.environ.get("SUPA_KEY")
+if SUPA_URL and SUPA_KEY:
+    i = h.index("<script>\n/* Çevrimdışı sürüm"); j = h.index("</script>", i) + len("</script>")
+    eski = h[i:j]; seed, _ = json.JSONDecoder().raw_decode(eski[eski.index("SEED=") + 5:])
+    js = open(os.path.join(B, "scripts/planlama_ortak.js"), encoding="utf-8").read().split("*/", 1)[1]
+    for k, v in (("__URL__", SUPA_URL), ("__KEY__", SUPA_KEY), ("__EPOSTA__", os.environ.get("SUPA_EPOSTA", "planlama@cataless.com")), ("__SEED__", seed)):
+        js = js.replace(k, json.dumps(v, ensure_ascii=False).replace("</", "<\\/"))
+    lib = os.environ.get("SUPA_LIB") or '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>'
+    h = h[:i] + lib + "\n<script>" + js + "</script>" + h[j:]
+    R('<span>Kayıtlar bu cihazın tarayıcısında tutulur · başka cihaza geçerken <b>Yedek al</b> / <b>Yedeği yükle</b> kullanın.</span>',
+      '<span>Ortak kayıt · herkes aynı stok, talep ve siparişi görür.</span>')
+    R("try{localStorage.removeItem(", "try{localStorage.removeItem('cataless-ortak-oturum');localStorage.removeItem(")
 ham = h.encode()
 env = {**os.environ, "SIFRE": sifre}
 sif = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256", "-salt", "-pass", "env:SIFRE"], input=ham, capture_output=True, check=True, env=env).stdout
