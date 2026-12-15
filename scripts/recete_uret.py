@@ -4,6 +4,7 @@ kar_payi verilirse sayfada satış fiyatı + kâr paylaşımı (Cataless payı =
 <katalog.json>: Üretim Planlama veritabanındaki katalog/v1 (gerçek fiyatlar; repoya KONMAZ).
 Her malzeme birim fiyatı × carpan yazılır; gider kalemleri (işçilik %12, amortisman/yönetim %3,
 garanti %3, finans %2) bu malzeme toplamı üzerinden hesaplanır. E-Bike ürünleri dahil edilmez.
+Hazır ürünlerde (hazir=1: şarj aleti, ESS aksesuarı) çarpan ve gider kalemleri uygulanmaz; katalogdaki ekOran kullanılır.
 İç notlar (fiyat notu, tahmini/kesin durumu, reçete notu) dosyaya yazılmaz."""
 import json, sys, os
 R = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -25,9 +26,17 @@ urunler = []
 for p in K["urunler"]:
     if p["grup"] == "E-BIKE": continue
     satir = []
+    if p.get("hazir"):
+        ic = os.environ.get("IC") == "1"; o = p.get("ekOran") or 0
+        for mid, q in p["recete"].items():
+            m = M[mid]; bf = round(m["fiyat"] * (1 if ic else 1 + o), 4)
+            satir.append({"grup": m["grup"], "ad": m["ad"] if ic else p["ad"], "birim": m["birim"], "miktar": q, "fiyat": bf, "tutar": round(q * bf, 4)})
+        mal = round(sum(x["tutar"] for x in satir), 2); gider = [{"ad": "Cataless kârı", "oran": o, "tutar": round(mal * o, 2)}] if ic and o else []
+        urunler.append({k: p[k] for k in ("id", "ad", "ad_en", "ad_es", "grup", "V", "A", "hs", "hazir") if k in p} | {"model": "", "satirlar": satir, "malzeme": mal, "gider": gider, "toplam": round(mal + sum(g["tutar"] for g in gider), 2)})
+        continue
     for mid, q in p["recete"].items():
         m = M[mid]; bf = round((m["fiyat"] or 0) * carpan, 4)
-        satir.append({"grup": m["grup"], "ad": m["ad"], "birim": m["birim"], "miktar": round(q, 4), "fiyat": bf, "tutar": round(q * bf, 4), **({"eksik": 1} if not m.get("fiyat") else {})})
+        satir.append({"grup": m["grup"], "ad": m["ad"], "birim": m["birim"], "miktar": round(q, 4), "fiyat": bf, "tutar": round(q * bf, 4), **({"eksik": 1} if not m.get("fiyat") and os.environ.get("IC") == "1" else {})})
     satir.sort(key=lambda x: (GRUP_SIRA.index(x["grup"]) if x["grup"] in GRUP_SIRA else 99, x["ad"]))
     mal = round(sum(x["tutar"] for x in satir), 2)
     gider = [{"ad": a, "oran": o, "tutar": round(mal * o, 2)} for a, o in GIDER]

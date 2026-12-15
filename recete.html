@@ -113,7 +113,7 @@ const T={
   tds:"Teknik detaylar (TDS) — teklife eklenecek",tdsDil:"TDS dili",fiyatEkle:"Fiyatı ekle",adet:"Adet",kopyala:"Kopyala",yazdir:"Yazdır / PDF",kopyalandi:"TDS kopyalandı.",kopyaHata:"Kopyalanamadı; metni seçip kopyalayın.",
   brosur:"Teknik broşürler",brosurUrun:"Bu ürünün teknik broşürü",indir:"İndir",tumBrosur:"Tüm broşürler (TR · EN · ES)",
   onceki:"Özet",sonraki:"Özet",
-  sektor:{"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Manlift / Temizlik","ESS":"Enerji Depolama (ESS)"},
+  sektor:{"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Manlift / Temizlik","ESS":"Enerji Depolama (ESS)","ŞARJ ALETİ":"Şarj Aletleri"},
   tur:{"FORKLIFT":"Forklift Aküsü","TRANSPALET":"Transpalet Aküsü","EM":"Eklemli Manlift Aküsü","ML":"Manlift Aküsü","ESS":"Enerji Depolama Ünitesi","X":"Lityum Akü"},
   gider:{"İşçilik":"İşçilik","Amortisman ve yönetim":"Amortisman ve yönetim","Garanti":"Garanti","Finans":"Finans"}},
  en:{baslik:"Product Bills of Materials",yuk:"Loading…",guncel:"Updated",gecersiz:"Invalid link",linkHata:"This link is incomplete or invalid.",yuklenemedi:"Could not load",yukHata:"Could not load the data.<br>Check the link and reload the page.",
@@ -130,7 +130,7 @@ const T={
   cataPay:"Cataless profit share",vtPay:"Your profit share",odeme:"Amount payable to Cataless",odemeNot:"cost + Cataless profit share",zarar:"Selling price is below cost.",fiyatYok:"Enter a selling price to see the profit share.",
   tds:"Technical data sheet (TDS) — for your quotation",tdsDil:"TDS language",fiyatEkle:"Include price",adet:"Qty",kopyala:"Copy",yazdir:"Print / PDF",kopyalandi:"TDS copied.",kopyaHata:"Could not copy; select the text and copy it.",
   brosur:"Technical brochures",brosurUrun:"Technical brochure for this product",indir:"Download",tumBrosur:"All brochures (TR · EN · ES)",
-  sektor:{"FORKLIFT":"Forklift","TRANSPALET":"Pallet truck / Stacker","MANLIFT / TEMİZLİK":"Manlift / Cleaning","ESS":"Energy Storage (ESS)"},
+  sektor:{"FORKLIFT":"Forklift","TRANSPALET":"Pallet truck / Stacker","MANLIFT / TEMİZLİK":"Manlift / Cleaning","ESS":"Energy Storage (ESS)","ŞARJ ALETİ":"Battery chargers"},
   tur:{"FORKLIFT":"Forklift Battery","TRANSPALET":"Pallet Truck Battery","EM":"Articulated Manlift Battery","ML":"Manlift Battery","ESS":"Energy Storage Unit","X":"Lithium Battery"},
   gider:{"İşçilik":"Labour","Amortisman ve yönetim":"Depreciation & management","Garanti":"Warranty","Finans":"Finance"}},
  es:{baslik:"Listas de materiales",yuk:"Cargando…",guncel:"Actualizado",gecersiz:"Enlace no válido",linkHata:"Este enlace está incompleto o no es válido.",yuklenemedi:"No se pudo cargar",yukHata:"No se pudieron cargar los datos.<br>Compruebe el enlace y recargue la página.",
@@ -147,7 +147,7 @@ const T={
   cataPay:"Parte de beneficio Cataless",vtPay:"Su parte de beneficio",odeme:"Importe a pagar a Cataless",odemeNot:"coste + parte de beneficio Cataless",zarar:"El precio de venta es inferior al coste.",fiyatYok:"Introduzca un precio de venta para ver el reparto.",
   tds:"Ficha técnica (TDS) — para su oferta",tdsDil:"Idioma TDS",fiyatEkle:"Incluir precio",adet:"Cant.",kopyala:"Copiar",yazdir:"Imprimir / PDF",kopyalandi:"TDS copiada.",kopyaHata:"No se pudo copiar; seleccione el texto y cópielo.",
   brosur:"Folletos técnicos",brosurUrun:"Folleto técnico de este producto",indir:"Descargar",tumBrosur:"Todos los folletos (TR · EN · ES)",
-  sektor:{"FORKLIFT":"Carretilla elevadora","TRANSPALET":"Transpaleta / Apilador","MANLIFT / TEMİZLİK":"Plataforma / Limpieza","ESS":"Almacenamiento de energía (ESS)"},
+  sektor:{"FORKLIFT":"Carretilla elevadora","TRANSPALET":"Transpaleta / Apilador","MANLIFT / TEMİZLİK":"Plataforma / Limpieza","ESS":"Almacenamiento de energía (ESS)","ŞARJ ALETİ":"Cargadores de batería"},
   tur:{"FORKLIFT":"Batería para carretilla","TRANSPALET":"Batería para transpaleta","EM":"Batería para plataforma articulada","ML":"Batería para plataforma","ESS":"Unidad de almacenamiento de energía","X":"Batería de litio"},
   gider:{"İşçilik":"Mano de obra","Amortisman ve yönetim":"Amortización y gestión","Garanti":"Garantía","Finans":"Financiación"}}};
 const tx=k=>T[dil][k]??T.tr[k];
@@ -190,9 +190,10 @@ document.addEventListener("submit",async e=>{ if(e.target.id!=="kilit") return; 
   if(await ac($("#sifre").value,$("#hatirla").checked)){ render(); if(fiyatAcik()&&!KUR_OTO){ if(await kurGetir()) render(); } } else kilitEkrani(true); });
 document.addEventListener("click",e=>{ if(e.target.id!=="cikis") return; e.preventDefault();
   try{ localStorage.removeItem(SK); sessionStorage.removeItem(SK); }catch(_){} D=null; kilitEkrani(false); });
-const kodu=u=>/^YENİ|ile aynı/.test(u.model||"")?"":u.model;
+const kodu=u=>u.hazir||/^YENİ|ile aynı/.test(u.model||"")?"":u.model;
 const sektor=g=>tx("sektor")[g]||g;
-function urunAdi(u,d){ d=d||dil; const ek=/^Eklemli Manlift/i.test(u.ad), t=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim();
+const hazirAd=(u,d)=>(d==="en"?u.ad_en:d==="es"?u.ad_es:u.ad)||u.ad;
+function urunAdi(u,d){ d=d||dil; if(u.hazir) return hazirAd(u,d); const ek=/^Eklemli Manlift/i.test(u.ad), t=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim();
   const k=u.grup==="MANLIFT / TEMİZLİK"?(ek?"EM":"ML"):(T[d].tur[u.grup]?u.grup:"X"); return "Cataless "+t+" "+T[d].tur[k]; }
 const mAd=a=>dil==="tr"?a:((C.malzeme[a]||{})[dil]||a);
 const gAd=g=>dil==="tr"?g:((C.grup[g]||{})[dil]||g);
@@ -277,7 +278,7 @@ function tdsPanel(u){ const d=tdsDil||dil;
 function ozet(){
   let g=null; const p=fiyatAcik();
   const rows=D.urunler.map(u=>{ const h=u.grup!==g?`<tr class="grp"><td colspan="${p?7:5}">${esc(sektor(u.grup))}</td></tr>`:""; g=u.grup; const x=hesap(u);
-    return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a><div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}</div></td><td class="num">${u.satirlar.length}</td><td class="num">${usd(u.malzeme)}</td><td class="num">${usd(u.toplam-u.malzeme)}</td><td class="num"><b>${usd(u.toplam)}</b></td>`
+    return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a><div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}${u.hazir?esc([u.V,u.A].filter(Boolean).join(" · ")):""}</div></td><td class="num">${u.satirlar.length}</td><td class="num">${usd(u.malzeme)}</td><td class="num">${usd(u.toplam-u.malzeme)}</td><td class="num"><b>${usd(u.toplam)}</b></td>`
       +(p?`<td class="num">${x?para(x.f,x.pb):"–"}</td><td class="num" style="color:var(--ok);font-weight:700">${x?para(IC()?x.kar:x.vt,x.pb):"–"}</td>`:"")+`</tr>`; }).join("");
   const aileler=[...new Set(D.urunler.flatMap(u=>URUN_BROSUR[u.id]||[]))];
   return `<div class="sayfa-bas"><div class="grow"><div class="sayfa-no">${tx("ozet")}</div><h1 class="view">${tx("urunRecete")}</h1></div></div>
@@ -292,21 +293,21 @@ function urunSayfa(u,i){
   if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(gAd(g))} ${tx("araToplam")}</td><td class="num">${usd(ara)}</td></tr>`);
   const onc=D.urunler[i-1], son=D.urunler[i+1], br=URUN_BROSUR[u.id]||[];
   return `<div class="sayfa-bas"><div class="grow"><div class="sayfa-no">${tx("sayfa")} ${i+1} / ${D.urunler.length} · ${esc(sektor(u.grup))}</div><h1 class="view">${esc(urunAdi(u))}</h1></div></div>
-  <dl class="oz" style="border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px">
+  ${u.hazir?"":`<dl class="oz" style="border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px">
     ${kodu(u)?`<div><dt>${tx("model")}</dt><dd>${esc(kodu(u))}</dd></div>`:""}
     <div><dt>${tx("nomGer")}</dt><dd>${esc(sp.v_nom?(dil==="en"?sp.v_nom.replace(",","."):sp.v_nom)+" V":(u.V||"–"))}</dd></div><div><dt>${tx("kapasite")}</dt><dd>${esc(u.Ah||"–")}</dd></div><div><dt>${tx("enerji")}</dt><dd>${u.kwh?nf2.format(u.kwh)+" kWh":"–"}</dd></div>
-    <div><dt>${tx("konf")}</dt><dd>${esc(sp.config||"–")}</dd></div><div><dt>${tx("hucre")}</dt><dd>${esc(u.hucre||"–")}${u.hucreAdet?" × "+u.hucreAdet:""}</dd></div></dl>
+    <div><dt>${tx("konf")}</dt><dd>${esc(sp.config||"–")}</dd></div><div><dt>${tx("hucre")}</dt><dd>${esc(u.hucre||"–")}${u.hucreAdet?" × "+u.hucreAdet:""}</dd></div></dl>`}
   ${IC()&&u.eksik?`<div class="banner warn">${esc(tx("eksik")(u.eksik))}</div>`:""}
   ${fiyatPanel(u)}
   ${sp.gorsel?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("gorunus")}</h2></div>${ugHtml(sp)}</div>`:""}
   ${spekMetin(sp,dil)?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("teknik")}</h2></div><div class="spek" style="padding-top:12px">${spekHtml(spekMetin(sp,dil))}</div></div>`:""}
-  ${tdsPanel(u)}
+  ${u.hazir?"":tdsPanel(u)}
   ${br.length?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("brosurUrun")}</h2></div>${br.map(brosurSatir).join("")}</div>`:""}
-  <div class="panel"><div class="ph"><h2>${tx("malzemeListe")}</h2><span class="note">${u.satirlar.length} ${tx("kalem").toLowerCase()}</span></div>
-    <div class="tablebox"><table class="t"><thead><tr><th>${tx("malzeme")}</th><th class="num">${tx("miktar")}</th><th class="num">${tx("birimFiyat")}</th><th class="num"></th><th class="num">${tx("tutar")}</th></tr></thead><tbody>${satir.join("")}</tbody></table></div></div>
-  <div class="toplamlar"><div class="note">${tx("not1")}</div>
+  ${u.hazir&&!IC()?"":`<div class="panel"><div class="ph"><h2>${tx("malzemeListe")}</h2><span class="note">${u.satirlar.length} ${tx("kalem").toLowerCase()}</span></div>
+    <div class="tablebox"><table class="t"><thead><tr><th>${tx("malzeme")}</th><th class="num">${tx("miktar")}</th><th class="num">${tx("birimFiyat")}</th><th class="num"></th><th class="num">${tx("tutar")}</th></tr></thead><tbody>${satir.join("")}</tbody></table></div></div>`}
+  <div class="toplamlar"><div class="note">${u.hazir?"":tx("not1")}</div>
     <div class="panel"><div class="pb"><dl class="top" style="max-width:none">
-      <dt>${tx("malzemeTop")}</dt><dd>${usd(u.malzeme)}</dd>
+      ${u.hazir&&!IC()?"":`<dt>${tx("malzemeTop")}</dt><dd>${usd(u.malzeme)}</dd>`}
       ${u.gider.map(x=>`<dt>${esc(tx("gider")[x.ad]||x.ad)} (${pc(x.oran*100)})</dt><dd>${usd(x.tutar)}</dd>`).join("")}
       <dt><b>${tx("toplam1")}</b></dt><dd class="b">${usd(u.toplam)}</dd>
       <dt class="note" style="grid-column:1/-1">${tx("teslim")}</dt></dl></div></div></div>
@@ -320,7 +321,7 @@ function render(){
   $("#altBaslik").textContent=D.firma+" · "+tx("baslik"); document.title="CATALESS · "+D.firma+" · "+tx("baslik"); setSync("ok",tx("guncel")+" "+tarih(D.tarih));
   $("#tabs").innerHTML=`<a aria-current="page">${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+(IC()?`<a href="planlama.html">Üretim Planlama</a>`:"")+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
   let g=null; const tkA=TK&&h==="teklif"; const menu=`<a href="#ozet"${i<0&&!tkA?' aria-current="page"':""}><b>${tx("ozet")}</b></a>`+(TK?`<a href="#teklif"${tkA?' aria-current="page"':""}><b>${tt("menu")}</b><span>${TEK.satirlar.length||""}</span></a>`:"")+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(sektor(u.grup))}</h3>`:""; g=u.grup; const x=hesap(u);
-    return t+`<a href="#${esc(u.id)}"${u.id===h?' aria-current="page"':""}>${esc(u.ad.replace(/^Eklemli Manlift\s*/i,""))}<span>${x?para(x.f,x.pb):usd(u.toplam)}</span></a>`; }).join("");
+    return t+`<a href="#${esc(u.id)}"${u.id===h?' aria-current="page"':""}>${esc(u.hazir?hazirAd(u,dil):u.ad.replace(/^Eklemli Manlift\s*/i,""))}<span>${x?para(x.f,x.pb):usd(u.toplam)}</span></a>`; }).join("");
   $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="${tx("urunK")}">${menu}</nav><div>${i<0?(tkA?teklifSayfa():ozet()):urunSayfa(D.urunler[i],i)}</div></div>`;
 }
 function tdsYenile(){ const u=aktif(); if(u&&$("#tdsMetin")) $("#tdsMetin").textContent=tdsMetin(u,tdsDil||dil); }
@@ -417,8 +418,8 @@ function fiyatPb(u,pb){ const x=fAl(u.id); if(!x) return 0; if(x.pb===pb) return
 function urunSatiri(u,adet){
   const sp=u.spek||{}, ol=sp.olcu_en?sp.olcu_en.replace(/×/g,"x"):"", kg=+sp.agirlik_kg||0;
   const ad=urunAdi(u,"en").replace(/^Cataless /,"").replace(/ (Forklift|Pallet|Articulated|Manlift|Energy)/," LiFePO4 $1");
-  return {tip:"urun",id:u.id,ref:kodu(u)||"",desc:("Cataless "+(kodu(u)?kodu(u)+" ":"")+ad).toUpperCase(),det:[ol,kg?nfO.format(kg)+" kg/pc":""].filter(Boolean).join(" - "),ean:"",
-    adet:adet||1,kg,fiyat:fiyatPb(u,TEK.pb),dto:0,hs:(TK.varsayilan||{}).hs||"",teslim:""}; }
+  return {tip:"urun",id:u.id,ref:kodu(u)||"",desc:(u.hazir?hazirAd(u,"en"):"Cataless "+(kodu(u)?kodu(u)+" ":"")+ad).toUpperCase(),det:[ol,kg?nfO.format(kg)+" kg/pc":""].filter(Boolean).join(" - "),ean:"",
+    adet:adet||1,kg,fiyat:fiyatPb(u,TEK.pb),dto:0,hs:u.hazir?(u.hs||""):(TK.varsayilan||{}).hs||"",teslim:""}; }
 const ozelSatir=(o={})=>({tip:"ozel",ref:"",desc:"",det:"",ean:"",adet:1,kg:0,fiyat:0,dto:0,hs:"",maliyet:0,teslim:"",...o});
 function satirMal(s){ if(s.tip==="urun"){ const u=D.urunler.find(x=>x.id===s.id); if(!u) return NaN; const k=kurOf(TEK.pb); return k?u.toplam/k:NaN; } return +s.maliyet||0; }
 const inN=v=>v||v===0?String(Math.round(v*100)/100).replace(".",dil==="en"?".":","):"";

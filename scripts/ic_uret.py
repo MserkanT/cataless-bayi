@@ -13,7 +13,7 @@ ITER = 300000
 with tempfile.TemporaryDirectory() as td:
     ac = os.path.join(td, "ac.json")
     subprocess.run([sys.executable, os.path.join(B, "scripts/recete_uret.py"), kat, kod, firma, "1"], check=True,
-                   env={**os.environ, "RECETE_OUT": ac}, stdout=subprocess.DEVNULL)
+                   env={**os.environ, "RECETE_OUT": ac, "IC": "1"}, stdout=subprocess.DEVNULL)
     D = json.load(open(ac, encoding="utf-8"))
     D["mod"] = "ic"
     for u in D["urunler"]:

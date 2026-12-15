@@ -17,7 +17,7 @@ for b in B["bayiler"]:
         g = u["grup"]; anl = b.get("istisna", {}).get(u["id"]) or u["b"] * (1 + b["oran"].get(g, 0))
         taban = round(anl * (1 + b.get("minKar", {}).get(g, 0)), 2)
         sp = P.get(u["id"], {})
-        urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} |
+        urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} | {k: u[k] for k in ("A", "ad_en", "hazir") if k in u} |
                        {"model": sp.get("code") or u.get("model"), "taban": taban,
                         "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "agirlik_kg") if k in sp}})
     # Özel paket: her aile için birim değerler × (1 + sektör oranı) × (1 + min. kâr); maliyet ve oranlar dosyada yok

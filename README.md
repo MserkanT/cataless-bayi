@@ -10,6 +10,7 @@ Yayın: https://mserkant.github.io/cataless-bayi/
 
 ## Veri
 - `data/standart.json` — `b` = bayinin gördüğü Cataless maliyeti = gerçek maliyet × 1,05
+- `hazir: 1` olan ürünler (şarj aletleri, ESS aksesuarları) reçetesizdir; `dahil: 1` olanlara konfigüratörde ayrıca oran eklenmez
 - `data/bayiler.json` — bayi başına `oran` (sektör), `istisna` (ürün id → $), `minKar` (sektör), `kod` (satıcı linki)
 - `data/spek.json` — teknik özellikler
 - `data/satici/<kod>.json` — **üretilir**: `python3 scripts/satici_uret.py`

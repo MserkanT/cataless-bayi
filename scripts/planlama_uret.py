@@ -19,6 +19,14 @@ R('<a href="#recete"><span class="n">7</span>Reçeteler ve Fiyatlar</a>',
   f'      <a href="#" onclick="try{{localStorage.removeItem(\'recete-sifre-{IC_KOD}\');sessionStorage.removeItem(\'recete-sifre-{IC_KOD}\')}}catch(_){{}};location.href=\'planlama.html\';return false">Çıkış</a>')
 R('<title>CATALESS Üretim Planlama</title>', '<title>CATALESS Üretim Planlama</title><meta name="robots" content="noindex">')
 h = h.replace('border:1px solid #E3A36A;background:#fff;', 'border:1px solid #E3A36A;background:#fff;color:#8A4A12;')
+# Hazır ürünler (şarj aleti, ESS aksesuarı): gider oranları yerine ürünün kendi ekOran'ı kullanılır
+R('const GROUP_ORDER = ["FORKLIFT","TRANSPALET","MANLIFT / TEMİZLİK","ESS","E-BIKE"];', 'const GROUP_ORDER = ["FORKLIFT","TRANSPALET","MANLIFT / TEMİZLİK","ESS","E-BIKE","ŞARJ ALETİ"];')
+R('const gider={}; for (const [k] of RATE_KEYS) gider[k]=mal*(+R[k]||0);', 'const gider={}, eko=p.ekOran!=null?+p.ekOran:rsum; for (const [k] of RATE_KEYS) gider[k]=p.ekOran!=null?0:mal*(+R[k]||0);')
+R('const maliyet=mal*(1+rsum);', 'const maliyet=mal*(1+eko);')
+R('ekGider:mal*rsum, maliyet,', 'ekGider:mal*eko, maliyet,')
+R('topEk:mal*rsum*adet,', 'topEk:mal*eko*adet,')
+R("toplam ${pct(c.rsum)}</span>", "toplam ${pct(c.rsum)} · hazır ürünlerde (şarj aleti, ESS aksesuarı) uygulanmaz</span>")
+R('batarya üretilecektir', 'ürün üretilecek / temin edilecektir')
 # SUPA_URL + SUPA_KEY (anon/publishable) verilirse kayıtlar tarayıcı yerine ortak Supabase veritabanında tutulur.
 SUPA_URL, SUPA_KEY = os.environ.get("SUPA_URL"), os.environ.get("SUPA_KEY")
 if SUPA_URL and SUPA_KEY:

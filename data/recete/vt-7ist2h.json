@@ -1,6 +1,6 @@
 {
  "firma": "VT Endüstriyel",
- "tarih": "2026-12-14",
+ "tarih": "2026-12-15",
  "para": "USD",
  "kar_payi": 0.5,
  "urunler": [
@@ -21,6 +21,7 @@
     "v_cutoff": "44,8",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 830 × 630 × 593,5 mm (kaldırma halkaları hariç)\n• Uzunluk: 830 mm\n• Genişlik: 630 mm\n• Yükseklik: 593,5 mm\n• Ağırlık: 920 kg\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 420 Ah\n• Nominal enerji: 21,5 kWh\n• Sürekli / tepe deşarj akımı: 300 A / 600 A (3 sn)\n• Sürekli şarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Haberleşme: Bluetooth; CANBUS / RS485 opsiyonel\n• Kritik gerilim uyarısı, izolasyon kontrol kartı\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)\n• Ortalama kullanım ömrü: 15 yıl\n• Garanti: 7 yıl",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 830 × 630 × 593.5 mm (excluding lifting eyes)\n• Length: 830 mm\n• Width: 630 mm\n• Height: 593.5 mm\n• Weight: 920 kg\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 420 Ah\n• Nominal energy: 21.5 kWh\n• Continuous / peak discharge current: 300 A / 600 A (3 s)\n• Continuous charge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Communication: Bluetooth; CANBUS / RS485 optional\n• Critical voltage warning, insulation monitoring board\n• Display: UDAN display\n• Power connector: REMA DIN 320A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)\n• Average service life: 15 years\n• Warranty: 7 years",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 830 × 630 × 593,5 mm (sin cáncamos de elevación)\n• Longitud: 830 mm\n• Anchura: 630 mm\n• Altura: 593,5 mm\n• Peso: 920 kg\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 420 Ah\n• Energía nominal: 21,5 kWh\n• Corriente de descarga continua / pico: 300 A / 600 A (3 s)\n• Corriente de carga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Comunicación: Bluetooth; CANBUS / RS485 opcional\n• Aviso de tensión crítica, placa de control de aislamiento\n• Pantalla: pantalla UDAN\n• Conector de potencia: REMA DIN 320A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)\n• Vida útil media: 15 años\n• Garantía: 7 años",
     "gorsel": "assets/urun/f48420.jpg",
     "olcu": "830 × 630 × 593,5 mm",
     "olcu_en": "830 × 630 × 593.5 mm",
@@ -28,17 +29,16 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "kaldırma halkaları hariç",
     "olcu_not_en": "excluding lifting eyes",
-    "agirlik_kg": 920,
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 830 × 630 × 593,5 mm (sin cáncamos de elevación)\n• Longitud: 830 mm\n• Anchura: 630 mm\n• Altura: 593,5 mm\n• Peso: 920 kg\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 420 Ah\n• Energía nominal: 21,5 kWh\n• Corriente de descarga continua / pico: 300 A / 600 A (3 s)\n• Corriente de carga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Comunicación: Bluetooth; CANBUS / RS485 opcional\n• Aviso de tensión crítica, placa de control de aislamiento\n• Pantalla: pantalla UDAN\n• Conector de potencia: REMA DIN 320A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)\n• Vida útil media: 15 años\n• Garantía: 7 años",
     "olcu_not_es": "sin cáncamos de elevación",
-    "olcu_eks_es": "L × A × H"
+    "olcu_eks_es": "L × A × H",
+    "agirlik_kg": 920
    },
    "satirlar": [
     {
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 64.0,
+     "miktar": 64,
      "fiyat": 28.35,
      "tutar": 1814.4
     },
@@ -46,7 +46,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 68.0,
+     "miktar": 68,
      "fiyat": 0.0451,
      "tutar": 3.0668
     },
@@ -54,7 +54,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 4.41,
      "tutar": 35.28
     },
@@ -70,7 +70,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "Modül Çemberi DPP Mavi 15x0.90 mm",
      "birim": "MT",
-     "miktar": 15.0,
+     "miktar": 15,
      "fiyat": 0.0704,
      "tutar": 1.056
     },
@@ -78,7 +78,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X156X38 KUTUP BARASI",
      "birim": "GRAM",
-     "miktar": 256.0,
+     "miktar": 256,
      "fiyat": 0.0105,
      "tutar": 2.688
     },
@@ -86,7 +86,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X40X277SERİ BARASI",
      "birim": "GRAM",
-     "miktar": 720.0,
+     "miktar": 720,
      "fiyat": 0.0105,
      "tutar": 7.56
     },
@@ -94,7 +94,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X72X243 ATLAMA BARASI UZUN",
      "birim": "GRAM",
-     "miktar": 60.0,
+     "miktar": 60,
      "fiyat": 0.0105,
      "tutar": 0.63
     },
@@ -102,7 +102,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X73X113 ATLAMA BARASI KISA",
      "birim": "GRAM",
-     "miktar": 74.0,
+     "miktar": 74,
      "fiyat": 0.0105,
      "tutar": 0.777
     },
@@ -110,7 +110,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı UDAN",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 108.15,
      "tutar": 108.15
     },
@@ -118,7 +118,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS UDAN + PDU Seti",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 462.0,
      "tutar": 462.0
     },
@@ -126,7 +126,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Wi-Fi Modülü",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -134,7 +134,7 @@
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -158,7 +158,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 70 mm² M10 (SKP)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 2.8197,
      "tutar": 11.2788
     },
@@ -166,7 +166,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 70 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.8197,
      "tutar": 5.6394
     },
@@ -174,7 +174,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 70 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 2.8197,
      "tutar": 16.9182
     },
@@ -182,7 +182,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 23.0,
+     "miktar": 23,
      "fiyat": 0.0291,
      "tutar": 0.6693
     },
@@ -190,7 +190,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Siyah",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -198,7 +198,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Turuncu",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -206,7 +206,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Mike 8'li – Dişi",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -214,7 +214,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Mike 8'li – Erkek",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -222,7 +222,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Dişi",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 8.19,
      "tutar": 8.19
     },
@@ -230,7 +230,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Erkek",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 7.875,
      "tutar": 7.875
     },
@@ -238,7 +238,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "REMA Haberleşme Pin Seti (Dişi + Erkek)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -286,7 +286,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M10x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.2014,
      "tutar": 0.8056
     },
@@ -294,7 +294,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M10x20 Havşa Başlı İmbus",
      "birim": "ADET",
-     "miktar": 38.0,
+     "miktar": 38,
      "fiyat": 0.2014,
      "tutar": 7.6532
     },
@@ -302,7 +302,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M12x20 Havşa Başlı İmbus",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.2014,
      "tutar": 0.8056
     },
@@ -310,7 +310,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 40.0,
+     "miktar": 40,
      "fiyat": 0.0291,
      "tutar": 1.164
     },
@@ -318,7 +318,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.0291,
      "tutar": 0.4656
     },
@@ -326,7 +326,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
@@ -334,7 +334,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -342,7 +342,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.1678,
      "tutar": 2.6848
     },
@@ -350,7 +350,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0698,
      "tutar": 0.2792
     },
@@ -358,7 +358,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x50 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0698,
      "tutar": 0.2792
     },
@@ -366,7 +366,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 23.0,
+     "miktar": 23,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -374,7 +374,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 23.0,
+     "miktar": 23,
      "fiyat": 0.0269,
      "tutar": 0.6187
     },
@@ -382,7 +382,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 56.0,
+     "miktar": 56,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -390,7 +390,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M5",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -398,7 +398,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 52.0,
+     "miktar": 52,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -406,7 +406,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Forklift 48V 420Ah",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1638.0,
      "tutar": 1638.0
     },
@@ -414,7 +414,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Mapa M12",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -422,7 +422,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "REMA Yuvası Metal",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     }
@@ -469,6 +469,7 @@
     "v_cutoff": "44,8",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 830 × 740 × 593,5 mm (kaldırma halkaları hariç)\n• Uzunluk: 830 mm\n• Genişlik: 740 mm\n• Yükseklik: 593,5 mm\n• Ağırlık: 1.200 kg\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 608 Ah\n• Nominal enerji: 31,1 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF304\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 830 × 740 × 593.5 mm (excluding lifting eyes)\n• Length: 830 mm\n• Width: 740 mm\n• Height: 593.5 mm\n• Weight: 1,200 kg\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 608 Ah\n• Nominal energy: 31.1 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF304\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: UDAN display\n• Power connector: REMA DIN 320A",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 830 × 740 × 593,5 mm (sin cáncamos de elevación)\n• Longitud: 830 mm\n• Anchura: 740 mm\n• Altura: 593,5 mm\n• Peso: 1.200 kg\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 608 Ah\n• Energía nominal: 31,1 kWh\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF304\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: pantalla UDAN\n• Conector de potencia: REMA DIN 320A",
     "gorsel": "assets/urun/f48608.jpg",
     "olcu": "830 × 740 × 593,5 mm",
     "olcu_en": "830 × 740 × 593.5 mm",
@@ -476,17 +477,16 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "kaldırma halkaları hariç",
     "olcu_not_en": "excluding lifting eyes",
-    "agirlik_kg": 1200,
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 830 × 740 × 593,5 mm (sin cáncamos de elevación)\n• Longitud: 830 mm\n• Anchura: 740 mm\n• Altura: 593,5 mm\n• Peso: 1.200 kg\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 608 Ah\n• Energía nominal: 31,1 kWh\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF304\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: pantalla UDAN\n• Conector de potencia: REMA DIN 320A",
     "olcu_not_es": "sin cáncamos de elevación",
-    "olcu_eks_es": "L × A × H"
+    "olcu_eks_es": "L × A × H",
+    "agirlik_kg": 1200
    },
    "satirlar": [
     {
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF304",
      "birim": "ADET",
-     "miktar": 32.0,
+     "miktar": 32,
      "fiyat": 68.25,
      "tutar": 2184.0
     },
@@ -494,7 +494,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 304Ah Modül",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 4.2,
      "tutar": 33.6
     },
@@ -518,7 +518,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X145X120 ATLAMA BARASI KISA",
      "birim": "GRAM",
-     "miktar": 190.0,
+     "miktar": 190,
      "fiyat": 0.0105,
      "tutar": 1.995
     },
@@ -526,7 +526,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X230X180 ATLAMA BARASI UZUN",
      "birim": "GRAM",
-     "miktar": 165.0,
+     "miktar": 165,
      "fiyat": 0.0105,
      "tutar": 1.7325
     },
@@ -534,7 +534,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X267X40 SERİ BARASI",
      "birim": "GRAM",
-     "miktar": 672.0,
+     "miktar": 672,
      "fiyat": 0.0105,
      "tutar": 7.056
     },
@@ -542,7 +542,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X40X120 KUTUP BARASI",
      "birim": "GRAM",
-     "miktar": 50.0,
+     "miktar": 50,
      "fiyat": 0.0105,
      "tutar": 0.525
     },
@@ -550,7 +550,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı UDAN",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 108.15,
      "tutar": 108.15
     },
@@ -558,7 +558,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS UDAN + PDU Seti",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 462.0,
      "tutar": 462.0
     },
@@ -566,7 +566,7 @@
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -590,7 +590,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 70 mm² M10 (SKP)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 2.8197,
      "tutar": 11.2788
     },
@@ -598,7 +598,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 70 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.8197,
      "tutar": 5.6394
     },
@@ -606,7 +606,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 70 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 2.8197,
      "tutar": 16.9182
     },
@@ -614,7 +614,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 17.0,
+     "miktar": 17,
      "fiyat": 0.0291,
      "tutar": 0.4947
     },
@@ -622,7 +622,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Siyah",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -630,7 +630,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Turuncu",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -638,7 +638,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Mike 8'li – Dişi",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -646,7 +646,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Mike 8'li – Erkek",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -654,7 +654,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Dişi",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 8.19,
      "tutar": 8.19
     },
@@ -662,7 +662,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör REMA DIN 320A – Erkek",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 7.875,
      "tutar": 7.875
     },
@@ -670,7 +670,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "REMA Haberleşme Pin Seti (Dişi + Erkek)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -694,7 +694,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M10x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.2014,
      "tutar": 0.8056
     },
@@ -702,7 +702,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M10x20 Havşa Başlı İmbus",
      "birim": "ADET",
-     "miktar": 38.0,
+     "miktar": 38,
      "fiyat": 0.2014,
      "tutar": 7.6532
     },
@@ -710,7 +710,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M12x20 Havşa Başlı İmbus",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.2014,
      "tutar": 0.8056
     },
@@ -718,7 +718,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 40.0,
+     "miktar": 40,
      "fiyat": 0.0291,
      "tutar": 1.164
     },
@@ -726,7 +726,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.0291,
      "tutar": 0.4656
     },
@@ -734,7 +734,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0291,
      "tutar": 0.1164
     },
@@ -742,7 +742,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -750,7 +750,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 28.0,
+     "miktar": 28,
      "fiyat": 0.0698,
      "tutar": 1.9544
     },
@@ -758,7 +758,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x50 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0698,
      "tutar": 0.2792
     },
@@ -766,7 +766,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 17.0,
+     "miktar": 17,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -774,7 +774,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 17.0,
+     "miktar": 17,
      "fiyat": 0.0269,
      "tutar": 0.4573
     },
@@ -782,7 +782,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 56.0,
+     "miktar": 56,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -790,7 +790,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M5",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -798,7 +798,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 52.0,
+     "miktar": 52,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -806,7 +806,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Forklift 48V 608Ah",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1638.0,
      "tutar": 1638.0
     },
@@ -814,7 +814,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Mapa M12",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     }
@@ -861,6 +861,7 @@
     "v_cutoff": "70",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 1.028 × 711 × 592 mm (kaldırma halkaları hariç)\n• Uzunluk: 1.028 mm\n• Genişlik: 711 mm\n• Yükseklik: 592 mm\n• Ağırlık: 1.200 kg\n\nElektriksel Değerler\n• Nominal gerilim: 80 V (25S)\n• Maks. şarj gerilimi: 90 V\n• Min. deşarj gerilimi: 70 V\n• Nominal kapasite: 420 Ah\n• Nominal enerji: 33,6 kWh\n• Sürekli / tepe deşarj akımı: 300 A / 600 A (3 sn)\n• Sürekli şarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Haberleşme: Bluetooth; CANBUS / RS485 opsiyonel\n• Kritik gerilim uyarısı, izolasyon kontrol kartı\n• Ekran: UDAN ekran\n• Güç konnektörü: REMA DIN 320A\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)\n• Ortalama kullanım ömrü: 15 yıl\n• Garanti: 7 yıl",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 1,028 × 711 × 592 mm (excluding lifting eyes)\n• Length: 1,028 mm\n• Width: 711 mm\n• Height: 592 mm\n• Weight: 1,200 kg\n\nElectrical\n• Nominal voltage: 80 V (25S)\n• Max. charge voltage: 90 V\n• Min. discharge voltage: 70 V\n• Nominal capacity: 420 Ah\n• Nominal energy: 33.6 kWh\n• Continuous / peak discharge current: 300 A / 600 A (3 s)\n• Continuous charge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Communication: Bluetooth; CANBUS / RS485 optional\n• Critical voltage warning, insulation monitoring board\n• Display: UDAN display\n• Power connector: REMA DIN 320A\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)\n• Average service life: 15 years\n• Warranty: 7 years",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 1.028 × 711 × 592 mm (sin cáncamos de elevación)\n• Longitud: 1.028 mm\n• Anchura: 711 mm\n• Altura: 592 mm\n• Peso: 1.200 kg\n\nValores eléctricos\n• Tensión nominal: 80 V (25S)\n• Tensión máx. de carga: 90 V\n• Tensión mín. de descarga: 70 V\n• Capacidad nominal: 420 Ah\n• Energía nominal: 33,6 kWh\n• Corriente de descarga continua / pico: 300 A / 600 A (3 s)\n• Corriente de carga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Comunicación: Bluetooth; CANBUS / RS485 opcional\n• Aviso de tensión crítica, placa de control de aislamiento\n• Pantalla: pantalla UDAN\n• Conector de potencia: REMA DIN 320A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)\n• Vida útil media: 15 años\n• Garantía: 7 años",
     "gorsel": "assets/urun/f80420.jpg",
     "olcu": "1.028 × 711 × 592 mm",
     "olcu_en": "1,028 × 711 × 592 mm",
@@ -868,10 +869,9 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "kaldırma halkaları hariç",
     "olcu_not_en": "excluding lifting eyes",
-    "agirlik_kg": 1200,
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 1.028 × 711 × 592 mm (sin cáncamos de elevación)\n• Longitud: 1.028 mm\n• Anchura: 711 mm\n• Altura: 592 mm\n• Peso: 1.200 kg\n\nValores eléctricos\n• Tensión nominal: 80 V (25S)\n• Tensión máx. de carga: 90 V\n• Tensión mín. de descarga: 70 V\n• Capacidad nominal: 420 Ah\n• Energía nominal: 33,6 kWh\n• Corriente de descarga continua / pico: 300 A / 600 A (3 s)\n• Corriente de carga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Comunicación: Bluetooth; CANBUS / RS485 opcional\n• Aviso de tensión crítica, placa de control de aislamiento\n• Pantalla: pantalla UDAN\n• Conector de potencia: REMA DIN 320A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)\n• Vida útil media: 15 años\n• Garantía: 7 años",
     "olcu_not_es": "sin cáncamos de elevación",
-    "olcu_eks_es": "L × A × H"
+    "olcu_eks_es": "L × A × H",
+    "agirlik_kg": 1200
    },
    "satirlar": [
     {
@@ -1809,6 +1809,7 @@
     "v_cutoff": "22,4",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 620 × 147 × 534,61 mm (konnektör ve kulplar dahil)\n• Gövde yüksekliği: 502 mm\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 105 Ah\n• Nominal enerji: 2,69 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: REMA 80A\n• Pakete dahil: 24V 50A şarj cihazı\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 620 × 147 × 534.61 mm (incl. connectors and handles)\n• Body height: 502 mm\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 105 Ah\n• Nominal energy: 2.69 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: REMA 80A\n• Included: 24V 50A charger\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 620 × 147 × 534,61 mm (incl. conectores y asas)\n• Altura del cuerpo: 502 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 105 Ah\n• Energía nominal: 2,69 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: REMA 80A\n• Incluye: cargador 24V 50A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "gorsel": "assets/urun/tp.jpg",
     "olcu": "620 × 147 × 534,61 mm",
     "olcu_en": "620 × 147 × 534.61 mm",
@@ -1816,7 +1817,6 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "konnektör ve kulplar dahil",
     "olcu_not_en": "incl. connectors and handles",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 620 × 147 × 534,61 mm (incl. conectores y asas)\n• Altura del cuerpo: 502 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 105 Ah\n• Energía nominal: 2,69 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: REMA 80A\n• Incluye: cargador 24V 50A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "olcu_not_es": "incl. conectores y asas",
     "olcu_eks_es": "L × A × H"
    },
@@ -1825,7 +1825,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 28.35,
      "tutar": 226.8
     },
@@ -1833,7 +1833,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0451,
      "tutar": 0.4059
     },
@@ -1841,7 +1841,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 4.41,
      "tutar": 8.82
     },
@@ -1865,7 +1865,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 24.0,
+     "miktar": 24,
      "fiyat": 0.0105,
      "tutar": 0.252
     },
@@ -1873,7 +1873,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Seri",
      "birim": "GRAM",
-     "miktar": 84.0,
+     "miktar": 84,
      "fiyat": 0.0105,
      "tutar": 0.882
     },
@@ -1881,7 +1881,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 9.45,
      "tutar": 9.45
     },
@@ -1889,7 +1889,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -1897,7 +1897,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Şarj Aleti 24V 50A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 262.5,
      "tutar": 262.5
     },
@@ -1905,7 +1905,7 @@
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo Power (Şebeke) 3x1.5 mm²",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -1929,7 +1929,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 16 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.9847,
      "tutar": 1.9694
     },
@@ -1937,7 +1937,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -1945,7 +1945,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0291,
      "tutar": 0.2619
     },
@@ -1953,7 +1953,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -1961,7 +1961,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -1969,7 +1969,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Soket Power – On-Off Butonlu",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.1,
      "tutar": 2.1
     },
@@ -1977,7 +1977,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 12 mm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0525,
      "tutar": 0.0525
     },
@@ -1985,7 +1985,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 6 mm",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0525,
      "tutar": 0.105
     },
@@ -2017,7 +2017,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 36.0,
+     "miktar": 36,
      "fiyat": 0.0291,
      "tutar": 1.0476
     },
@@ -2025,7 +2025,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.0291,
      "tutar": 0.4656
     },
@@ -2033,7 +2033,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -2041,7 +2041,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.1678,
      "tutar": 0.6712
     },
@@ -2049,7 +2049,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 14.0,
+     "miktar": 14,
      "fiyat": 0.0698,
      "tutar": 0.9772
     },
@@ -2057,7 +2057,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2065,7 +2065,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0269,
      "tutar": 0.2421
     },
@@ -2073,7 +2073,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 52.0,
+     "miktar": 52,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2081,7 +2081,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2089,7 +2089,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Kısa Katlanır",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -2097,7 +2097,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Transpalet 24V (Şarj Aletli)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 79.8,
      "tutar": 79.8
     },
@@ -2105,7 +2105,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2113,7 +2113,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Lityum Power",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2121,7 +2121,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2129,7 +2129,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2137,7 +2137,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2145,7 +2145,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.1,
      "tutar": 2.1
     }
@@ -2192,6 +2192,7 @@
     "v_cutoff": "22,4",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 620 × 147 × 534,61 mm (konnektör ve kulplar dahil)\n• Gövde yüksekliği: 502 mm\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 5,38 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: REMA 80A\n• Pakete dahil: 24V 50A şarj cihazı\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 620 × 147 × 534.61 mm (incl. connectors and handles)\n• Body height: 502 mm\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 5.38 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: REMA 80A\n• Included: 24V 50A charger\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 620 × 147 × 534,61 mm (incl. conectores y asas)\n• Altura del cuerpo: 502 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 210 Ah\n• Energía nominal: 5,38 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: REMA 80A\n• Incluye: cargador 24V 50A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "gorsel": "assets/urun/tp.jpg",
     "olcu": "620 × 147 × 534,61 mm",
     "olcu_en": "620 × 147 × 534.61 mm",
@@ -2199,7 +2200,6 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "konnektör ve kulplar dahil",
     "olcu_not_en": "incl. connectors and handles",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 620 × 147 × 534,61 mm (incl. conectores y asas)\n• Altura del cuerpo: 502 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 210 Ah\n• Energía nominal: 5,38 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: REMA 80A\n• Incluye: cargador 24V 50A\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "olcu_not_es": "incl. conectores y asas",
     "olcu_eks_es": "L × A × H"
    },
@@ -2208,7 +2208,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 28.35,
      "tutar": 453.6
     },
@@ -2216,7 +2216,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 18.0,
+     "miktar": 18,
      "fiyat": 0.0451,
      "tutar": 0.8118
     },
@@ -2224,7 +2224,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 4.41,
      "tutar": 17.64
     },
@@ -2248,7 +2248,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x140.1 mm – Seri",
      "birim": "GRAM",
-     "miktar": 180.0,
+     "miktar": 180,
      "fiyat": 0.0105,
      "tutar": 1.89
     },
@@ -2256,7 +2256,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x94 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 72.0,
+     "miktar": 72,
      "fiyat": 0.0105,
      "tutar": 0.756
     },
@@ -2264,7 +2264,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 9.45,
      "tutar": 9.45
     },
@@ -2272,7 +2272,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -2280,7 +2280,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Şarj Aleti 24V 50A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 262.5,
      "tutar": 262.5
     },
@@ -2288,7 +2288,7 @@
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo Power (Şebeke) 3x1.5 mm²",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2312,7 +2312,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 16 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.9847,
      "tutar": 1.9694
     },
@@ -2320,7 +2320,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -2328,7 +2328,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 10.0,
+     "miktar": 10,
      "fiyat": 0.0291,
      "tutar": 0.291
     },
@@ -2336,7 +2336,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2344,7 +2344,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2352,7 +2352,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Soket Power – On-Off Butonlu",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.1,
      "tutar": 2.1
     },
@@ -2360,7 +2360,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 12 mm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0525,
      "tutar": 0.0525
     },
@@ -2368,7 +2368,7 @@
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı 6 mm",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0525,
      "tutar": 0.105
     },
@@ -2400,7 +2400,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 36.0,
+     "miktar": 36,
      "fiyat": 0.0291,
      "tutar": 1.0476
     },
@@ -2408,7 +2408,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x16 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.0291,
      "tutar": 0.4656
     },
@@ -2416,7 +2416,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -2424,7 +2424,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
@@ -2432,7 +2432,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 14.0,
+     "miktar": 14,
      "fiyat": 0.0698,
      "tutar": 0.9772
     },
@@ -2440,7 +2440,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 10.0,
+     "miktar": 10,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2448,7 +2448,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 10.0,
+     "miktar": 10,
      "fiyat": 0.0269,
      "tutar": 0.269
     },
@@ -2456,7 +2456,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 52.0,
+     "miktar": 52,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2464,7 +2464,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2472,7 +2472,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Kısa Katlanır",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -2480,7 +2480,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti Transpalet 24V (Şarj Aletli)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 79.8,
      "tutar": 79.8
     },
@@ -2488,7 +2488,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2496,7 +2496,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Lityum Power",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2504,7 +2504,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2512,7 +2512,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2520,7 +2520,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2528,7 +2528,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.1,
      "tutar": 2.1
     }
@@ -2575,6 +2575,7 @@
     "v_cutoff": "22,4",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 308 × 200 × 195,61 mm (konnektörler dahil)\n• Gövde yüksekliği: 163 mm\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 72 Ah\n• Nominal enerji: 1,84 kWh\n• Sürekli deşarj akımı: 40 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – CALB 72Ah\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 308 × 200 × 195.61 mm (incl. connectors)\n• Body height: 163 mm\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 72 Ah\n• Nominal energy: 1.84 kWh\n• Continuous discharge current: 40 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – CALB 72Ah\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 308 × 200 × 195,61 mm (incl. conectores)\n• Altura del cuerpo: 163 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 72 Ah\n• Energía nominal: 1,84 kWh\n• Corriente de descarga continua: 40 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – CALB 72Ah\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off",
     "gorsel": "assets/urun/t15.jpg",
     "olcu": "308 × 200 × 195,61 mm",
     "olcu_en": "308 × 200 × 195.61 mm",
@@ -2582,7 +2583,6 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "konnektörler dahil",
     "olcu_not_en": "incl. connectors",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 308 × 200 × 195,61 mm (incl. conectores)\n• Altura del cuerpo: 163 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 72 Ah\n• Energía nominal: 1,84 kWh\n• Corriente de descarga continua: 40 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – CALB 72Ah\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off",
     "olcu_not_es": "incl. conectores",
     "olcu_eks_es": "L × A × H"
    },
@@ -2591,7 +2591,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre CALB 72AH",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 19.6875,
      "tutar": 157.5
     },
@@ -2607,7 +2607,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x70x25mm KUTUP BARA",
      "birim": "GRAM",
-     "miktar": 18.0,
+     "miktar": 18,
      "fiyat": 0.0105,
      "tutar": 0.189
     },
@@ -2615,7 +2615,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x70x25mm SERİ BARA",
      "birim": "GRAM",
-     "miktar": 70.0,
+     "miktar": 70,
      "fiyat": 0.0105,
      "tutar": 0.735
     },
@@ -2623,7 +2623,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK 40A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -2631,7 +2631,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Buton Push",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.4441,
      "tutar": 1.4441
     },
@@ -2655,7 +2655,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 16 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -2663,7 +2663,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0291,
      "tutar": 0.2619
     },
@@ -2671,7 +2671,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2679,7 +2679,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2711,7 +2711,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
@@ -2719,7 +2719,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
@@ -2727,7 +2727,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -2735,7 +2735,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x16 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0578,
      "tutar": 0.2312
     },
@@ -2743,7 +2743,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2751,7 +2751,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0269,
      "tutar": 0.2421
     },
@@ -2759,7 +2759,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun M6 Flanşlı Fiberli",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.1061,
      "tutar": 0.2122
     },
@@ -2767,7 +2767,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 54.0,
+     "miktar": 54,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2775,7 +2775,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T15",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 37.1805,
      "tutar": 37.1805
     },
@@ -2783,7 +2783,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Kısa Katlanır",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.0141,
      "tutar": 2.0141
     },
@@ -2791,7 +2791,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2799,7 +2799,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2807,7 +2807,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2815,7 +2815,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -2823,7 +2823,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.1,
      "tutar": 2.1
     }
@@ -2870,6 +2870,7 @@
     "v_cutoff": "22,4",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 504 × 180 × 253 mm (montaj ayakları ve kulplar dahil)\n• Gövde (U × G × Y): 446 × 180 × 240 mm\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 105 Ah\n• Nominal enerji: 2,69 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 504 × 180 × 253 mm (incl. mounting feet and handles)\n• Body (L × W × H): 446 × 180 × 240 mm\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 105 Ah\n• Nominal energy: 2.69 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 504 × 180 × 253 mm (incl. patas de montaje y asas)\n• Cuerpo (L × A × H): 446 × 180 × 240 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 105 Ah\n• Energía nominal: 2,69 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "gorsel": "assets/urun/t16.jpg",
     "olcu": "504 × 180 × 253 mm",
     "olcu_en": "504 × 180 × 253 mm",
@@ -2877,7 +2878,6 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "montaj ayakları ve kulplar dahil",
     "olcu_not_en": "incl. mounting feet and handles",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 504 × 180 × 253 mm (incl. patas de montaje y asas)\n• Cuerpo (L × A × H): 446 × 180 × 240 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 105 Ah\n• Energía nominal: 2,69 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "olcu_not_es": "incl. patas de montaje y asas",
     "olcu_eks_es": "L × A × H"
    },
@@ -2886,7 +2886,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 28.35,
      "tutar": 226.8
     },
@@ -2894,7 +2894,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0451,
      "tutar": 0.4059
     },
@@ -2902,7 +2902,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 4.41,
      "tutar": 8.82
     },
@@ -2926,7 +2926,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 24.0,
+     "miktar": 24,
      "fiyat": 0.0105,
      "tutar": 0.252
     },
@@ -2934,7 +2934,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Seri",
      "birim": "GRAM",
-     "miktar": 84.0,
+     "miktar": 84,
      "fiyat": 0.0105,
      "tutar": 0.882
     },
@@ -2942,7 +2942,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -2950,7 +2950,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Buton Push",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.4441,
      "tutar": 1.4441
     },
@@ -2974,7 +2974,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -2982,7 +2982,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0291,
      "tutar": 0.2619
     },
@@ -2990,7 +2990,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -2998,7 +2998,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -3030,7 +3030,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 24.0,
+     "miktar": 24,
      "fiyat": 0.0291,
      "tutar": 0.6984
     },
@@ -3038,7 +3038,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -3046,7 +3046,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -3054,7 +3054,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -3062,7 +3062,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.1678,
      "tutar": 0.6712
     },
@@ -3070,7 +3070,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x20 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0698,
      "tutar": 0.1396
     },
@@ -3078,7 +3078,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3086,7 +3086,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 9.0,
+     "miktar": 9,
      "fiyat": 0.0269,
      "tutar": 0.2421
     },
@@ -3094,7 +3094,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 36.0,
+     "miktar": 36,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3102,7 +3102,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3110,7 +3110,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T16",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 37.1805,
      "tutar": 37.1805
     },
@@ -3118,7 +3118,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Katlanabilir Uzun",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -3126,7 +3126,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3134,7 +3134,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3142,7 +3142,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3150,7 +3150,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3158,7 +3158,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.1,
      "tutar": 4.2
     }
@@ -3205,6 +3205,7 @@
     "v_cutoff": "22,4",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 500 × 320 × 253 mm (montaj ayakları ve kulplar dahil)\n• Gövde (U × G × Y): 446 × 320 × 240 mm\n\nElektriksel Değerler\n• Nominal gerilim: 25,6 V (8S)\n• Maks. şarj gerilimi: 28,8 V\n• Min. deşarj gerilimi: 22,4 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 5,38 kWh\n• Sürekli deşarj akımı: 200 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 500 × 320 × 253 mm (incl. mounting feet and handles)\n• Body (L × W × H): 446 × 320 × 240 mm\n\nElectrical\n• Nominal voltage: 25.6 V (8S)\n• Max. charge voltage: 28.8 V\n• Min. discharge voltage: 22.4 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 5.38 kWh\n• Continuous discharge current: 200 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: Bolt M6 120A\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 500 × 320 × 253 mm (incl. patas de montaje y asas)\n• Cuerpo (L × A × H): 446 × 320 × 240 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 210 Ah\n• Energía nominal: 5,38 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "gorsel": "assets/urun/t17.jpg",
     "olcu": "500 × 320 × 253 mm",
     "olcu_en": "500 × 320 × 253 mm",
@@ -3212,7 +3213,6 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "montaj ayakları ve kulplar dahil",
     "olcu_not_en": "incl. mounting feet and handles",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 500 × 320 × 253 mm (incl. patas de montaje y asas)\n• Cuerpo (L × A × H): 446 × 320 × 240 mm\n\nValores eléctricos\n• Tensión nominal: 25,6 V (8S)\n• Tensión máx. de carga: 28,8 V\n• Tensión mín. de descarga: 22,4 V\n• Capacidad nominal: 210 Ah\n• Energía nominal: 5,38 kWh\n• Corriente de descarga continua: 200 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "olcu_not_es": "incl. patas de montaje y asas",
     "olcu_eks_es": "L × A × H"
    },
@@ -3221,7 +3221,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 28.35,
      "tutar": 453.6
     },
@@ -3229,7 +3229,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 18.0,
+     "miktar": 18,
      "fiyat": 0.0451,
      "tutar": 0.8118
     },
@@ -3237,7 +3237,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 4.41,
      "tutar": 17.64
     },
@@ -3261,7 +3261,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X112X72mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
      "birim": "GRAM",
-     "miktar": 37.0,
+     "miktar": 37,
      "fiyat": 0.0105,
      "tutar": 0.3885
     },
@@ -3269,7 +3269,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x140.1 mm – Seri",
      "birim": "GRAM",
-     "miktar": 180.0,
+     "miktar": 180,
      "fiyat": 0.0105,
      "tutar": 1.89
     },
@@ -3277,7 +3277,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x94 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 72.0,
+     "miktar": 72,
      "fiyat": 0.0105,
      "tutar": 0.756
     },
@@ -3285,7 +3285,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 9.45,
      "tutar": 9.45
     },
@@ -3293,7 +3293,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK B2A8S20P 8S 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 42.0,
      "tutar": 42.0
     },
@@ -3301,7 +3301,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3333,7 +3333,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -3341,7 +3341,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.9847,
      "tutar": 1.9694
     },
@@ -3349,7 +3349,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 10.0,
+     "miktar": 10,
      "fiyat": 0.0291,
      "tutar": 0.291
     },
@@ -3357,7 +3357,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -3365,7 +3365,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -3373,7 +3373,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.4465,
      "tutar": 2.4465
     },
@@ -3405,7 +3405,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
@@ -3413,7 +3413,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.0291,
      "tutar": 0.4656
     },
@@ -3421,7 +3421,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.0291,
      "tutar": 0.1746
     },
@@ -3429,7 +3429,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0315,
      "tutar": 0.063
     },
@@ -3437,7 +3437,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -3445,7 +3445,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
@@ -3453,7 +3453,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.2014,
      "tutar": 0.4028
     },
@@ -3461,7 +3461,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 10.0,
+     "miktar": 10,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3469,7 +3469,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 10.0,
+     "miktar": 10,
      "fiyat": 0.0269,
      "tutar": 0.269
     },
@@ -3477,7 +3477,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 46.0,
+     "miktar": 46,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3485,7 +3485,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3493,7 +3493,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.1052,
      "tutar": 0.2104
     },
@@ -3501,7 +3501,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.1061,
      "tutar": 0.2122
     },
@@ -3517,7 +3517,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T17",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 51.975,
      "tutar": 51.975
     },
@@ -3525,7 +3525,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Katlanabilir Uzun",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -3533,7 +3533,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket COM Haberleşme",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3541,7 +3541,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3549,7 +3549,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3557,7 +3557,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3565,7 +3565,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3573,7 +3573,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.1,
      "tutar": 4.2
     }
@@ -3620,6 +3620,7 @@
     "v_cutoff": "44,8",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 500 × 320 × 253 mm (montaj ayakları ve kulplar dahil)\n• Gövde (U × G × Y): 446 × 320 × 240 mm\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 105 Ah\n• Nominal enerji: 5,38 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Ekran: JK LCD\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 500 × 320 × 253 mm (incl. mounting feet and handles)\n• Body (L × W × H): 446 × 320 × 240 mm\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 105 Ah\n• Nominal energy: 5.38 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Display: JK LCD\n• Power connector: Bolt M6 120A\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 500 × 320 × 253 mm (incl. patas de montaje y asas)\n• Cuerpo (L × A × H): 446 × 320 × 240 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 105 Ah\n• Energía nominal: 5,38 kWh\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "gorsel": "assets/urun/t17.jpg",
     "olcu": "500 × 320 × 253 mm",
     "olcu_en": "500 × 320 × 253 mm",
@@ -3627,7 +3628,6 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "montaj ayakları ve kulplar dahil",
     "olcu_not_en": "incl. mounting feet and handles",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 500 × 320 × 253 mm (incl. patas de montaje y asas)\n• Cuerpo (L × A × H): 446 × 320 × 240 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 105 Ah\n• Energía nominal: 5,38 kWh\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Pantalla: JK LCD\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "olcu_not_es": "incl. patas de montaje y asas",
     "olcu_eks_es": "L × A × H"
    },
@@ -3636,7 +3636,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 28.35,
      "tutar": 453.6
     },
@@ -3644,7 +3644,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 18.0,
+     "miktar": 18,
      "fiyat": 0.0451,
      "tutar": 0.8118
     },
@@ -3652,7 +3652,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 4.41,
      "tutar": 17.64
     },
@@ -3676,7 +3676,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X112X72mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
      "birim": "GRAM",
-     "miktar": 37.0,
+     "miktar": 37,
      "fiyat": 0.0105,
      "tutar": 0.3885
     },
@@ -3684,7 +3684,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 48.0,
+     "miktar": 48,
      "fiyat": 0.0105,
      "tutar": 0.504
     },
@@ -3692,7 +3692,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x60.7 mm – Seri",
      "birim": "GRAM",
-     "miktar": 168.0,
+     "miktar": 168,
      "fiyat": 0.0105,
      "tutar": 1.764
     },
@@ -3700,7 +3700,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS Ekranı JK LCD",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 9.45,
      "tutar": 9.45
     },
@@ -3708,7 +3708,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK BD6A24S20P 8–24S 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3716,7 +3716,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3748,7 +3748,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -3756,7 +3756,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.9847,
      "tutar": 1.9694
     },
@@ -3764,7 +3764,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 28.0,
+     "miktar": 28,
      "fiyat": 0.0291,
      "tutar": 0.8148
     },
@@ -3772,7 +3772,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -3780,7 +3780,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -3788,7 +3788,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.4465,
      "tutar": 2.4465
     },
@@ -3820,7 +3820,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
@@ -3828,7 +3828,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.0291,
      "tutar": 0.4656
     },
@@ -3836,7 +3836,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.0291,
      "tutar": 0.1746
     },
@@ -3844,7 +3844,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0315,
      "tutar": 0.063
     },
@@ -3852,7 +3852,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -3860,7 +3860,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
@@ -3868,7 +3868,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.2014,
      "tutar": 0.4028
     },
@@ -3876,7 +3876,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 28.0,
+     "miktar": 28,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3884,7 +3884,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 28.0,
+     "miktar": 28,
      "fiyat": 0.0269,
      "tutar": 0.7532
     },
@@ -3892,7 +3892,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 46.0,
+     "miktar": 46,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3900,7 +3900,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3908,7 +3908,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.1052,
      "tutar": 0.2104
     },
@@ -3916,7 +3916,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.1061,
      "tutar": 0.2122
     },
@@ -3932,7 +3932,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T17",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 51.975,
      "tutar": 51.975
     },
@@ -3940,7 +3940,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Katlanabilir Uzun",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -3948,7 +3948,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket COM Haberleşme",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3956,7 +3956,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3964,7 +3964,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3972,7 +3972,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3980,7 +3980,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -3988,7 +3988,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.1,
      "tutar": 4.2
     }
@@ -4035,6 +4035,7 @@
     "v_cutoff": "44,8",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (U × G × Y): 793,6 × 300 × 273 mm (montaj ayakları, konnektör ve kulplar dahil)\n• Gövde (U × G × Y): 739,6 × 300 × 253 mm\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 210 Ah\n• Nominal enerji: 10,8 kWh\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF105\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M10\n• Pakete dahil: On/Off buton\n\nÖmür ve Garanti\n• Çevrim ömrü: 6.000 çevrim sonunda %80 kapasite\n  (25 °C, %95 DOD, 0,33C şarj / 0,5C deşarj)",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (L × W × H): 793.6 × 300 × 273 mm (incl. mounting feet, connectors and handles)\n• Body (L × W × H): 739.6 × 300 × 253 mm\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 210 Ah\n• Nominal energy: 10.8 kWh\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF105\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M10\n• Included: On/Off switch\n\nLifetime & Warranty\n• Cycle life: 6,000 cycles at 80% capacity retention\n  (25 °C, 95% DOD, 0.33C charge / 0.5C discharge)",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 793,6 × 300 × 273 mm (incl. patas de montaje, conectores y asas)\n• Cuerpo (L × A × H): 739,6 × 300 × 253 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 210 Ah\n• Energía nominal: 10,8 kWh\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M10\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "gorsel": "assets/urun/t18.jpg",
     "olcu": "793,6 × 300 × 273 mm",
     "olcu_en": "793.6 × 300 × 273 mm",
@@ -4042,7 +4043,6 @@
     "olcu_eks_en": "L × W × H",
     "olcu_not": "montaj ayakları, konnektör ve kulplar dahil",
     "olcu_not_en": "incl. mounting feet, connectors and handles",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (L × A × H): 793,6 × 300 × 273 mm (incl. patas de montaje, conectores y asas)\n• Cuerpo (L × A × H): 739,6 × 300 × 253 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 210 Ah\n• Energía nominal: 10,8 kWh\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF105\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M10\n• Incluye: interruptor On/Off\n\nVida útil y garantía\n• Vida en ciclos: 6.000 ciclos con 80% de capacidad residual\n  (25 °C, 95% DOD, 0,33C carga / 0,5C descarga)",
     "olcu_not_es": "incl. patas de montaje, conectores y asas",
     "olcu_eks_es": "L × A × H"
    },
@@ -4051,7 +4051,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF105",
      "birim": "ADET",
-     "miktar": 32.0,
+     "miktar": 32,
      "fiyat": 28.35,
      "tutar": 907.2
     },
@@ -4059,7 +4059,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 105Ah",
      "birim": "ADET",
-     "miktar": 34.0,
+     "miktar": 34,
      "fiyat": 0.0451,
      "tutar": 1.5334
     },
@@ -4067,7 +4067,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 105Ah Modül",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 4.41,
      "tutar": 17.64
     },
@@ -4083,7 +4083,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X112X72mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
      "birim": "GRAM",
-     "miktar": 37.0,
+     "miktar": 37,
      "fiyat": 0.0105,
      "tutar": 0.3885
     },
@@ -4091,7 +4091,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x140.1 mm – Seri",
      "birim": "GRAM",
-     "miktar": 420.0,
+     "miktar": 420,
      "fiyat": 0.0105,
      "tutar": 4.41
     },
@@ -4099,7 +4099,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2x35x94 mm – Kutup",
      "birim": "GRAM",
-     "miktar": 72.0,
+     "miktar": 72,
      "fiyat": 0.0105,
      "tutar": 0.756
     },
@@ -4107,7 +4107,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS JK BD6A24S20P 8–24S 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4115,7 +4115,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Buton Push",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.4441,
      "tutar": 1.4441
     },
@@ -4123,7 +4123,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4155,7 +4155,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 35 mm² M10 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 1.3427,
      "tutar": 2.6854
     },
@@ -4163,7 +4163,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 35 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 1.3875,
      "tutar": 5.55
     },
@@ -4171,7 +4171,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 35 mm² M8 (SKP)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 1.3427,
      "tutar": 2.6854
     },
@@ -4179,7 +4179,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzolesiz 4 mm (Gwest)",
      "birim": "ADET",
-     "miktar": 36.0,
+     "miktar": 36,
      "fiyat": 0.0291,
      "tutar": 1.0476
     },
@@ -4187,7 +4187,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Siyah",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -4195,7 +4195,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M10 – Turuncu",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 4.725,
      "tutar": 4.725
     },
@@ -4203,7 +4203,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Weipu IP68 LV 5 Pin – Soket (SP1712/S5)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 2.4465,
      "tutar": 2.4465
     },
@@ -4235,7 +4235,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M10x20 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.2014,
      "tutar": 0.8056
     },
@@ -4243,7 +4243,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
@@ -4251,7 +4251,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 0.0291,
      "tutar": 0.4656
     },
@@ -4259,7 +4259,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.0291,
      "tutar": 0.1746
     },
@@ -4267,7 +4267,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0291,
      "tutar": 0.0582
     },
@@ -4275,7 +4275,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x180 İmbus",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
@@ -4283,7 +4283,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M8x40 Altıköşe Başlı Krom",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.2014,
      "tutar": 0.4028
     },
@@ -4291,7 +4291,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
-     "miktar": 36.0,
+     "miktar": 36,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4299,7 +4299,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M10 Yaylı",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0269,
      "tutar": 0.0538
     },
@@ -4307,7 +4307,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Rondela M4 Tırtıklı",
      "birim": "ADET",
-     "miktar": 36.0,
+     "miktar": 36,
      "fiyat": 0.0269,
      "tutar": 0.9684
     },
@@ -4315,7 +4315,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 46.0,
+     "miktar": 46,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4323,7 +4323,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4331,7 +4331,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.1052,
      "tutar": 0.2104
     },
@@ -4339,7 +4339,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun ve Pul Somun M8 Flanşlı Fiberli",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.1061,
      "tutar": 0.2122
     },
@@ -4355,7 +4355,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kasa T17",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 51.975,
      "tutar": 51.975
     },
@@ -4363,7 +4363,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Katlanabilir Uzun",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -4371,7 +4371,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket COM Haberleşme",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4379,7 +4379,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4387,7 +4387,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Lityum Power",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4395,7 +4395,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4403,7 +4403,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4411,7 +4411,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -4419,7 +4419,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ürün Etiketi",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.1,
      "tutar": 4.2
     }
@@ -5348,6 +5348,7 @@
     "v_cutoff": "44,8",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (D × G × Y): 592,2 × 486,1 × 159,2 mm (ön kulplar ve rack kulakları dahil)\n• Gövde (D × G × Y): 552,2 × 446,5 × 159,2 mm\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 100 Ah\n• Nominal enerji: 5,12 kWh\n• Seri bağlanarak yüksek gerilim (HV) sistem oluşturur\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF100LA\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: CN06 120A\n• Pakete dahil: Rack kulakları",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (D × W × H): 592.2 × 486.1 × 159.2 mm (incl. front handles and rack ears)\n• Body (D × W × H): 552.2 × 446.5 × 159.2 mm\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 100 Ah\n• Nominal energy: 5.12 kWh\n• Series-connectable for high-voltage (HV) systems\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF100LA\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: CN06 120A\n• Included: Rack mounting brackets",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (P × A × H): 592,2 × 486,1 × 159,2 mm (incl. asas frontales y orejas de rack)\n• Cuerpo (P × A × H): 552,2 × 446,5 × 159,2 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 100 Ah\n• Energía nominal: 5,12 kWh\n• Conectable en serie para sistemas de alta tensión (HV)\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF100LA\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: CN06 120A\n• Incluye: Soportes de montaje en rack",
     "gorsel": "assets/urun/ess5.jpg",
     "olcu": "592,2 × 486,1 × 159,2 mm",
     "olcu_en": "592.2 × 486.1 × 159.2 mm",
@@ -5355,7 +5356,6 @@
     "olcu_eks_en": "D × W × H",
     "olcu_not": "ön kulplar ve rack kulakları dahil",
     "olcu_not_en": "incl. front handles and rack ears",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (P × A × H): 592,2 × 486,1 × 159,2 mm (incl. asas frontales y orejas de rack)\n• Cuerpo (P × A × H): 552,2 × 446,5 × 159,2 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 100 Ah\n• Energía nominal: 5,12 kWh\n• Conectable en serie para sistemas de alta tensión (HV)\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF100LA\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: CN06 120A\n• Incluye: Soportes de montaje en rack",
     "olcu_not_es": "incl. asas frontales y orejas de rack",
     "olcu_eks_es": "P × A × H"
    },
@@ -5364,7 +5364,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF100LA",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 33.3375,
      "tutar": 533.4
     },
@@ -5372,7 +5372,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – HV",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 8.925,
      "tutar": 17.85
     },
@@ -5380,7 +5380,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 100Ah",
      "birim": "ADET",
-     "miktar": 18.0,
+     "miktar": 18,
      "fiyat": 0.0441,
      "tutar": 0.7938
     },
@@ -5388,7 +5388,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 100Ah Modül",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 3.15,
      "tutar": 12.6
     },
@@ -5412,7 +5412,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X116X56mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
      "birim": "GRAM",
-     "miktar": 27.0,
+     "miktar": 27,
      "fiyat": 0.0105,
      "tutar": 0.2835
     },
@@ -5420,7 +5420,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMU GCE HV (Kablaj Dahil Set)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 84.1785,
      "tutar": 84.1785
     },
@@ -5444,7 +5444,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.9847,
      "tutar": 3.9388
     },
@@ -5452,7 +5452,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Siyah",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 5.5965,
      "tutar": 5.5965
     },
@@ -5460,7 +5460,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Turuncu",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 5.5965,
      "tutar": 5.5965
     },
@@ -5484,7 +5484,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 15.0,
+     "miktar": 15,
      "fiyat": 0.0291,
      "tutar": 0.4365
     },
@@ -5492,7 +5492,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x8 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 22.0,
+     "miktar": 22,
      "fiyat": 0.0291,
      "tutar": 0.6402
     },
@@ -5500,7 +5500,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x10 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0698,
      "tutar": 0.2792
     },
@@ -5508,7 +5508,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 10.0,
+     "miktar": 10,
      "fiyat": 0.0291,
      "tutar": 0.291
     },
@@ -5516,7 +5516,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x100 İmbus Yarım Diş",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.1678,
      "tutar": 1.3424
     },
@@ -5524,7 +5524,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 50.0,
+     "miktar": 50,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5532,7 +5532,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5540,7 +5540,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Krom",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -5548,7 +5548,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti ESS 5kWh HV",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 36.12,
      "tutar": 36.12
     },
@@ -5556,7 +5556,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ambalaj 5kWh 100x70 cm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5564,7 +5564,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Koli 22x53x66 cm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 3.3511,
      "tutar": 3.3511
     },
@@ -5572,7 +5572,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 40x16x4.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.2346,
      "tutar": 0.2346
     },
@@ -5580,7 +5580,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x16x2.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.162,
      "tutar": 0.162
     },
@@ -5588,7 +5588,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x63x2 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.5585,
      "tutar": 1.117
     },
@@ -5596,7 +5596,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 63x16x3 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.2681,
      "tutar": 0.5362
     },
@@ -5604,7 +5604,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "UV Baskı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 5.25,
      "tutar": 5.25
     }
@@ -5651,6 +5651,7 @@
     "v_cutoff": "44,8",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (D × G × Y): 592,2 × 486,1 × 159,2 mm (ön kulplar ve rack kulakları dahil)\n• Gövde (D × G × Y): 552,2 × 446,5 × 159,2 mm\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 100 Ah\n• Nominal enerji: 5,12 kWh\n• Sürekli deşarj akımı: 100 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF100LA\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: CN06 120A\n• Pakete dahil: On/Off buton, rack kulakları",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (D × W × H): 592.2 × 486.1 × 159.2 mm (incl. front handles and rack ears)\n• Body (D × W × H): 552.2 × 446.5 × 159.2 mm\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 100 Ah\n• Nominal energy: 5.12 kWh\n• Continuous discharge current: 100 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF100LA\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: CN06 120A\n• Included: On/Off switch, rack mounting brackets",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (P × A × H): 592,2 × 486,1 × 159,2 mm (incl. asas frontales y orejas de rack)\n• Cuerpo (P × A × H): 552,2 × 446,5 × 159,2 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 100 Ah\n• Energía nominal: 5,12 kWh\n• Corriente de descarga continua: 100 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF100LA\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: CN06 120A\n• Incluye: interruptor On/Off, soportes de montaje en rack",
     "gorsel": "assets/urun/ess5.jpg",
     "olcu": "592,2 × 486,1 × 159,2 mm",
     "olcu_en": "592.2 × 486.1 × 159.2 mm",
@@ -5658,7 +5659,6 @@
     "olcu_eks_en": "D × W × H",
     "olcu_not": "ön kulplar ve rack kulakları dahil",
     "olcu_not_en": "incl. front handles and rack ears",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (P × A × H): 592,2 × 486,1 × 159,2 mm (incl. asas frontales y orejas de rack)\n• Cuerpo (P × A × H): 552,2 × 446,5 × 159,2 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 100 Ah\n• Energía nominal: 5,12 kWh\n• Corriente de descarga continua: 100 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF100LA\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: CN06 120A\n• Incluye: interruptor On/Off, soportes de montaje en rack",
     "olcu_not_es": "incl. asas frontales y orejas de rack",
     "olcu_eks_es": "P × A × H"
    },
@@ -5667,7 +5667,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF100LA",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 33.3375,
      "tutar": 533.4
     },
@@ -5675,7 +5675,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – LV",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 8.925,
      "tutar": 17.85
     },
@@ -5683,7 +5683,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 100Ah",
      "birim": "ADET",
-     "miktar": 18.0,
+     "miktar": 18,
      "fiyat": 0.0441,
      "tutar": 0.7938
     },
@@ -5691,7 +5691,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 100Ah Modül",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 3.15,
      "tutar": 12.6
     },
@@ -5715,7 +5715,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X116X56mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
      "birim": "GRAM",
-     "miktar": 27.0,
+     "miktar": 27,
      "fiyat": 0.0105,
      "tutar": 0.2835
     },
@@ -5723,7 +5723,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X2OX105mm ALÜMİNYUM PARALELLEME BARASI",
      "birim": "GRAM",
-     "miktar": 24.0,
+     "miktar": 24,
      "fiyat": 0.0105,
      "tutar": 0.252
     },
@@ -5731,7 +5731,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS DALY ESS 16S 100A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 61.5825,
      "tutar": 61.5825
     },
@@ -5739,7 +5739,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "Buton On-Off",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.4441,
      "tutar": 1.4441
     },
@@ -5763,7 +5763,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -5771,7 +5771,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0783,
      "tutar": 0.0783
     },
@@ -5779,7 +5779,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Siyah",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 5.5965,
      "tutar": 11.193
     },
@@ -5787,7 +5787,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör CN06 120A – Turuncu",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 5.5965,
      "tutar": 11.193
     },
@@ -5811,7 +5811,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M3x8 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -5819,7 +5819,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 20.0,
+     "miktar": 20,
      "fiyat": 0.0291,
      "tutar": 0.582
     },
@@ -5827,7 +5827,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x8 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 22.0,
+     "miktar": 22,
      "fiyat": 0.0291,
      "tutar": 0.6402
     },
@@ -5835,7 +5835,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x10 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0698,
      "tutar": 0.2792
     },
@@ -5843,7 +5843,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -5851,7 +5851,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 58.0,
+     "miktar": 58,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5859,7 +5859,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5867,7 +5867,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Spacer M3x20",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5875,7 +5875,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Yükseltme Somunu M3x20",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5883,7 +5883,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Yükseltme Somunu M3x8",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5891,7 +5891,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Krom",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -5899,7 +5899,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti ESS 5kWh LV Pro",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 36.12,
      "tutar": 36.12
     },
@@ -5907,7 +5907,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ambalaj 5kWh 100x70 cm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -5915,7 +5915,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Koli 22x53x66 cm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 3.3511,
      "tutar": 3.3511
     },
@@ -5923,7 +5923,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 40x16x4.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.2346,
      "tutar": 0.2346
     },
@@ -5931,7 +5931,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x16x2.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.162,
      "tutar": 0.162
     },
@@ -5939,7 +5939,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x63x2 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.5585,
      "tutar": 1.117
     },
@@ -5947,7 +5947,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 63x16x3 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.2681,
      "tutar": 0.5362
     },
@@ -5955,7 +5955,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "UV Baskı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 5.25,
      "tutar": 5.25
     }
@@ -6002,6 +6002,7 @@
     "v_cutoff": "44,8",
     "spec_tr": "TEKNİK ÖZELLİKLER\n\nBoyutlar ve Ağırlık\n• Dış ölçü (D × G × Y): 592,2 × 486,1 × 159,2 mm (ön kulplar ve rack kulakları dahil)\n• Gövde (D × G × Y): 552,2 × 446,5 × 159,2 mm\n\nElektriksel Değerler\n• Nominal gerilim: 51,2 V (16S)\n• Maks. şarj gerilimi: 57,6 V\n• Min. deşarj gerilimi: 44,8 V\n• Nominal kapasite: 100 Ah\n• Nominal enerji: 5,12 kWh\n• Sürekli deşarj akımı: 100 A\n\nHücre ve Batarya Yönetimi\n• Hücre kimyası: LFP (Lityum Demir Fosfat) – EVE LF100LA\n• Dahili akıllı BMS: gerilim, akım, kısa devre ve sıcaklık koruması\n• Güç konnektörü: Bolt M6 120A\n• Pakete dahil: On/Off buton, rack kulakları",
     "spec_en": "TECHNICAL SPECIFICATIONS\n\nDimensions & Weight\n• Overall dimensions (D × W × H): 592.2 × 486.1 × 159.2 mm (incl. front handles and rack ears)\n• Body (D × W × H): 552.2 × 446.5 × 159.2 mm\n\nElectrical\n• Nominal voltage: 51.2 V (16S)\n• Max. charge voltage: 57.6 V\n• Min. discharge voltage: 44.8 V\n• Nominal capacity: 100 Ah\n• Nominal energy: 5.12 kWh\n• Continuous discharge current: 100 A\n\nCells & Battery Management\n• Cell chemistry: LFP (Lithium Iron Phosphate) – EVE LF100LA\n• Integrated smart BMS: voltage, current, short-circuit and temperature protection\n• Power connector: Bolt M6 120A\n• Included: On/Off switch, rack mounting brackets",
+    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (P × A × H): 592,2 × 486,1 × 159,2 mm (incl. asas frontales y orejas de rack)\n• Cuerpo (P × A × H): 552,2 × 446,5 × 159,2 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 100 Ah\n• Energía nominal: 5,12 kWh\n• Corriente de descarga continua: 100 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF100LA\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off, soportes de montaje en rack",
     "gorsel": "assets/urun/ess5.jpg",
     "olcu": "592,2 × 486,1 × 159,2 mm",
     "olcu_en": "592.2 × 486.1 × 159.2 mm",
@@ -6009,7 +6010,6 @@
     "olcu_eks_en": "D × W × H",
     "olcu_not": "ön kulplar ve rack kulakları dahil",
     "olcu_not_en": "incl. front handles and rack ears",
-    "spec_es": "ESPECIFICACIONES TÉCNICAS\n\nDimensiones y peso\n• Dimensiones totales (P × A × H): 592,2 × 486,1 × 159,2 mm (incl. asas frontales y orejas de rack)\n• Cuerpo (P × A × H): 552,2 × 446,5 × 159,2 mm\n\nValores eléctricos\n• Tensión nominal: 51,2 V (16S)\n• Tensión máx. de carga: 57,6 V\n• Tensión mín. de descarga: 44,8 V\n• Capacidad nominal: 100 Ah\n• Energía nominal: 5,12 kWh\n• Corriente de descarga continua: 100 A\n\nCeldas y gestión de batería\n• Química de celda: LFP (litio-ferrofosfato) – EVE LF100LA\n• BMS inteligente integrado: protección de tensión, corriente, cortocircuito y temperatura\n• Conector de potencia: Bolt M6 120A\n• Incluye: interruptor On/Off, soportes de montaje en rack",
     "olcu_not_es": "incl. asas frontales y orejas de rack",
     "olcu_eks_es": "P × A × H"
    },
@@ -6018,7 +6018,7 @@
      "grup": "Hücreler",
      "ad": "LFP Prizmatik Hücre EVE LF100LA",
      "birim": "ADET",
-     "miktar": 16.0,
+     "miktar": 16,
      "fiyat": 33.3375,
      "tutar": 533.4
     },
@@ -6026,7 +6026,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "CCS Hücre Bağlantı Sistemi 1P8S 100Ah – LV",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 8.925,
      "tutar": 17.85
     },
@@ -6034,7 +6034,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "EVA İzolasyon Hücre Arası – 100Ah",
      "birim": "ADET",
-     "miktar": 18.0,
+     "miktar": 18,
      "fiyat": 0.0441,
      "tutar": 0.7938
     },
@@ -6042,7 +6042,7 @@
      "grup": "Modül Montaj Malzemeleri",
      "ad": "End Plate 100Ah Modül",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 3.15,
      "tutar": 12.6
     },
@@ -6066,7 +6066,7 @@
      "grup": "Alüminyum Baralar",
      "ad": "Alüminyum Bara 2X116X56mm ALÜMİNYUM ATLAMA BARASI BÜKÜMLÜ",
      "birim": "GRAM",
-     "miktar": 27.0,
+     "miktar": 27,
      "fiyat": 0.0105,
      "tutar": 0.2835
     },
@@ -6074,7 +6074,7 @@
      "grup": "BMS ve Elektronik",
      "ad": "BMS DALY ESS 16S 100A",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 61.5825,
      "tutar": 61.5825
     },
@@ -6098,7 +6098,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu Bakır 25 mm² M6 (SKP)",
      "birim": "ADET",
-     "miktar": 6.0,
+     "miktar": 6,
      "fiyat": 0.9847,
      "tutar": 5.9082
     },
@@ -6106,7 +6106,7 @@
      "grup": "Kablo Pabuçları ve Uçları",
      "ad": "Kablo Pabucu İzoleli 4–6 mm² M8",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0783,
      "tutar": 0.0783
     },
@@ -6114,7 +6114,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Siyah (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -6122,7 +6122,7 @@
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Bolt M6 120A – Turuncu (LSE120A)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 1.6002,
      "tutar": 1.6002
     },
@@ -6146,7 +6146,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M3x8 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -6154,7 +6154,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -6162,7 +6162,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M4x8 Havşa Başlı Torx",
      "birim": "ADET",
-     "miktar": 22.0,
+     "miktar": 22,
      "fiyat": 0.0291,
      "tutar": 0.6402
     },
@@ -6170,7 +6170,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x10 Yıldız Silindir Başlı (YSB)",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0698,
      "tutar": 0.2792
     },
@@ -6178,7 +6178,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M5x12 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
-     "miktar": 12.0,
+     "miktar": 12,
      "fiyat": 0.0291,
      "tutar": 0.3492
     },
@@ -6186,7 +6186,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Cıvata M6x12 Altıköşe Başlı (AKB)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.0315,
      "tutar": 0.063
     },
@@ -6194,7 +6194,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M4",
      "birim": "ADET",
-     "miktar": 50.0,
+     "miktar": 50,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -6202,7 +6202,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
-     "miktar": 8.0,
+     "miktar": 8,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -6210,7 +6210,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Spacer M3x20",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -6218,7 +6218,7 @@
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Yükseltme Somunu M3x20",
      "birim": "ADET",
-     "miktar": 4.0,
+     "miktar": 4,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -6226,7 +6226,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kulp Krom",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 2.0141,
      "tutar": 4.0282
     },
@@ -6234,7 +6234,7 @@
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "Kutu Seti ESS 5kWh LV Eco",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 36.12,
      "tutar": 36.12
     },
@@ -6242,7 +6242,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Ambalaj 5kWh 100x70 cm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.0,
      "tutar": 0.0
     },
@@ -6250,7 +6250,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Koli 22x53x66 cm",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 3.3511,
      "tutar": 3.3511
     },
@@ -6258,7 +6258,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 40x16x4.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.2346,
      "tutar": 0.2346
     },
@@ -6266,7 +6266,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x16x2.5 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 0.162,
      "tutar": 0.162
     },
@@ -6274,7 +6274,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 50x63x2 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.5585,
      "tutar": 1.117
     },
@@ -6282,7 +6282,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "Strafor Levha 63x16x3 cm (14 dns)",
      "birim": "ADET",
-     "miktar": 2.0,
+     "miktar": 2,
      "fiyat": 0.2681,
      "tutar": 0.5362
     },
@@ -6290,7 +6290,7 @@
      "grup": "Ambalaj ve Etiket",
      "ad": "UV Baskı",
      "birim": "ADET",
-     "miktar": 1.0,
+     "miktar": 1,
      "fiyat": 5.25,
      "tutar": 5.25
     }
@@ -6525,6 +6525,272 @@
     }
    ],
    "toplam": 1716.29
+  },
+  {
+   "id": "p30",
+   "ad": "Master BMS HV (ESS)",
+   "ad_en": "Master BMS HV (ESS)",
+   "ad_es": "BMS maestro HV (ESS)",
+   "grup": "ESS",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "ESS Aksesuarları",
+     "ad": "Master BMS HV (ESS)",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 1130,
+     "tutar": 1130
+    }
+   ],
+   "malzeme": 1130,
+   "gider": [],
+   "toplam": 1130
+  },
+  {
+   "id": "p31",
+   "ad": "Rack Kabin 7 Katlı (ESS)",
+   "ad_en": "7-Tier Rack Cabinet (ESS)",
+   "ad_es": "Armario rack de 7 niveles (ESS)",
+   "grup": "ESS",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "ESS Aksesuarları",
+     "ad": "Rack Kabin 7 Katlı (ESS)",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 300,
+     "tutar": 300
+    }
+   ],
+   "malzeme": 300,
+   "gider": [],
+   "toplam": 300
+  },
+  {
+   "id": "p32",
+   "ad": "Ara Yükseltici Aparat 4'lü Set (ESS)",
+   "ad_en": "Stacking Riser Set of 4 (ESS)",
+   "ad_es": "Juego de 4 elevadores intermedios (ESS)",
+   "grup": "ESS",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "ESS Aksesuarları",
+     "ad": "Ara Yükseltici Aparat 4'lü Set (ESS)",
+     "birim": "SET",
+     "miktar": 1,
+     "fiyat": 15,
+     "tutar": 15
+    }
+   ],
+   "malzeme": 15,
+   "gider": [],
+   "toplam": 15
+  },
+  {
+   "id": "p22",
+   "ad": "Şarj Aleti 24V 15A",
+   "ad_en": "Battery Charger 24V 15A",
+   "ad_es": "Cargador de batería 24V 15A",
+   "grup": "ŞARJ ALETİ",
+   "V": "24 V",
+   "A": "15 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 24V 15A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 112.2,
+     "tutar": 112.2
+    }
+   ],
+   "malzeme": 112.2,
+   "gider": [],
+   "toplam": 112.2
+  },
+  {
+   "id": "p23",
+   "ad": "Şarj Aleti 24V 30A",
+   "ad_en": "Battery Charger 24V 30A",
+   "ad_es": "Cargador de batería 24V 30A",
+   "grup": "ŞARJ ALETİ",
+   "V": "24 V",
+   "A": "30 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 24V 30A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 180.0,
+     "tutar": 180.0
+    }
+   ],
+   "malzeme": 180.0,
+   "gider": [],
+   "toplam": 180.0
+  },
+  {
+   "id": "p24",
+   "ad": "Şarj Aleti 24V 50A",
+   "ad_en": "Battery Charger 24V 50A",
+   "ad_es": "Cargador de batería 24V 50A",
+   "grup": "ŞARJ ALETİ",
+   "V": "24 V",
+   "A": "50 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 24V 50A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 234.0,
+     "tutar": 234.0
+    }
+   ],
+   "malzeme": 234.0,
+   "gider": [],
+   "toplam": 234.0
+  },
+  {
+   "id": "p25",
+   "ad": "Şarj Aleti 24V 100A",
+   "ad_en": "Battery Charger 24V 100A",
+   "ad_es": "Cargador de batería 24V 100A",
+   "grup": "ŞARJ ALETİ",
+   "V": "24 V",
+   "A": "100 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 24V 100A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 408.0,
+     "tutar": 408.0
+    }
+   ],
+   "malzeme": 408.0,
+   "gider": [],
+   "toplam": 408.0
+  },
+  {
+   "id": "p26",
+   "ad": "Şarj Aleti 48V 25A",
+   "ad_en": "Battery Charger 48V 25A",
+   "ad_es": "Cargador de batería 48V 25A",
+   "grup": "ŞARJ ALETİ",
+   "V": "48 V",
+   "A": "25 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 48V 25A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 224.4,
+     "tutar": 224.4
+    }
+   ],
+   "malzeme": 224.4,
+   "gider": [],
+   "toplam": 224.4
+  },
+  {
+   "id": "p27",
+   "ad": "Şarj Aleti 48V 50A",
+   "ad_en": "Battery Charger 48V 50A",
+   "ad_es": "Cargador de batería 48V 50A",
+   "grup": "ŞARJ ALETİ",
+   "V": "48 V",
+   "A": "50 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 48V 50A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 475.2,
+     "tutar": 475.2
+    }
+   ],
+   "malzeme": 475.2,
+   "gider": [],
+   "toplam": 475.2
+  },
+  {
+   "id": "p28",
+   "ad": "Şarj Aleti 48V 200A",
+   "ad_en": "Battery Charger 48V 200A",
+   "ad_es": "Cargador de batería 48V 200A",
+   "grup": "ŞARJ ALETİ",
+   "V": "48 V",
+   "A": "200 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 48V 200A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 1254.0,
+     "tutar": 1254.0
+    }
+   ],
+   "malzeme": 1254.0,
+   "gider": [],
+   "toplam": 1254.0
+  },
+  {
+   "id": "p29",
+   "ad": "Şarj Aleti 80V 200A",
+   "ad_en": "Battery Charger 80V 200A",
+   "ad_es": "Cargador de batería 80V 200A",
+   "grup": "ŞARJ ALETİ",
+   "V": "80 V",
+   "A": "200 A",
+   "hs": "85044055",
+   "hazir": 1,
+   "model": "",
+   "satirlar": [
+    {
+     "grup": "Şarj Aletleri",
+     "ad": "Şarj Aleti 80V 200A",
+     "birim": "ADET",
+     "miktar": 1,
+     "fiyat": 1920.0,
+     "tutar": 1920.0
+    }
+   ],
+   "malzeme": 1920.0,
+   "gider": [],
+   "toplam": 1920.0
   }
  ]
 }

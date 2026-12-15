@@ -1,5 +1,5 @@
 {
- "surum": "2026-12-14.1",
+ "surum": "2026-12-15.1",
  "c": 1.0,
  "urunler": [
   {
@@ -231,6 +231,36 @@
    "b": 1716.2841
   },
   {
+   "id": "p30",
+   "ad": "Master BMS HV (ESS)",
+   "ad_en": "Master BMS HV (ESS)",
+   "grup": "ESS",
+   "model": "ESS Aksesuar",
+   "kwh": 0,
+   "b": 1130,
+   "hazir": 1
+  },
+  {
+   "id": "p31",
+   "ad": "Rack Kabin 7 Katlı (ESS)",
+   "ad_en": "7-Tier Rack Cabinet (ESS)",
+   "grup": "ESS",
+   "model": "ESS Aksesuar",
+   "kwh": 0,
+   "b": 300,
+   "hazir": 1
+  },
+  {
+   "id": "p32",
+   "ad": "Ara Yükseltici Aparat 4'lü Set (ESS)",
+   "ad_en": "Stacking Riser Set of 4 (ESS)",
+   "grup": "ESS",
+   "model": "ESS Aksesuar",
+   "kwh": 0,
+   "b": 15,
+   "hazir": 1
+  },
+  {
    "id": "p18",
    "ad": "36V 15Ah",
    "grup": "E-BIKE",
@@ -253,6 +283,110 @@
    "hucre": "21700 5Ah",
    "hucreAdet": 40,
    "b": 147.144
+  },
+  {
+   "id": "p22",
+   "ad": "Şarj Aleti 24V 15A",
+   "ad_en": "Battery Charger 24V 15A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "24 V",
+   "A": "15 A",
+   "kwh": 0,
+   "b": 112.2,
+   "hazir": 1,
+   "dahil": 1
+  },
+  {
+   "id": "p23",
+   "ad": "Şarj Aleti 24V 30A",
+   "ad_en": "Battery Charger 24V 30A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "24 V",
+   "A": "30 A",
+   "kwh": 0,
+   "b": 180.0,
+   "hazir": 1,
+   "dahil": 1
+  },
+  {
+   "id": "p24",
+   "ad": "Şarj Aleti 24V 50A",
+   "ad_en": "Battery Charger 24V 50A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "24 V",
+   "A": "50 A",
+   "kwh": 0,
+   "b": 234.0,
+   "hazir": 1,
+   "dahil": 1
+  },
+  {
+   "id": "p25",
+   "ad": "Şarj Aleti 24V 100A",
+   "ad_en": "Battery Charger 24V 100A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "24 V",
+   "A": "100 A",
+   "kwh": 0,
+   "b": 408.0,
+   "hazir": 1,
+   "dahil": 1
+  },
+  {
+   "id": "p26",
+   "ad": "Şarj Aleti 48V 25A",
+   "ad_en": "Battery Charger 48V 25A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "48 V",
+   "A": "25 A",
+   "kwh": 0,
+   "b": 224.4,
+   "hazir": 1,
+   "dahil": 1
+  },
+  {
+   "id": "p27",
+   "ad": "Şarj Aleti 48V 50A",
+   "ad_en": "Battery Charger 48V 50A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "48 V",
+   "A": "50 A",
+   "kwh": 0,
+   "b": 475.2,
+   "hazir": 1,
+   "dahil": 1
+  },
+  {
+   "id": "p28",
+   "ad": "Şarj Aleti 48V 200A",
+   "ad_en": "Battery Charger 48V 200A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "48 V",
+   "A": "200 A",
+   "kwh": 0,
+   "b": 1254.0,
+   "hazir": 1,
+   "dahil": 1
+  },
+  {
+   "id": "p29",
+   "ad": "Şarj Aleti 80V 200A",
+   "ad_en": "Battery Charger 80V 200A",
+   "grup": "ŞARJ ALETİ",
+   "model": "Şarj Aleti",
+   "V": "80 V",
+   "A": "200 A",
+   "kwh": 0,
+   "b": 1920.0,
+   "hazir": 1,
+   "dahil": 1
   }
  ]
 }
