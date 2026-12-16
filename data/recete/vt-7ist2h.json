@@ -1,6 +1,6 @@
 {
  "firma": "VT Endüstriyel",
- "tarih": "2026-12-15",
+ "tarih": "2026-12-16",
  "para": "USD",
  "kar_payi": 0.5,
  "urunler": [
@@ -127,16 +127,16 @@
      "ad": "Wi-Fi Modülü",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 43.05,
+     "tutar": 43.05
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
      "miktar": 2,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.5355,
+     "tutar": 1.071
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -207,16 +207,16 @@
      "ad": "Konnektör Mike 8'li – Dişi",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 1.05,
+     "tutar": 1.05
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Mike 8'li – Erkek",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 1.05,
+     "tutar": 1.05
     },
     {
      "grup": "Konnektör ve Soketler",
@@ -239,24 +239,24 @@
      "ad": "REMA Haberleşme Pin Seti (Dişi + Erkek)",
      "birim": "ADET",
      "miktar": 2,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 2.1,
+     "tutar": 4.2
     },
     {
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı – Kırmızı",
      "birim": "MT",
      "miktar": 2.7,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.525,
+     "tutar": 1.4175
     },
     {
      "grup": "Makaron, Rakor ve Kablo Koruma",
      "ad": "Kablo Çorabı – Siyah",
      "birim": "MT",
      "miktar": 1.9,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.525,
+     "tutar": 0.9975
     },
     {
      "grup": "Makaron, Rakor ve Kablo Koruma",
@@ -367,8 +367,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 23,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 1.449
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -383,24 +383,24 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 56,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.9408
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M5",
      "birim": "ADET",
      "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0189,
+     "tutar": 0.2268
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 52,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 1.092
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -415,42 +415,42 @@
      "ad": "Mapa M12",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 1.155,
+     "tutar": 4.62
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
      "ad": "REMA Yuvası Metal",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 4.2,
+     "tutar": 4.2
     }
    ],
-   "malzeme": 4217.2,
+   "malzeme": 4282.56,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 506.06
+     "tutar": 513.91
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 126.52
+     "tutar": 128.48
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 126.52
+     "tutar": 128.48
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 84.34
+     "tutar": 85.65
     }
    ],
-   "toplam": 5060.64
+   "toplam": 5139.08
   },
   {
    "id": "p02",
@@ -567,8 +567,8 @@
      "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
      "miktar": 2,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.5355,
+     "tutar": 1.071
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -639,16 +639,16 @@
      "ad": "Konnektör Mike 8'li – Dişi",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 1.05,
+     "tutar": 1.05
     },
     {
      "grup": "Konnektör ve Soketler",
      "ad": "Konnektör Mike 8'li – Erkek",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 1.05,
+     "tutar": 1.05
     },
     {
      "grup": "Konnektör ve Soketler",
@@ -671,8 +671,8 @@
      "ad": "REMA Haberleşme Pin Seti (Dişi + Erkek)",
      "birim": "ADET",
      "miktar": 2,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 2.1,
+     "tutar": 4.2
     },
     {
      "grup": "Makaron, Rakor ve Kablo Koruma",
@@ -767,8 +767,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 17,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 1.071
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -783,24 +783,24 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 56,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.9408
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M5",
      "birim": "ADET",
      "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0189,
+     "tutar": 0.2268
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 52,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 1.092
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -815,34 +815,34 @@
      "ad": "Mapa M12",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 1.155,
+     "tutar": 4.62
     }
    ],
-   "malzeme": 4706.33,
+   "malzeme": 4721.65,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 564.76
+     "tutar": 566.6
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 141.19
+     "tutar": 141.65
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 141.19
+     "tutar": 141.65
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 94.13
+     "tutar": 94.43
     }
    ],
-   "toplam": 5647.6
+   "toplam": 5665.98
   },
   {
    "id": "p03",
@@ -1087,8 +1087,8 @@
      "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
      "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0137,
+     "tutar": 0.1644
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -1147,22 +1147,22 @@
      "tutar": 8.4
     }
    ],
-   "malzeme": 6041.82,
+   "malzeme": 6041.98,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 725.02
+     "tutar": 725.04
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 181.25
+     "tutar": 181.26
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 181.25
+     "tutar": 181.26
     },
     {
      "ad": "Finans",
@@ -1170,7 +1170,7 @@
      "tutar": 120.84
     }
    ],
-   "toplam": 7250.18
+   "toplam": 7250.38
   },
   {
    "id": "p04",
@@ -1381,8 +1381,8 @@
      "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
      "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0137,
+     "tutar": 0.1644
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -1457,30 +1457,30 @@
      "tutar": 8.4
     }
    ],
-   "malzeme": 6750.74,
+   "malzeme": 6750.9,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 810.09
+     "tutar": 810.11
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 202.52
+     "tutar": 202.53
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 202.52
+     "tutar": 202.53
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 135.01
+     "tutar": 135.02
     }
    ],
-   "toplam": 8100.88
+   "toplam": 8101.09
   },
   {
    "id": "p21",
@@ -1707,8 +1707,8 @@
      "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
      "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0137,
+     "tutar": 0.1644
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -1767,12 +1767,12 @@
      "tutar": 8.4
     }
    ],
-   "malzeme": 4887.53,
+   "malzeme": 4887.69,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 586.5
+     "tutar": 586.52
     },
     {
      "ad": "Amortisman ve yönetim",
@@ -1790,7 +1790,7 @@
      "tutar": 97.75
     }
    ],
-   "toplam": 5865.04
+   "toplam": 5865.22
   },
   {
    "id": "p05",
@@ -1906,8 +1906,8 @@
      "ad": "Kablo Power (Şebeke) 3x1.5 mm²",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.84,
+     "tutar": 0.84
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -2058,8 +2058,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 9,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 0.567
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -2074,16 +2074,16 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 52,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.8736
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 20,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.42
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -2106,40 +2106,40 @@
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.21,
+     "tutar": 0.21
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Lityum Power",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.1575,
+     "tutar": 0.1575
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -2150,30 +2150,30 @@
      "tutar": 2.1
     }
    ],
-   "malzeme": 672.31,
+   "malzeme": 675.41,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 80.68
+     "tutar": 81.05
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 20.17
+     "tutar": 20.26
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 20.17
+     "tutar": 20.26
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 13.45
+     "tutar": 13.51
     }
    ],
-   "toplam": 806.78
+   "toplam": 810.49
   },
   {
    "id": "p06",
@@ -2289,8 +2289,8 @@
      "ad": "Kablo Power (Şebeke) 3x1.5 mm²",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.84,
+     "tutar": 0.84
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -2441,8 +2441,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 10,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 0.63
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -2457,16 +2457,16 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 52,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.8736
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 20,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.42
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -2489,40 +2489,40 @@
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.21,
+     "tutar": 0.21
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Lityum Power",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.1575,
+     "tutar": 0.1575
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -2533,30 +2533,30 @@
      "tutar": 2.1
     }
    ],
-   "malzeme": 915.01,
+   "malzeme": 918.17,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 109.8
+     "tutar": 110.18
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 27.45
+     "tutar": 27.55
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 27.45
+     "tutar": 27.55
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 18.3
+     "tutar": 18.36
     }
    ],
-   "toplam": 1098.01
+   "toplam": 1101.81
   },
   {
    "id": "p07",
@@ -2640,16 +2640,16 @@
      "ad": "Kablo SİAF Silikon 16 mm² – Kırmızı",
      "birim": "MT",
      "miktar": 0.5,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.78,
+     "tutar": 1.89
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo SİAF Silikon 16 mm² – Siyah",
      "birim": "MT",
      "miktar": 0.5,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.78,
+     "tutar": 1.89
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
@@ -2744,8 +2744,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 9,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 0.567
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -2768,8 +2768,8 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 54,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.9072
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -2792,32 +2792,32 @@
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.21,
+     "tutar": 0.21
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -2828,30 +2828,30 @@
      "tutar": 2.1
     }
    ],
-   "malzeme": 256.63,
+   "malzeme": 262.12,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 30.8
+     "tutar": 31.45
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 7.7
+     "tutar": 7.86
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 7.7
+     "tutar": 7.86
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 5.13
+     "tutar": 5.24
     }
    ],
-   "toplam": 307.96
+   "toplam": 314.53
   },
   {
    "id": "p08",
@@ -3079,8 +3079,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 9,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 0.567
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -3095,16 +3095,16 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 36,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.6048
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.084
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -3127,32 +3127,32 @@
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.21,
+     "tutar": 0.21
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -3163,30 +3163,30 @@
      "tutar": 4.2
     }
    ],
-   "malzeme": 355.82,
+   "malzeme": 357.31,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 42.7
+     "tutar": 42.88
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 10.67
+     "tutar": 10.72
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 10.67
+     "tutar": 10.72
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 7.12
+     "tutar": 7.15
     }
    ],
-   "toplam": 426.98
+   "toplam": 428.78
   },
   {
    "id": "p09",
@@ -3302,16 +3302,16 @@
      "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.15,
+     "tutar": 3.15
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
      "miktar": 0.5,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.5355,
+     "tutar": 0.2677
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -3462,8 +3462,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 10,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 0.63
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -3478,16 +3478,16 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 46,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.7728
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 8,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.168
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -3534,40 +3534,40 @@
      "ad": "Etiket COM Haberleşme",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0053,
+     "tutar": 0.0053
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.21,
+     "tutar": 0.21
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -3578,30 +3578,30 @@
      "tutar": 4.2
     }
    ],
-   "malzeme": 627.0,
+   "malzeme": 632.24,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 75.24
+     "tutar": 75.87
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 18.81
+     "tutar": 18.97
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 18.81
+     "tutar": 18.97
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 12.54
+     "tutar": 12.64
     }
    ],
-   "toplam": 752.4
+   "toplam": 758.69
   },
   {
    "id": "p10",
@@ -3709,24 +3709,24 @@
      "ad": "BMS JK BD6A24S20P 8–24S 200A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 42.0,
+     "tutar": 42.0
     },
     {
      "grup": "BMS ve Elektronik",
      "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.15,
+     "tutar": 3.15
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
      "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
      "miktar": 0.5,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.5355,
+     "tutar": 0.2677
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -3877,8 +3877,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 28,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 1.764
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -3893,16 +3893,16 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 46,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.7728
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 8,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.168
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -3949,40 +3949,40 @@
      "ad": "Etiket COM Haberleşme",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0053,
+     "tutar": 0.0053
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.21,
+     "tutar": 0.21
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -3993,30 +3993,30 @@
      "tutar": 4.2
     }
    ],
-   "malzeme": 594.03,
+   "malzeme": 642.4,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 71.28
+     "tutar": 77.09
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 17.82
+     "tutar": 19.27
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 17.82
+     "tutar": 19.27
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 11.88
+     "tutar": 12.85
     }
    ],
-   "toplam": 712.83
+   "toplam": 770.88
   },
   {
    "id": "p11",
@@ -4108,8 +4108,8 @@
      "ad": "BMS JK BD6A24S20P 8–24S 200A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 42.0,
+     "tutar": 42.0
     },
     {
      "grup": "BMS ve Elektronik",
@@ -4124,8 +4124,8 @@
      "ad": "Sigorta MTA Megaval 200A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.15,
+     "tutar": 3.15
     },
     {
      "grup": "Güç ve Sinyal Kabloları",
@@ -4148,8 +4148,8 @@
      "ad": "Kablo DT8 (Haberleşme)",
      "birim": "MT",
      "miktar": 0.5,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.5355,
+     "tutar": 0.2677
     },
     {
      "grup": "Kablo Pabuçları ve Uçları",
@@ -4292,8 +4292,8 @@
      "ad": "Pop Perçin M4x6",
      "birim": "ADET",
      "miktar": 36,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.063,
+     "tutar": 2.268
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -4316,16 +4316,16 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 46,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.7728
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 8,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.168
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -4372,48 +4372,48 @@
      "ad": "Etiket COM Haberleşme",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0053,
+     "tutar": 0.0053
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Güvenlik Uyarı",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.21,
+     "tutar": 0.21
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Lityum Power",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.1575,
+     "tutar": 0.1575
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket On-Off",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Pozitif / Negatif",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
      "ad": "Etiket Seti Kalite Kontrol",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.0105
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -4424,30 +4424,30 @@
      "tutar": 4.2
     }
    ],
-   "malzeme": 1060.65,
+   "malzeme": 1109.68,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 127.28
+     "tutar": 133.16
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 31.82
+     "tutar": 33.29
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 31.82
+     "tutar": 33.29
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 21.21
+     "tutar": 22.19
     }
    ],
-   "toplam": 1272.78
+   "toplam": 1331.61
   },
   {
    "id": "p12",
@@ -4690,8 +4690,8 @@
      "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
      "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0137,
+     "tutar": 0.1644
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -4750,12 +4750,12 @@
      "tutar": 8.4
     }
    ],
-   "malzeme": 2241.92,
+   "malzeme": 2242.09,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 269.03
+     "tutar": 269.05
     },
     {
      "ad": "Amortisman ve yönetim",
@@ -4773,7 +4773,7 @@
      "tutar": 44.84
     }
    ],
-   "toplam": 2690.31
+   "toplam": 2690.5
   },
   {
    "id": "p13",
@@ -5016,8 +5016,8 @@
      "ad": "Cıvata M6x20 Flanşlı Bombe Başlı Torx",
      "birim": "ADET",
      "miktar": 12,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0137,
+     "tutar": 0.1644
     },
     {
      "grup": "Cıvata, Somun ve Pul",
@@ -5076,12 +5076,12 @@
      "tutar": 8.4
     }
    ],
-   "malzeme": 2765.0,
+   "malzeme": 2765.16,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 331.8
+     "tutar": 331.82
     },
     {
      "ad": "Amortisman ve yönetim",
@@ -5099,7 +5099,7 @@
      "tutar": 55.3
     }
    ],
-   "toplam": 3318.0
+   "toplam": 3318.18
   },
   {
    "id": "p20",
@@ -5525,16 +5525,16 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 50,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.84
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 8,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.168
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -5557,8 +5557,8 @@
      "ad": "Ambalaj 5kWh 100x70 cm",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.15,
+     "tutar": 3.15
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -5609,30 +5609,30 @@
      "tutar": 5.25
     }
    ],
-   "malzeme": 729.12,
+   "malzeme": 733.28,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 87.49
+     "tutar": 87.99
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 21.87
+     "tutar": 22.0
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 21.87
+     "tutar": 22.0
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 14.58
+     "tutar": 14.67
     }
    ],
-   "toplam": 874.93
+   "toplam": 879.94
   },
   {
    "id": "p15",
@@ -5852,40 +5852,40 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 58,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.9744
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 8,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.168
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Spacer M3x20",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.042
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Yükseltme Somunu M3x20",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.042
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Yükseltme Somunu M3x8",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.042
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -5908,8 +5908,8 @@
      "ad": "Ambalaj 5kWh 100x70 cm",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.15,
+     "tutar": 3.15
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -5960,30 +5960,30 @@
      "tutar": 5.25
     }
    ],
-   "malzeme": 720.67,
+   "malzeme": 725.09,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 86.48
+     "tutar": 87.01
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 21.62
+     "tutar": 21.75
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 21.62
+     "tutar": 21.75
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 14.41
+     "tutar": 14.5
     }
    ],
-   "toplam": 864.8
+   "toplam": 870.1
   },
   {
    "id": "p16",
@@ -6195,32 +6195,32 @@
      "ad": "Somun Perçin M4",
      "birim": "ADET",
      "miktar": 50,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0168,
+     "tutar": 0.84
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Somun Perçin M6",
      "birim": "ADET",
      "miktar": 8,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.021,
+     "tutar": 0.168
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Spacer M3x20",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.042
     },
     {
      "grup": "Cıvata, Somun ve Pul",
      "ad": "Yükseltme Somunu M3x20",
      "birim": "ADET",
      "miktar": 4,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 0.0105,
+     "tutar": 0.042
     },
     {
      "grup": "Kasa ve Mekanik Parçalar",
@@ -6243,8 +6243,8 @@
      "ad": "Ambalaj 5kWh 100x70 cm",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 0.0,
-     "tutar": 0.0
+     "fiyat": 3.15,
+     "tutar": 3.15
     },
     {
      "grup": "Ambalaj ve Etiket",
@@ -6295,30 +6295,30 @@
      "tutar": 5.25
     }
    ],
-   "malzeme": 699.62,
+   "malzeme": 703.86,
    "gider": [
     {
      "ad": "İşçilik",
      "oran": 0.12,
-     "tutar": 83.95
+     "tutar": 84.46
     },
     {
      "ad": "Amortisman ve yönetim",
      "oran": 0.03,
-     "tutar": 20.99
+     "tutar": 21.12
     },
     {
      "ad": "Garanti",
      "oran": 0.03,
-     "tutar": 20.99
+     "tutar": 21.12
     },
     {
      "ad": "Finans",
      "oran": 0.02,
-     "tutar": 13.99
+     "tutar": 14.08
     }
    ],
-   "toplam": 839.54
+   "toplam": 844.64
   },
   {
    "id": "p17",

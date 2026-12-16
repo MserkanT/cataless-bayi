@@ -1,6 +1,6 @@
 {
- "surum": "2026-12-14.1",
- "guncelleme": "2026-12-14",
+ "surum": "2026-12-16.1",
+ "guncelleme": "2026-12-16",
  "c": 1.0,
  "sistemBolen": {
   "LFP": 3,
@@ -139,68 +139,68 @@
    "kablo": 0.2168,
    "pabuc": 0.2793,
    "konn": 0.0,
-   "makaron": 0.9253,
-   "ambalaj": 0.0
+   "makaron": 1.3033,
+   "ambalaj": 0.0189
   },
   "ESS": {
-   "kasaKwh": 9.1316,
+   "kasaKwh": 9.1317,
    "bms": 94.8058,
    "modul": 3.1026,
    "bara": 0.1426,
-   "civata": 3.1708,
+   "civata": 4.1813,
    "kablo": 4.7467,
-   "pabuc": 11.5642,
+   "pabuc": 11.5641,
    "konn": 21.1138,
    "makaron": 0.0639,
-   "ambalaj": 11.1607
+   "ambalaj": 13.9957
   },
   "FORKLIFT": {
-   "kasaKwh": 83.6597,
-   "bms": 684.18,
+   "kasaKwh": 83.7938,
+   "bms": 694.512,
    "modul": 3.8477,
    "bara": 0.4885,
-   "civata": 11.3415,
-   "kablo": 71.6457,
-   "pabuc": 24.6979,
-   "konn": 32.3795,
-   "makaron": 0.1037,
+   "civata": 13.1488,
+   "kablo": 72.1598,
+   "pabuc": 24.6978,
+   "konn": 35.4035,
+   "makaron": 0.6833,
    "ambalaj": 6.048
   },
   "MANLIFT": {
-   "kasaKwh": 14.1226,
-   "bms": 199.9465,
+   "kasaKwh": 14.1225,
+   "bms": 213.964,
    "modul": 1.5953,
    "bara": 0.5399,
-   "civata": 4.5447,
-   "kablo": 36.0283,
+   "civata": 6.126,
+   "kablo": 36.7158,
    "pabuc": 9.7215,
-   "konn": 10.8391,
+   "konn": 10.8392,
    "makaron": 1.2765,
-   "ambalaj": 6.615
+   "ambalaj": 6.8221
   },
   "TRANSPALET": {
    "kasaKwh": 28.0675,
    "bms": 376.74,
    "modul": 2.0488,
-   "bara": 0.5485,
-   "civata": 4.5728,
-   "kablo": 16.4348,
+   "bara": 0.5484,
+   "civata": 6.8433,
+   "kablo": 17.4428,
    "pabuc": 9.7843,
    "konn": 6.3605,
    "makaron": 0.2937,
-   "ambalaj": 2.52
+   "ambalaj": 2.9988
   },
   "TÜMÜ": {
-   "kasaKwh": 32.5114,
-   "bms": 293.4403,
-   "modul": 2.3142,
-   "bara": 0.4013,
-   "civata": 5.471,
-   "kablo": 33.2736,
+   "kasaKwh": 32.5434,
+   "bms": 301.2403,
+   "modul": 2.3143,
+   "bara": 0.4014,
+   "civata": 6.9125,
+   "kablo": 33.7539,
    "pabuc": 12.745,
-   "konn": 16.4661,
-   "makaron": 0.6392,
-   "ambalaj": 6.3258
+   "konn": 17.186,
+   "makaron": 0.8132,
+   "ambalaj": 6.9922
   }
  }
 }

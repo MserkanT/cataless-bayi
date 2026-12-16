@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-15",
+ "guncelleme": "2026-12-16",
  "bayiler": [
   {
    "id": "elv",
@@ -7,7 +7,7 @@
    "ad": "ELV Akü",
    "sorumlu": "",
    "not": "",
-   "guncelleme": "2026-12-15",
+   "guncelleme": "2026-12-16",
    "oran": {
     "FORKLIFT": 0.12,
     "TRANSPALET": 0.2,
@@ -32,7 +32,7 @@
    "ad": "Örnek Bayi",
    "sorumlu": "",
    "not": "Örnek kayıt: gerçek bayi bilgileriyle değiştirilecek.",
-   "guncelleme": "2026-12-15",
+   "guncelleme": "2026-12-16",
    "oran": {
     "FORKLIFT": 0.16,
     "TRANSPALET": 0.16,

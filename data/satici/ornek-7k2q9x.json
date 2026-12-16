@@ -127,8 +127,8 @@
     "kablo": 0.2766,
     "pabuc": 0.3564,
     "konn": 0.0,
-    "makaron": 1.1807,
-    "ambalaj": 0.0,
+    "makaron": 1.663,
+    "ambalaj": 0.0241,
     "hucre": {
      "LF105": 43.4095,
      "LF100LA": 51.0464,
@@ -144,16 +144,16 @@
     }
    },
    "ESS": {
-    "kasaKwh": 11.6519,
+    "kasaKwh": 11.652,
     "bms": 120.9722,
     "modul": 3.9589,
     "bara": 0.182,
-    "civata": 4.0459,
+    "civata": 5.3353,
     "kablo": 6.0568,
-    "pabuc": 14.7559,
+    "pabuc": 14.7558,
     "konn": 26.9412,
     "makaron": 0.0815,
-    "ambalaj": 14.2411,
+    "ambalaj": 17.8585,
     "hucre": {
      "LF105": 43.4095,
      "LF100LA": 51.0464,
@@ -169,15 +169,15 @@
     }
    },
    "FORKLIFT": {
-    "kasaKwh": 106.7498,
-    "bms": 873.0137,
+    "kasaKwh": 106.9209,
+    "bms": 886.1973,
     "modul": 4.9097,
     "bara": 0.6233,
-    "civata": 14.4718,
-    "kablo": 91.4199,
-    "pabuc": 31.5145,
-    "konn": 41.3162,
-    "makaron": 0.1323,
+    "civata": 16.7779,
+    "kablo": 92.0759,
+    "pabuc": 31.5144,
+    "konn": 45.1749,
+    "makaron": 0.8719,
     "ambalaj": 7.7172,
     "hucre": {
      "LF105": 43.4095,
@@ -194,16 +194,16 @@
     }
    },
    "MANLIFT": {
-    "kasaKwh": 18.0204,
-    "bms": 255.1317,
+    "kasaKwh": 18.0203,
+    "bms": 273.0181,
     "modul": 2.0356,
     "bara": 0.6889,
-    "civata": 5.799,
-    "kablo": 45.9721,
+    "civata": 7.8168,
+    "kablo": 46.8494,
     "pabuc": 12.4046,
-    "konn": 13.8307,
+    "konn": 13.8308,
     "makaron": 1.6288,
-    "ambalaj": 8.4407,
+    "ambalaj": 8.705,
     "hucre": {
      "LF105": 43.4095,
      "LF100LA": 51.0464,
@@ -222,13 +222,13 @@
     "kasaKwh": 35.8141,
     "bms": 480.7202,
     "modul": 2.6143,
-    "bara": 0.6999,
-    "civata": 5.8349,
-    "kablo": 20.9708,
+    "bara": 0.6998,
+    "civata": 8.7321,
+    "kablo": 22.257,
     "pabuc": 12.4848,
     "konn": 8.116,
     "makaron": 0.3748,
-    "ambalaj": 3.2155,
+    "ambalaj": 3.8265,
     "hucre": {
      "LF105": 43.4095,
      "LF100LA": 51.0464,
@@ -244,16 +244,16 @@
     }
    },
    "TÜMÜ": {
-    "kasaKwh": 41.4845,
-    "bms": 374.4298,
-    "modul": 2.9529,
-    "bara": 0.5121,
-    "civata": 6.981,
-    "kablo": 42.4571,
+    "kasaKwh": 41.5254,
+    "bms": 384.3826,
+    "modul": 2.953,
+    "bara": 0.5122,
+    "civata": 8.8203,
+    "kablo": 43.07,
     "pabuc": 16.2626,
-    "konn": 21.0107,
-    "makaron": 0.8156,
-    "ambalaj": 8.0717,
+    "konn": 21.9293,
+    "makaron": 1.0376,
+    "ambalaj": 8.922,
     "hucre": {
      "LF105": 43.4095,
      "LF100LA": 51.0464,
@@ -270,8 +270,8 @@
    }
   }
  },
- "guncelleme": "2026-12-15",
- "surum": "2026-12-15.1",
+ "guncelleme": "2026-12-16",
+ "surum": "2026-12-16.1",
  "urunler": [
   {
    "id": "p01",
@@ -283,7 +283,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 64,
    "model": "CL48FR420",
-   "taban": 6457.38,
+   "taban": 6557.46,
    "spek": {
     "config": "16S4P",
     "v_nom": "51,2",
@@ -311,7 +311,7 @@
    "hucre": "EVE LF304",
    "hucreAdet": 32,
    "model": "CL48FR608",
-   "taban": 7206.33,
+   "taban": 7229.79,
    "spek": {
     "config": "16S2P",
     "v_nom": "51,2",
@@ -339,7 +339,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 100,
    "model": "CL80FR420",
-   "taban": 9251.24,
+   "taban": 9251.49,
    "spek": {
     "config": "25S4P",
     "v_nom": "80",
@@ -367,7 +367,7 @@
    "hucre": "EVE LF304",
    "hucreAdet": 50,
    "model": "CL80FR608",
-   "taban": 10336.72,
+   "taban": 10336.98,
    "spek": {
     "config": "25S2P",
     "v_nom": "80",
@@ -387,7 +387,7 @@
    "hucre": "EVE LF304",
    "hucreAdet": 25,
    "model": "CL80FR304",
-   "taban": 7483.78,
+   "taban": 7484.03,
    "spek": {
     "config": "25S1P",
     "v_nom": "80",
@@ -407,7 +407,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 8,
    "model": "CL24TR105",
-   "taban": 1029.44,
+   "taban": 1034.19,
    "spek": {
     "config": "8S1P",
     "v_nom": "25,6",
@@ -434,7 +434,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 16,
    "model": "CL24TR210",
-   "taban": 1401.06,
+   "taban": 1405.91,
    "spek": {
     "config": "8S2P",
     "v_nom": "25,6",
@@ -461,7 +461,7 @@
    "hucre": "CALB 72AH",
    "hucreAdet": 8,
    "model": "CL24EM72-T15",
-   "taban": 392.95,
+   "taban": 401.36,
    "spek": {
     "config": "8S1P",
     "v_nom": "25,6",
@@ -488,7 +488,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 8,
    "model": "CL24EM105-T16",
-   "taban": 544.82,
+   "taban": 547.12,
    "spek": {
     "config": "8S1P",
     "v_nom": "25,6",
@@ -515,7 +515,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 16,
    "model": "CL24EM210-T17",
-   "taban": 960.07,
+   "taban": 968.08,
    "spek": {
     "config": "8S2P",
     "v_nom": "25,6",
@@ -542,7 +542,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 16,
    "model": "CL48EM105-T17",
-   "taban": 909.58,
+   "taban": 983.65,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -569,7 +569,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 32,
    "model": "CL48EM210-T18",
-   "taban": 1624.07,
+   "taban": 1699.14,
    "spek": {
     "config": "16S2P",
     "v_nom": "51,2",
@@ -596,7 +596,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 48,
    "model": "CL48ML315",
-   "taban": 3432.84,
+   "taban": 3433.09,
    "spek": {
     "config": "16S3P",
     "v_nom": "51,2",
@@ -616,7 +616,7 @@
    "hucre": "EVE LF105",
    "hucreAdet": 64,
    "model": "CL48ML420",
-   "taban": 4233.76,
+   "taban": 4234.01,
    "spek": {
     "config": "16S4P",
     "v_nom": "51,2",
@@ -656,7 +656,7 @@
    "hucre": "EVE LF100LA",
    "hucreAdet": 16,
    "model": "CL48ES100-HV",
-   "taban": 1116.43,
+   "taban": 1122.79,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -683,7 +683,7 @@
    "hucre": "EVE LF100LA",
    "hucreAdet": 16,
    "model": "CL48ES100-LVP",
-   "taban": 1103.49,
+   "taban": 1110.25,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -710,7 +710,7 @@
    "hucre": "EVE LF100LA",
    "hucreAdet": 16,
    "model": "CL48ES100-LVE",
-   "taban": 1071.26,
+   "taban": 1077.75,
    "spek": {
     "config": "16S1P",
     "v_nom": "51,2",
@@ -802,7 +802,7 @@
    "hucre": "21700 5Ah",
    "hucreAdet": 30,
    "model": "CL36EB15",
-   "taban": 147.97,
+   "taban": 148.48,
    "spek": {
     "config": "10S3P",
     "v_nom": "36",
@@ -822,7 +822,7 @@
    "hucre": "21700 5Ah",
    "hucreAdet": 40,
    "model": "CL36EB20",
-   "taban": 187.76,
+   "taban": 188.26,
    "spek": {
     "config": "10S4P",
     "v_nom": "36",
