@@ -217,10 +217,12 @@ dl.top .b{font-weight:800;font-size:18px;color:var(--orange)}
     <a href="#teklif"><span class="n">2</span>Özel Paket</a>
     <a href="#kayitli"><span class="n">3</span>Kayıtlı Teklifler</a>
     <a href="#kar"><span class="n">4</span>Cataless Karı</a>
+    <a href="#tds"><span class="n">5</span>TDS ve Datasheet</a>
   </nav></div></div>
 </header>
 <main class="wrap" id="app"><div class="panel"><div class="empty"><b>Fiyatlar yükleniyor.</b></div></div></main>
 <div class="toast" id="toast" hidden></div>
+<script src="assets/tds.js"></script>
 <script>
 {
 "use strict";
@@ -265,13 +267,13 @@ const cfgT=r=>r.ok?r.S+"S"+r.Pp+"P":"–";
 const adi=(c,r)=> (c.ad||"").trim() || (r.ok ? "CATALESS "+nf1.format(r.V).replace(",0","")+"V "+nf0.format(r.Ah)+"Ah "+c.kimya : "Yeni ürün");
 const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?" selected":""}>${esc(l)}</option>`;
 
-const VIEWS=["standart","teklif","kayitli","kar"];
+const VIEWS=["standart","teklif","kayitli","kar","tds"];
 const view=()=>{ const h=location.hash.slice(1); return VIEWS.includes(h)?h:"standart"; };
 function render(){
   for(const a of document.querySelectorAll("#tabs a")){ if(a.getAttribute("href")==="#"+view()) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }
   if(!S.D) return;
   const act=document.activeElement, fid=act&&act.id, sel=fid&&act.selectionStart!=null?[act.selectionStart,act.selectionEnd]:null;
-  $("#app").innerHTML = view()==="kayitli"?vListe():view()==="kar"?vKar():view()==="standart"?vStd():vTeklif();
+  $("#app").innerHTML = view()==="kayitli"?vListe():view()==="kar"?vKar():view()==="tds"?vTds():view()==="standart"?vStd():vTeklif();
   if(fid){ const el=document.getElementById(fid); if(el){ el.focus({preventScroll:true}); if(sel&&el.setSelectionRange) try{el.setSelectionRange(sel[0],sel[1]);}catch(_){} } }
 }
 function vTeklif(){
@@ -365,7 +367,7 @@ function vStd(){
           <div><dt>Konfigürasyon</dt><dd>${esc(o.cfg)}</dd></div><div><dt>Şarj / kesme gerilimi</dt><dd>${esc(o.vsarj)} / ${esc(o.vmin)}</dd></div>
           <div><dt>Kimya</dt><dd>${esc(o.kim)}</dd></div><div><dt>Hücre</dt><dd>${esc(o.hucre)}</dd></div><div><dt>Hücre sayısı</dt><dd>${esc(o.adet)}</dd></div></dl>`}
         ${ugHtml(o.sp,spekDil==="en")}${o.sp?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${spekDil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${spekDil==="en"}">EN</button></span><button type="button" class="btn sm" data-spkop="${esc(u.id)}">Kopyala</button></summary>
-          <div class="spek">${spekHtml(spekDil==="en"?o.sp.spec_en:o.sp.spec_tr)}</div></details>`:u.hazir?"":`<div class="teknik yok">Bu ürünün teknik özellik sayfası henüz hazırlanmadı.</div>`}
+          <div class="spek">${spekHtml(spekDil==="en"?o.sp.spec_en:o.sp.spec_tr)}</div></details>`:u.hazir?"":`<div class="teknik yok">Bu ürünün teknik özellik sayfası henüz hazırlanmadı.</div>`}${Tds.kutu(u)}
         <div class="merdiven">
           <div class="adim mal"><div class="l">Cataless maliyeti</div><div class="v">${usd(r.mal)}</div><div class="s">${u.kwh?usd(r.mal/u.kwh)+" / kWh":"1 adet"}</div></div>
           <div class="adim alis"><div class="l">Alış fiyatınız</div><div class="v">${usd(r.alis)}</div><div class="s">${esc(alisAc)}<br>Adana teslim, kargo hariç</div></div>
@@ -414,6 +416,7 @@ function vListe(){
   return `<h1 class="view">Kayıtlı teklifler</h1><p class="lead">Bu cihazda kaydettiğiniz teklifler. Fiyatlar her açılışta güncel fiyat listesi ve Cataless kâr oranıyla yeniden hesaplanır.</p>
   <div class="panel">${it||`<div class="empty"><b>Henüz kayıtlı teklif yok.</b><br>“Yeni Teklif” sekmesinde bir paket oluşturup “Teklifi kaydet”e basın.</div>`}</div>`;
 }
+function vTds(){ return S.STD?Tds.sayfa(S.STD.urunler,SEKTOR):`<div class="panel"><div class="empty">Standart ürün listesi yükleniyor.</div></div>`; }
 function vKar(){
   return `<h1 class="view">Cataless karı</h1><p class="lead">Cataless ile anlaştığınız kâr oranını girin. Standart ürün ve özel paket fiyatları bu orana göre hesaplanır. Oran bu cihazda saklanır.</p>
   <div class="panel" style="max-width:560px"><div class="ph"><h2>Anlaşmalı oran</h2>${S.kar==null?`<span class="chip warn">girilmedi</span>`:`<span class="chip ok">kayıtlı</span>`}</div>
@@ -472,6 +475,7 @@ app.addEventListener("click", async e=>{
   if(a==="sil-vazgec"){ S.silOnay=null; render(); return; }
   if(a==="sil-evet"){ S.list=S.list.filter(x=>x.id!==b.dataset.id); ls.set(K_LIST,S.list); if(c.id===b.dataset.id) c.id=null; S.silOnay=null; toast("Teklif silindi."); render(); return; }
 });
+Tds.kur({toast, fiyat:u=>({f:stdSatir(u).sat, adet:+S.sepet[u.id]||1})}); Tds.yukle().then(()=>{ if(S.STD) render(); });
 addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
 
 function uygula(D){ if(!D||!Array.isArray(D.hucreler)) return; S.D=D;

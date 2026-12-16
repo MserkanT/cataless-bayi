@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="assets/ortak.css">
 <script src="assets/paket.js"></script>
+<script src="assets/tds.js"></script>
 <style>
 .bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
 .bilgi>div{background:var(--surface);padding:10px 14px}
@@ -61,7 +62,7 @@ const bayi=()=>S.BAY&&S.BAY.bayiler.find(b=>b.id===bid);
 function aktif(b){ const t=taslak||{}; return {oran:{...b.oran,...(t.oran||{})}, minKar:{...(b.minKar||{}),...(t.minKar||{})}, istisna:t.istisna?{...t.istisna}:{...(b.istisna||{})}}; }
 function satir(u,a){ const ist=+a.istisna[u.id]>0?+a.istisna[u.id]:null; const anl=ist??u.b*(1+(+a.oran[u.grup]||0)); return {mal:u.b, ist, anl, taban:anl*(1+(+a.minKar[u.grup]||0))}; }
 function urunHucre(u){ const sp=S.SPEK[u.id]||{};
-  const ic=`<b>${esc(u.ad)}</b><div class="note">${esc(kodu(u))} · ${esc(bilgi(u))}</div>${sp.olcu?`<div class="ath-olcu">${esc(sp.olcu)} <span>(${esc(sp.olcu_eks||"")})</span></div>`:""}${sp.agirlik_kg?`<span class="ath-kg">${new Intl.NumberFormat("tr-TR").format(sp.agirlik_kg)} kg</span>`:""}`;
+  const ic=`<b>${esc(u.ad)}</b><div class="note">${esc(kodu(u))} · ${esc(bilgi(u))}</div>${sp.olcu?`<div class="ath-olcu">${esc(sp.olcu)} <span>(${esc(sp.olcu_eks||"")})</span></div>`:""}${sp.agirlik_kg?`<span class="ath-kg">${new Intl.NumberFormat("tr-TR").format(sp.agirlik_kg)} kg</span>`:""}${Tds.kisa(u)}`;
   return sp.gorsel?`<div class="ath"><a href="${esc(sp.gorsel)}" target="_blank" rel="noopener" title="3D görünüşü büyüt"><img src="${esc(sp.gorsel)}" alt="${esc(u.ad)} 3D görünüş" loading="lazy"></a><div>${ic}</div></div>`:ic; }
 const kodu=u=>(S.SPEK[u.id]&&S.SPEK[u.id].code)||u.model;
 const saticiLink=b=>new URL("satici.html?k="+encodeURIComponent(b.kod),location.href).href;
@@ -74,8 +75,9 @@ function render(){
     ${bid?`<div class="banner warn">“${esc(bid)}” adında bir bayi kaydı bulunamadı.</div>`:""}
     <div class="bayiler">${S.BAY.bayiler.map(x=>`<a class="bkart" href="?b=${encodeURIComponent(x.id)}"><b>${esc(x.ad)}</b><span class="note">${x.sorumlu?"Sorumlu: "+esc(x.sorumlu)+" · ":""}Güncelleme ${trDate(x.guncelleme)}</span></a>`).join("")}</div>`; return; }
   document.title="CATALESS · "+b.ad+" anlaşma listesi";
-  const paketGor=(location.hash==="#konfigurator"||location.hash==="#paket");
-  $("#tabs").innerHTML=`<a href="#liste"${paketGor?"":' aria-current="page"'}><span class="n">1</span>Anlaşma listesi</a><a href="#konfigurator"${paketGor?' aria-current="page"':""}><span class="n">2</span>Konfigüratör</a>`;
+  const paketGor=(location.hash==="#konfigurator"||location.hash==="#paket"), tdsGor=location.hash==="#tds";
+  $("#tabs").innerHTML=`<a href="#liste"${paketGor||tdsGor?"":' aria-current="page"'}><span class="n">1</span>Anlaşma listesi</a><a href="#konfigurator"${paketGor?' aria-current="page"':""}><span class="n">2</span>Konfigüratör</a><a href="#tds"${tdsGor?' aria-current="page"':""}><span class="n">3</span>TDS ve Datasheet</a>`;
+  if(tdsGor){ $("#app").innerHTML=Tds.sayfa(S.STD.urunler,SEKTOR); return; }
   const a=aktif(b), D=S.duzen;
   if(paketGor){ $("#app").innerHTML=`<h1 class="view">Konfigüratör</h1><p class="lead">${esc(b.ad)} için batarya konfigüratörü. Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; Cataless maliyeti, ${esc(b.ad)} alış fiyatı ve müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
     if(!S.FIY){ $("#paketAlan").innerHTML=`<div class="panel"><div class="empty">Paket fiyatları yüklenemedi.</div></div>`; return; }
@@ -131,7 +133,8 @@ app.addEventListener("click",async e=>{ const btn=e.target.closest("[data-act]")
     for(const g of SIRA){ const U=S.STD.urunler.filter(u=>u.grup===g); if(!U.length) continue; L.push("",SEKTOR[g]+" (oran "+pc(+ak.oran[g]||0)+")");
       for(const u of U){ const r=satir(u,ak); L.push("• "+u.ad+" ("+kodu(u)+"): "+usd(r.anl)); } }
     kopya(L.join("\n"),"Anlaşma listesi kopyalandı."); } });
-async function yukle(){ try{ const g=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
+Tds.kur({toast});
+async function yukle(){ try{ await Tds.yukle(); const g=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
     const [a,b,c,f]=await Promise.all([g("data/standart.json"),g("data/bayiler.json"),g("data/spek.json").catch(()=>({})),g("data/fiyatlar.json").catch(()=>null)]);
     S.STD=a; S.BAY=b; S.SPEK=c; S.FIY=f; setSync("ok","Liste güncel · "+trDate(b.guncelleme)); render(); }
   catch(_){ setSync("err","Liste yüklenemedi"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Liste yüklenemedi.</b><br>İnternet bağlantısını kontrol edip sayfayı yenileyin.</div></div>`; } }
