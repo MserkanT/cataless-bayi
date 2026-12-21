@@ -27,6 +27,23 @@ R('ekGider:mal*rsum, maliyet,', 'ekGider:mal*eko, maliyet,')
 R('topEk:mal*rsum*adet,', 'topEk:mal*eko*adet,')
 R("toplam ${pct(c.rsum)}</span>", "toplam ${pct(c.rsum)} · hazır ürünlerde (şarj aleti, ESS aksesuarı) uygulanmaz</span>")
 R('batarya üretilecektir', 'ürün üretilecek / temin edilecektir')
+# Talep formu ve yönetim raporu: .html yerine A4'e göre çizilen PDF (assets/planlama-pdf.js)
+R('</title><meta name="robots" content="noindex">', '</title><meta name="robots" content="noindex"><script src="assets/planlama-pdf.js?v=1"></script>')
+R('<button class="btn" data-act="indir-talep-html">Formu indir (.html)</button>', '<button class="btn primary" data-act="pdf-talep">Formu PDF indir</button><button class="btn" data-act="yazdir-talep">Yazdır</button>')
+R("İndirilen .html dosyasını tarayıcıda açıp yazdırabilir veya PDF olarak kaydedebilirsiniz. .csv dosyası Excel'de açılır.", "PDF A4 kâğıda göre hazırlanır; sayfa sayısı kendiliğinden en aza iner. .csv dosyası Excel'de açılır.")
+R('<button class="btn" data-act="indir-rapor-html">Raporu indir (.html)</button>', '<button class="btn primary" data-act="pdf-rapor">Raporu PDF indir</button><button class="btn" data-act="yazdir-rapor">Yazdır</button>')
+R('data-id="${t._id}">Formu indir</button>', 'data-id="${t._id}">Formu PDF indir</button>')
+R('data-id="${t._id}">Raporu indir</button>', 'data-id="${t._id}">Raporu PDF indir</button>')
+R('async function download(name, data){', """async function pdfVer(is, tur, s){
+  try { if (!window.PlanlamaPdf) throw new Error("PDF kodu yüklenmedi"); toast("PDF hazırlanıyor…"); await PlanlamaPdf[is](tur, s, LOGO, RATE_KEYS); toast(is==="indir"?"İndirildi: "+PlanlamaPdf.ad(tur,s):"Yazdırma sayfası açıldı."); }
+  catch(e){ console.error(e); toast("PDF hazırlanamadı. Bağlantıyı kontrol edip sayfayı yenileyin."); }
+}
+async function download(name, data){""")
+R('else if (a==="indir-talep-html"){ const s=snapshot(c); download(`${s.no} Satinalma Talep Formu.html`, standalone(s.no+" Satın Alma Talep Formu", docTalep(s))); }',
+  'else if (/^(pdf|yazdir)-(talep|rapor)$/.test(a)){ const [is,tur]=a.split("-"); if (c) pdfVer(is==="pdf"?"indir":"yazdir", tur, snapshot(c)); }')
+R('  else if (a==="indir-rapor-html"){ const s=snapshot(c); download(`${s.no} Yonetim Raporu.html`, standalone(s.no+" Yönetim Raporu", docRapor(s))); }\n', '')
+R('download(`${t.no} Satinalma Talep Formu.html`, standalone(t.no+" Satın Alma Talep Formu", docTalep(t)));', 'pdfVer("indir","talep",t);')
+R('download(`${t.no} Yonetim Raporu.html`, standalone(t.no+" Yönetim Raporu", docRapor(t)));', 'pdfVer("indir","rapor",t);')
 # SUPA_URL + SUPA_KEY (anon/publishable) verilirse kayıtlar tarayıcı yerine ortak Supabase veritabanında tutulur.
 SUPA_URL, SUPA_KEY = os.environ.get("SUPA_URL"), os.environ.get("SUPA_KEY")
 if SUPA_URL and SUPA_KEY:
