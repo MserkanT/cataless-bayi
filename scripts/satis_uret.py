@@ -2,7 +2,7 @@
 İç sürüm (Cataless satış ekibi): SIFRE='…' python3 scripts/satis_uret.py <katalog.json> <kod>
   taban = GERÇEK maliyet: malzeme × 1,20 (işçilik ve giderler), gizli kâr yok; hazır ürünler (şarj aleti, ESS parçası) yalnız alış fiyatı.
 Bayi sürümü: SIFRE='…' python3 scripts/satis_uret.py <katalog.json> <kod> <bayi.json>
-  bayi.json: {"ad": "…", "oran": {"FORKLIFT": …}} — taban = gerçek maliyet × (1 + sektör oranı). Bayinin dosyasına yalnız taban yazılır;
+  bayi.json: {"ad": "…", "oran": {"FORKLIFT": …}, "istisna": {"<ürün id>": sabit alış fiyatı}} — taban = gerçek maliyet × (1 + sektör oranı). Bayinin dosyasına yalnız taban yazılır;
   gerçek maliyet ve oran YAZILMAZ. bayi.json bu (açık) repoya KONMAZ: cataless-uretim-recete/bayiler/.
 Açık veri repoya YAZILMAZ (openssl aes-256-cbc, pbkdf2)."""
 import json, os, sys, subprocess, base64
@@ -22,6 +22,7 @@ for u in S["urunler"]:
     p = RC[u["id"]]; eksik = [M[m]["ad"] for m in p["recete"] if M[m]["fiyat"] is None]
     assert not eksik, f'{u["ad"]}: fiyatsız malzeme {eksik}'
     mal = sum(M[m]["fiyat"] * q for m, q in p["recete"].items()); taban = round(mal * (1 if p.get("hazir") else GIDER) * k_(u["grup"]), 2)
+    if BAYI and u["id"] in BAYI.get("istisna", {}): taban = BAYI["istisna"][u["id"]]  # elle verilen bayi alış fiyatı
     sp = P.get(u["id"], {})
     urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} | {k: u[k] for k in ("A", "ad_en", "hazir") if k in u} | {"model": sp.get("code") or u.get("model"), "taban": taban,
         "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "agirlik_kg") if k in sp}})
