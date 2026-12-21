@@ -44,6 +44,9 @@ R('else if (a==="indir-talep-html"){ const s=snapshot(c); download(`${s.no} Sati
 R('  else if (a==="indir-rapor-html"){ const s=snapshot(c); download(`${s.no} Yonetim Raporu.html`, standalone(s.no+" Yönetim Raporu", docRapor(s))); }\n', '')
 R('download(`${t.no} Satinalma Talep Formu.html`, standalone(t.no+" Satın Alma Talep Formu", docTalep(t)));', 'pdfVer("indir","talep",t);')
 R('download(`${t.no} Yonetim Raporu.html`, standalone(t.no+" Yönetim Raporu", docRapor(t)));', 'pdfVer("indir","rapor",t);')
+# Yazarken sayfa yenilenince alandaki ham metin korunsun ("12," -> "12" olup 125'e dönüşmesin)
+R('const act=document.activeElement, fid=act&&act.id,', 'const act=document.activeElement, ham=act&&act.tagName==="INPUT"?act.value:null, fid=act&&act.id,')
+R('if (el) { el.focus({preventScroll:true});', 'if (el) { if (ham!=null&&el.inputMode==="decimal") el.value=ham; el.focus({preventScroll:true});')
 # SUPA_URL + SUPA_KEY (anon/publishable) verilirse kayıtlar tarayıcı yerine ortak Supabase veritabanında tutulur.
 SUPA_URL, SUPA_KEY = os.environ.get("SUPA_URL"), os.environ.get("SUPA_KEY")
 if SUPA_URL and SUPA_KEY:

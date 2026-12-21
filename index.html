@@ -272,9 +272,9 @@ const view=()=>{ const h=location.hash.slice(1); return VIEWS.includes(h)?h:"sta
 function render(){
   for(const a of document.querySelectorAll("#tabs a")){ if(a.getAttribute("href")==="#"+view()) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }
   if(!S.D) return;
-  const act=document.activeElement, fid=act&&act.id, sel=fid&&act.selectionStart!=null?[act.selectionStart,act.selectionEnd]:null;
+  const act=document.activeElement, ham=act&&act.tagName==="INPUT"?act.value:null, fid=act&&act.id, sel=fid&&act.selectionStart!=null?[act.selectionStart,act.selectionEnd]:null;
   $("#app").innerHTML = view()==="kayitli"?vListe():view()==="kar"?vKar():view()==="tds"?vTds():view()==="standart"?vStd():vTeklif();
-  if(fid){ const el=document.getElementById(fid); if(el){ el.focus({preventScroll:true}); if(sel&&el.setSelectionRange) try{el.setSelectionRange(sel[0],sel[1]);}catch(_){} } }
+  if(fid){ const el=document.getElementById(fid); if(el){ if(ham!=null&&el.inputMode==="decimal") el.value=ham; el.focus({preventScroll:true}); if(sel&&el.setSelectionRange) try{el.setSelectionRange(sel[0],sel[1]);}catch(_){} } }
 }
 function vTeklif(){
   const c=S.cfg, r=hesap(c), D=S.D, bol=+D.sistemBolen[c.kimya]||3;

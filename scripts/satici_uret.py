@@ -31,4 +31,4 @@ for b in B["bayiler"]:
     json.dump(out, open(f"{R}/satici/{b['kod']}.json", "w"), ensure_ascii=False, indent=1); gecerli.add(b["kod"] + ".json")
     print(f"{b['ad']}: satici.html?k={b['kod']}  ({len(urunler)} ürün)")
 for f in glob.glob(f"{R}/satici/*.json"):
-    if os.path.basename(f) not in gecerli: os.remove(f); print("silindi:", f)
+    if os.path.basename(f) not in gecerli and not json.load(open(f)).get("sifreli"):  # şifreli iç sürüm: satis_uret.py os.remove(f); print("silindi:", f)

@@ -29,7 +29,7 @@ window.Paket=function(el,O){
     let t=n*(+f.hucre[cell.kod]||0)+kwh*(+f.kasaKwh||0)+(+f.bms||0); for(const [k,b] of HW) t+=(+f[k]||0)*q[b];
     return {cell,S,P,n,V,Vmax:S*cell.max,Vmin:S*cell.min,Ah,kwh,fiyat:t};
   }
-  function render(){
+  function render(ham){
     const r=hesap(), act=document.activeElement, fid=act&&act.id, ss=act&&act.selectionStart;
     if(!r){ el.innerHTML=`<div class="panel"><div class="empty">Hücre fiyatları yüklenemedi.</div></div>`; return; }
     const B=O.basamaklar(r.fiyat,c.uyg), kar=c.kar==null?0:+c.kar, sat=B.alis*(1+kar/100), kdv=+c.kdv||0, kdvli=sat*(1+kdv/100), adet=Math.max(1,Math.round(+c.adet||1)), kur=+c.kur||0;
@@ -64,17 +64,17 @@ window.Paket=function(el,O){
       <div class="girdi"><label>Birim satış (KDV hariç)<span class="tut">${usd(sat)}</span></label><label>${nf0.format(adet)} adet (KDV hariç)<span class="tut">${usd(sat*adet)}</span></label><label>${nf0.format(adet)} adet (KDV dahil)<span class="tut">${usd(kdvli*adet)}</span></label></div></div>
     <p class="note" style="margin-top:12px">Konfigüratör fiyatı, seçilen hücre ve kullanım alanındaki ortalama kasa, BMS ve montaj malzemesi maliyetlerinden hesaplanan tahmini fiyattır; kesin fiyat için Cataless'ten teyit alın. Tutarlar USD, Adana fabrika teslim, kargo hariç.</p>`;
     const sel=el.querySelector('[data-c="hucre"]'); if(sel) sel.value=c.hucre;
-    if(fid){ const e=document.getElementById(fid); if(e){ e.focus({preventScroll:true}); try{ e.setSelectionRange(ss,ss); }catch(_){} } }
+    if(fid){ const e=document.getElementById(fid); if(e){ if(ham!=null) e.value=ham; e.focus({preventScroll:true}); try{ e.setSelectionRange(ss,ss); }catch(_){} } }
     el._son={r,B,sat,kdvli,adet,kur,kdv,ad};
   }
   function alan(t){ const k=t.dataset.c; if(!k) return false; let v=t.value;
     if(!["hucre","uyg","musteri"].includes(k)){ v=num(v); if((k==="seriElle"||k==="kur")&&!(v>0)) v=null; }
     c[k]=v; if(k==="hucre"){ const h=D.hucreler.find(x=>x.kod===v); if(h) c.kimya=h.kimya; } ls.set(c); return true; }
-  el.addEventListener("input",e=>{ if(e.target.tagName!=="SELECT"&&alan(e.target)) render(); });
+  el.addEventListener("input",e=>{ if(e.target.tagName!=="SELECT"&&alan(e.target)) render(e.target.value); });
   el.addEventListener("change",e=>{ if(e.target.tagName==="SELECT"&&alan(e.target)) render(); });
   el.addEventListener("click",async e=>{
     const kb=e.target.closest("[data-kimya]"); if(kb){ const k=kb.dataset.kimya; if(c.kimya!==k){ c.kimya=k; const h=D.hucreler.find(x=>x.kimya===k); c.hucre=h?h.kod:c.hucre; c.hedefV=k==="NMC"?36:48; if(k==="NMC"&&h&&h.tip==="Silindirik") c.uyg="E-BIKE"; if(k==="LFP"&&c.uyg==="E-BIKE") c.uyg="MANLIFT"; ls.set(c); render(); } return; }
-    if(e.target.closest('[data-pk="paylas"]')){ const s=el._son; if(!s) return;
+    if(e.target.closest('[data-pk="paylas"]')){ const s=el._son; if(!s) return; if(O.karZorunlu&&c.kar==null){ O.toast&&O.toast("Önce kâr oranını girin; yoksa müşteriye maliyet gider."); return; }
       const t=[s.ad+(c.musteri?" — "+c.musteri:""),"Konfigürasyon: "+s.r.S+"S"+s.r.P+"P · "+s.r.cell.ad+" × "+nf0.format(s.r.n),"Nominal "+nf1.format(s.r.V)+" V · "+nfq.format(s.r.Ah)+" Ah · "+nf2.format(s.r.kwh)+" kWh",
         "Birim fiyat: "+usd(s.sat)+" + %"+nf0.format(s.kdv)+" KDV"+(s.adet>1?" · "+nf0.format(s.adet)+" adet: "+usd(s.sat*s.adet):""),"Adana teslim, kargo hariç",s.kur?"TL karşılığı (KDV hariç): "+tl(s.sat*s.adet*s.kur):""].filter(Boolean).join("\n");
       let ok=false; try{ if(navigator.share){ await navigator.share({title:"CATALESS teklif",text:t}); ok=true; } }catch(err){ if(err&&err.name==="AbortError") ok=true; }
