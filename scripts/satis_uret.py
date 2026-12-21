@@ -2,7 +2,7 @@
 Kullanım: SIFRE='<satış ekibi şifresi>' python3 scripts/satis_uret.py <katalog.json> <kod>
 - taban = GERÇEK maliyet: malzeme × 1,20 (işçilik ve giderler); içinde gizli kâr (×1,05) YOKTUR.
 - Hazır ürünler (şarj aleti, ESS parçası): yalnız alış fiyatı; gider ve kâr eklenmez.
-- Şifre Üretim Planlama şifresinden FARKLI olmalı. Açık veri repoya YAZILMAZ (openssl aes-256-cbc, pbkdf2)."""
+- Açık veri repoya YAZILMAZ (openssl aes-256-cbc, pbkdf2)."""
 import json, os, sys, subprocess, base64
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"); ITER, GIDER, GIZLI = 300000, 1.20, 1.05
 sifre = os.environ.get("SIFRE") or sys.exit("SIFRE ortam değişkeni gerekli")
