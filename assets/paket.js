@@ -74,7 +74,7 @@ window.Paket=function(el,O){
   el.addEventListener("change",e=>{ if(e.target.tagName==="SELECT"&&alan(e.target)) render(); });
   el.addEventListener("click",async e=>{
     const kb=e.target.closest("[data-kimya]"); if(kb){ const k=kb.dataset.kimya; if(c.kimya!==k){ c.kimya=k; const h=D.hucreler.find(x=>x.kimya===k); c.hucre=h?h.kod:c.hucre; c.hedefV=k==="NMC"?36:48; if(k==="NMC"&&h&&h.tip==="Silindirik") c.uyg="E-BIKE"; if(k==="LFP"&&c.uyg==="E-BIKE") c.uyg="MANLIFT"; ls.set(c); render(); } return; }
-    if(e.target.closest('[data-pk="paylas"]')){ const s=el._son; if(!s) return; if(O.karZorunlu&&c.kar==null){ O.toast&&O.toast("Önce kâr oranını girin; yoksa müşteriye maliyet gider."); return; }
+    if(e.target.closest('[data-pk="paylas"]')){ const s=el._son; if(!s) return; if(O.karZorunlu&&c.kar==null){ O.toast&&O.toast("Önce kâr oranını girin; yoksa müşteriye kârsız fiyat gider."); return; }
       const t=[s.ad+(c.musteri?" — "+c.musteri:""),"Konfigürasyon: "+s.r.S+"S"+s.r.P+"P · "+s.r.cell.ad+" × "+nf0.format(s.r.n),"Nominal "+nf1.format(s.r.V)+" V · "+nfq.format(s.r.Ah)+" Ah · "+nf2.format(s.r.kwh)+" kWh",
         "Birim fiyat: "+usd(s.sat)+" + %"+nf0.format(s.kdv)+" KDV"+(s.adet>1?" · "+nf0.format(s.adet)+" adet: "+usd(s.sat*s.adet):""),"Adana teslim, kargo hariç",s.kur?"TL karşılığı (KDV hariç): "+tl(s.sat*s.adet*s.kur):""].filter(Boolean).join("\n");
       let ok=false; try{ if(navigator.share){ await navigator.share({title:"CATALESS teklif",text:t}); ok=true; } }catch(err){ if(err&&err.name==="AbortError") ok=true; }

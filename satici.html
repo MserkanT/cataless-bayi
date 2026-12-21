@@ -57,11 +57,12 @@ function ugHtml(sp,en){ if(!sp||!sp.gorsel) return "";
 function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>{ const L=b.split("\n"), h=L.shift(), it=[];
     for(const l of L){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
     return `<div class="sb"><h4>${esc(h)}</h4><ul>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<li${/^(Ağırlık|Weight)$/.test(i.slice(0,k).trim())?' class="vurgu"':""}><span>${esc(i.slice(0,k))}</span><b>${esc(i.slice(k+1).trim())}</b></li>`:`<li class="tam">${esc(i)}</li>`; }).join("")}</ul></div>`; }).join(""); }
-// ŞİFRELİ iç sürüm (Cataless satış ekibi): D.mod==="ic" → taban = gerçek maliyet; kâr girilmeden müşteriye fiyat verilmez
-const ic=()=>!!(S.D&&S.D.mod==="ic");
+// ŞİFRELİ sürümler: D.mod "ic" (Cataless satış ekibi, taban = gerçek maliyet) ve "bayi" (taban = bayinin alış fiyatı).
+// ic(): ikisinde de toplu fiyatlandırma ve teklif tablosu var, kâr girilmeden müşteriye fiyat verilmez. gm(): yalnız iç sürüm.
+const ic=()=>!!(S.D&&(S.D.mod==="ic"||S.D.mod==="bayi")), gm=()=>!!(S.D&&S.D.mod==="ic");
 const karVar=u=>S.rKar[u.id]!=null||S.kar!=null;
-const M=()=>ic()?{alis:"Gerçek maliyet",alisS:"KDV hariç · işçilik ve giderler dahil, kâr yok",top:"Maliyet toplamı",lead:"Seçilen maliyetin üzerine kârınızı ekleyin ya da satış fiyatını doğrudan yazın."}
-  :{alis:"Alış fiyatınız",alisS:"KDV hariç · Adana teslim, kargo hariç",top:"Alış toplamınız",lead:"Alış fiyatınızın üzerine kârınızı ekleyin."};
+const M=()=>gm()?{alis:"Gerçek maliyet",alisS:"KDV hariç · işçilik ve giderler dahil, kâr yok",top:"Maliyet toplamı",lead:"Seçilen maliyetin üzerine kârınızı ekleyin ya da satış fiyatını doğrudan yazın."}
+  :{alis:"Alış fiyatınız",alisS:"KDV hariç · Adana teslim, kargo hariç",top:"Alış toplamınız",lead:"Alış fiyatınızın üzerine kârınızı ekleyin"+(ic()?" ya da satış fiyatını doğrudan yazın.":".")};
 const satYaz=(u,r)=>ic()&&!karVar(u)?"kâr girin":usd(r.sat);
 const rkYaz=id=>S.rKar[id]==null?"":fin((+S.rKar[id]).toFixed(ic()?2:6));
 function hesap(u){ const rk=S.rKar[u.id]!=null?+S.rKar[u.id]:(S.kar==null?0:+S.kar); let sat=u.taban*(1+rk/100); if(ic()) sat=Math.round(sat*100)/100; return {alis:u.taban, rk, sat, kar:sat-u.taban, kdvli:sat*(1+(+S.kdv||0)/100)}; }
@@ -71,7 +72,7 @@ function render(){
   $("#tabs").innerHTML=`<a href="#urunler"${paketGor||tdsGor||topluGor?"":' aria-current="page"'}><span class="n">1</span>Standart ürünler</a>${ek?`<a href="#fiyatlandir"${topluGor?' aria-current="page"':""}><span class="n">2</span>Toplu fiyatlandırma</a>`:""}${D.paket?`<a href="#konfigurator"${paketGor?' aria-current="page"':""}><span class="n">${2+ek}</span>Konfigüratör</a>`:""}<a href="#tds"${tdsGor?' aria-current="page"':""}><span class="n">${(D.paket?3:2)+ek}</span>TDS ve Datasheet</a>${ek?`<a href="#" data-cikis>Çıkış</a>`:""}`;
   if(topluGor){ topluSayfa(); return; }
   if(tdsGor){ $("#app").innerHTML=Tds.sayfa(D.urunler,SEKTOR); return; }
-  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Konfigüratör</h1><p class="lead">Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; ${ic()?"gerçek maliyet":"alış fiyatınız"} ve kârınızla müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
+  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Konfigüratör</h1><p class="lead">Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; ${gm()?"gerçek maliyet":"alış fiyatınız"} ve kârınızla müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
     Paket($("#paketAlan"),{veri:D.paket, anahtar:"satici-"+kod, toast, karZorunlu:ic(),
       basamaklar:f=>({alis:f, adimlar:[{l:m.alis,v:f,s:m.alisS,cls:"alis"}]})}); return; }
   const gruplar=[]; for(const u of D.urunler){ let g=gruplar.find(x=>x.k===u.grup); if(!g){ g={k:u.grup,u:[]}; gruplar.push(g); } g.u.push(u); }
@@ -103,7 +104,7 @@ function render(){
   const ozet=n?`<div class="panel ozet"><div class="ph"><h2>Teklif özeti</h2><div class="btns" style="margin-left:auto"><button class="btn primary" data-act="teklif-kopyala">Teklif metnini kopyala</button>${ic()?`<button class="btn primary" data-act="tablo-kopyala">Teklif tablosunu kopyala</button>`:""}<button class="btn" data-act="teklif">Paylaş</button><button class="btn" data-act="temizle">Seçimi temizle</button></div></div>
     <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">Adet</th><th class="num">Satış (birim)</th><th class="num">Tutar</th></tr></thead><tbody>
     ${sec.map(([u,a,r])=>`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(SEKTOR[u.grup]||u.grup)} · ${esc(bilgi(u))}</div></td><td class="num">${nf0.format(a)}</td><td class="num">${satYaz(u,r)}</td><td class="num"><b>${ic()&&!karVar(u)?"–":usd(r.sat*a)}</b></td></tr>`).join("")}</tbody></table></div>
-    ${ic()&&sec.some(([u])=>!karVar(u))?`<div class="banner warn" style="margin:12px 16px 0">Kâr girilmemiş ürün var; toplamda maliyetiyle sayılıyor. Kopyalamadan önce kâr ya da satış fiyatı yazın.</div>`:""}<div class="pb"><dl class="top"><dt>${m.top}</dt><dd>${usd(tA)}</dd><dt>Kârınız</dt><dd>${usd(tS-tA)}</dd><dt>Satış toplamı (KDV hariç)</dt><dd><b>${usd(tS)}</b></dd><dt>KDV %${nf0.format(kdv)}</dt><dd>${usd(tS*kdv/100)}</dd>
+    ${ic()&&sec.some(([u])=>!karVar(u))?`<div class="banner warn" style="margin:12px 16px 0">Kâr girilmemiş ürün var; toplamda ${gm()?"maliyetiyle":"alış fiyatıyla"} sayılıyor. Kopyalamadan önce kâr ya da satış fiyatı yazın.</div>`:""}<div class="pb"><dl class="top"><dt>${m.top}</dt><dd>${usd(tA)}</dd><dt>Kârınız</dt><dd>${usd(tS-tA)}</dd><dt>Satış toplamı (KDV hariç)</dt><dd><b>${usd(tS)}</b></dd><dt>KDV %${nf0.format(kdv)}</dt><dd>${usd(tS*kdv/100)}</dd>
       <dt><b>Müşteriye toplam (KDV dahil)</b></dt><dd class="b">${usd(tS*(1+kdv/100))}</dd>${kur?`<dt>TL karşılığı (KDV dahil)</dt><dd>${tl(tS*(1+kdv/100)*kur)}</dd>`:""}
       <dt class="note" style="grid-column:1/-1">${nf0.format(n)} adet · ${nf2.format(tK)} kWh · Adana teslim, kargo hariç</dt></dl></div></div>`:"";
   $("#app").innerHTML=`<h1 class="view">Ürünler ve fiyatlar</h1>
@@ -121,13 +122,13 @@ function topluSayfa(){ let g=null; const bos=S.D.urunler.filter(u=>!karVar(u)).l
   <div class="panel"><div class="ph"><h2>Fiyatlarım</h2><div class="btns" style="margin-left:auto"><button class="btn" data-act="kar-sil">Ürün fiyatlarını sıfırla</button><button class="btn primary" data-act="liste">Fiyat listesini paylaş</button></div></div>
   <div class="pb ayarlar"><label for="g-kar">Genel kâr (%)<input class="inp" id="g-kar" data-g="kar" inputmode="decimal" placeholder="ör. 25" value="${fin(S.kar)}"></label></div>
   ${bos?`<div class="banner warn" style="margin:0 16px 12px">${bos} ürünün fiyatı yok. Genel kâr yazın ya da ürüne özel fiyat girin.</div>`:""}
-  <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">Gerçek maliyet</th><th>Kâr %</th><th>Satış fiyatı ($)</th><th class="num">Kâr ($)</th><th class="num">KDV dahil</th></tr></thead><tbody>
+  <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">${M().alis}</th><th>Kâr %</th><th>Satış fiyatı ($)</th><th class="num">Kâr ($)</th><th class="num">KDV dahil</th></tr></thead><tbody>
   ${S.D.urunler.map(u=>{ const r=hesap(u), v=karVar(u), b=u.grup!==g?`<tr class="grp"><td colspan="6">${esc(SEKTOR[u.grup]||u.grup)}</td></tr>`:""; g=u.grup;
     return b+`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(u.hazir?bilgi(u):u.model+" · "+bilgi(u))}</div></td><td class="num">${usd(r.alis)}</td>
       <td><input class="inp" style="width:84px" id="rk-${esc(u.id)}" data-rkar="${esc(u.id)}" aria-label="${esc(u.ad)} kâr yüzdesi" inputmode="decimal" placeholder="${S.kar==null?"":esc(fin(S.kar))}" value="${rkYaz(u.id)}"></td>
       <td><input class="inp" style="width:112px" id="sf-${esc(u.id)}" data-sfiyat="${esc(u.id)}" aria-label="${esc(u.ad)} satış fiyatı" inputmode="decimal" value="${v?fin(r.sat.toFixed(2)):""}"></td>
       <td class="num"${r.kar<0?' style="color:var(--bad)"':""}>${v?usd(r.kar):"–"}</td><td class="num">${v?usd(r.kdvli):"–"}</td></tr>`; }).join("")}</tbody></table></div></div>
-  <p class="note" style="margin-top:12px">Kâr oranı maliyetin üzerine eklenir (maliyet 100 $, kâr %25 → satış 125 $). Fiyatlarınız yalnızca bu cihazda saklanır.</p>`; }
+  <p class="note" style="margin-top:12px">Kâr oranı ${gm()?"maliyetin":"alış fiyatınızın"} üzerine eklenir (${gm()?"maliyet":"alış"} 100 $, kâr %25 → satış 125 $). Fiyatlarınız yalnızca bu cihazda saklanır.</p>`; }
 // Word / Excel / e-postaya yapıştırılan teklif tablosu; maliyet ve kâr içermez
 function teklifTablosu(liste){ const en=S.dil==="en", kdv=+S.kdv||0, n2=en?nf2en:nf2, H=en?["Product","Model","Specification","Qty","Unit price (USD)","Total (USD)"]:["Ürün","Model","Özellik","Adet","Birim fiyat (USD)","Toplam (USD)"]; let top=0;
   const R=liste.map(([u,n])=>{ const r=hesap(u), f=Math.round(r.sat*100)/100; top+=f*n; return [urunAdi(u,en),u.hazir?"":u.model,u.hazir?[u.V,u.A].filter(Boolean).join(" · "):[u.V,u.Ah,n2.format(u.kwh)+" kWh"].filter(Boolean).join(" · "),nf0.format(n),n2.format(f),n2.format(f*n)]; });
@@ -191,8 +192,8 @@ const SK="satis-sifre-"+kod; let KILIT=null;
 async function coz(v,pw){ const raw=Uint8Array.from(atob(v.veri),c=>c.charCodeAt(0)), km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
   const b=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:raw.slice(8,16),iterations:v.iter,hash:"SHA-256"},km,384)), k=await crypto.subtle.importKey("raw",b.slice(0,32),"AES-CBC",false,["decrypt"]);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-CBC",iv:b.slice(32)},k,raw.slice(16)))); }
-function kilitEkrani(hata){ S.D=null; $("#tabs").innerHTML=""; $("#altBaslik").textContent="Satış ekibi"; setSync("","Şifre ile korunuyor");
-  $("#app").innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><div class="ph"><h2>Cataless satış · şifre</h2></div><form id="kilit" class="pb" style="display:flex;flex-direction:column;gap:12px">
+function kilitEkrani(hata){ S.D=null; $("#tabs").innerHTML=""; $("#altBaslik").textContent="Fiyat Listesi"; setSync("","Şifre ile korunuyor");
+  $("#app").innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><div class="ph"><h2>Fiyat listesi · şifre</h2></div><form id="kilit" class="pb" style="display:flex;flex-direction:column;gap:12px">
     <label style="display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px">Şifre<input class="inp" id="sifre" type="password" autocomplete="current-password" style="font-size:16px;padding:8px 10px;width:100%"></label>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="hatirla" checked> Bu cihazda hatırla</label>
     ${hata?'<div class="banner bad" style="margin:0">Şifre yanlış.</div>':""}<button class="btn primary" type="submit">Aç</button></form></div>`; }

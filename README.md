@@ -7,6 +7,7 @@ Yayın: https://mserkant.github.io/cataless-bayi/
 | `anlasma.html?b=<bayi id>` | Cataless + bayi sorumlusu | Cataless maliyeti, sektör oranları, özel fiyatlar, anlaşılan fiyat, satıcıya taban fiyat |
 | `satici.html?k=<satıcı kodu>` | Bayinin satış elemanları | Yalnız taban fiyat (alış) + kendi kârı; maliyet ve anlaşılan fiyat yok |
 | `satici.html?k=cataless-satis-…` | Cataless satış ekibi | **Şifreli.** Gerçek maliyet (gizli kâr yok), toplu fiyatlandırma, teklif metni ve tablosu; `SIFRE=… python3 scripts/satis_uret.py <katalog.json> <kod>` üretir |
+| `satici.html?k=<bayi>-…` (şifreli) | Şifreli bayi | Yalnız alış fiyatı; toplu fiyatlandırma, teklif metni ve tablosu. `satis_uret.py <katalog> <kod> <bayi.json>`; oranlar özel depoda |
 | `index.html` | Eski bayi konfigüratörü | Standart ürünler, özel paket |
 
 ## Veri
