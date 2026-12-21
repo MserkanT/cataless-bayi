@@ -8,18 +8,19 @@ Yayın: https://mserkant.github.io/cataless-bayi/
 | `satici.html?k=<satıcı kodu>` | Bayinin satış elemanları | Yalnız taban fiyat (alış) + kendi kârı; maliyet ve anlaşılan fiyat yok |
 | `satici.html?k=cataless-satis-…` | Cataless satış ekibi | **Şifreli.** Gerçek maliyet (gizli kâr yok), toplu fiyatlandırma, teklif metni ve tablosu; `SIFRE=… python3 scripts/satis_uret.py <katalog.json> <kod>` üretir |
 | `satici.html?k=<bayi>-…` (şifreli) | Şifreli bayi | Yalnız alış fiyatı; toplu fiyatlandırma, teklif metni ve tablosu. `satis_uret.py <katalog> <kod> <bayi.json>`; oranlar özel depoda |
+| (veri) `data/ana.json` | index.html + anlasma.html | **Şifreli.** `SIFRE=… python3 scripts/ana_uret.py` ile özel depodaki bayi-veri'den üretilir |
 | `index.html` | Eski bayi konfigüratörü | Standart ürünler, özel paket |
 
 ## Veri
-- `data/standart.json` — `b` = bayinin gördüğü Cataless maliyeti = gerçek maliyet × 1,05
+- `cataless-uretim-recete/bayi-veri/standart.json` — `b` = bayinin gördüğü Cataless maliyeti = gerçek maliyet × 1,05
 - `hazir: 1` olan ürünler (şarj aletleri, ESS aksesuarları) reçetesizdir; `dahil: 1` olanlara konfigüratörde ayrıca oran eklenmez
-- `data/bayiler.json` — bayi başına `oran` (sektör), `istisna` (ürün id → $), `minKar` (sektör), `kod` (satıcı linki)
+- `cataless-uretim-recete/bayi-veri/bayiler.json` — bayi başına `oran` (sektör), `istisna` (ürün id → $), `minKar` (sektör), `kod` (satıcı linki)
 - `assets/tds.js` — ürün TDS'si (yazdır / PDF) ve broşür (datasheet) bağlantıları: bayi, satıcı ve anlaşma sayfalarında ortak
 - `data/spek.json` — teknik özellikler
 - `data/satici/<kod>.json` — **üretilir**: `python3 scripts/satici_uret.py`
 
 ## Bayi anlaşması güncelleme
-1. `data/bayiler.json` içinde bayiyi düzenle (anlaşma sayfasındaki “Değişiklikleri kopyala” metnindeki veri satırı doğrudan kullanılabilir), `guncelleme` tarihini değiştir.
+1. `cataless-uretim-recete/bayi-veri/bayiler.json` içinde bayiyi düzenle (anlaşma sayfasındaki “Değişiklikleri kopyala” metnindeki veri satırı doğrudan kullanılabilir), `guncelleme` tarihini değiştir.
 2. `python3 scripts/satici_uret.py`
 3. Commit + push (≈1 dk sonra yayında).
 

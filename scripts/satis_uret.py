@@ -13,7 +13,8 @@ BAYI = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else 
 ORAN = BAYI["oran"] if BAYI else {}
 k_ = lambda grup: 1 + ORAN[grup] if BAYI else 1  # bayide her sektörün oranı yazılı olmalı
 AILE = {"MANLIFT": "MANLIFT / TEMİZLİK", "TÜMÜ": "MANLIFT / TEMİZLİK"}
-S = json.load(open(f"{R}/standart.json")); F = json.load(open(f"{R}/fiyatlar.json")); P = json.load(open(f"{R}/spek.json"))
+V = os.environ.get("BAYI_VERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cataless-uretim-recete", "bayi-veri")  # açık repoda değil
+S = json.load(open(f"{V}/standart.json")); F = json.load(open(f"{V}/fiyatlar.json")); P = json.load(open(f"{R}/spek.json"))
 M = {m["id"]: m for m in K["malzemeler"]}; RC = {p["id"]: p for p in K["urunler"]}
 assert set(RC) == {u["id"] for u in S["urunler"]}, "katalog ile standart.json ürünleri farklı"
 urunler = []

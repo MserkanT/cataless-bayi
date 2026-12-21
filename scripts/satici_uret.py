@@ -1,14 +1,15 @@
 """Satıcı fiyat dosyalarını üretir: data/satici/<kod>.json
 Kullanım (repo kökünde): python3 scripts/satici_uret.py
-Kaynaklar: data/standart.json (b = bayinin gördüğü Cataless maliyeti),
-           data/bayiler.json (sektör oranı, ürün istisnası, bayi sahibinin minimum kârı),
+Kaynaklar: cataless-uretim-recete/bayi-veri/standart.json (b = bayinin gördüğü Cataless maliyeti),
+           bayi-veri/bayiler.json (sektör oranı, ürün istisnası, bayi sahibinin minimum kârı),
            data/spek.json (teknik özellikler).
 Satıcı dosyasında maliyet ve anlaşılan fiyat YOKTUR; yalnız satıcıya taban fiyat yazılır:
   anlaşılan = istisna[ürün] varsa o, yoksa b × (1 + oran[sektör])
   taban     = anlaşılan × (1 + minKar[sektör])"""
 import json, os, glob
 R = os.path.join(os.path.dirname(__file__), "..", "data")
-F = json.load(open(f"{R}/fiyatlar.json")); S = json.load(open(f"{R}/standart.json")); B = json.load(open(f"{R}/bayiler.json")); P = json.load(open(f"{R}/spek.json"))
+V = os.environ.get("BAYI_VERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cataless-uretim-recete", "bayi-veri")  # açık repoda değil
+F = json.load(open(f"{V}/fiyatlar.json")); S = json.load(open(f"{V}/standart.json")); B = json.load(open(f"{V}/bayiler.json")); P = json.load(open(f"{R}/spek.json"))
 os.makedirs(f"{R}/satici", exist_ok=True)
 gecerli = set()
 for b in B["bayiler"]:
@@ -31,4 +32,4 @@ for b in B["bayiler"]:
     json.dump(out, open(f"{R}/satici/{b['kod']}.json", "w"), ensure_ascii=False, indent=1); gecerli.add(b["kod"] + ".json")
     print(f"{b['ad']}: satici.html?k={b['kod']}  ({len(urunler)} ürün)")
 for f in glob.glob(f"{R}/satici/*.json"):
-    if os.path.basename(f) not in gecerli and not json.load(open(f)).get("sifreli"):  # şifreli iç sürüm: satis_uret.py os.remove(f); print("silindi:", f)
+    if os.path.basename(f) not in gecerli and not json.load(open(f)).get("sifreli"): os.remove(f); print("silindi:", f)

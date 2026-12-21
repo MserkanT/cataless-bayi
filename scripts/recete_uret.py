@@ -15,7 +15,7 @@ K = json.load(open(kat)); K = K.get("data", K)
 if K["malzemeler"] and isinstance(K["malzemeler"][0], list):  # kısa biçim: [id, ad, birim, fiyat, grup]
     K = {"malzemeler": [dict(zip(("id", "ad", "birim", "fiyat", "grup"), m)) for m in K["malzemeler"]],
          "urunler": [dict(zip(("id", "ad", "grup", "model", "recete"), u)) for u in K["urunler"]]}
-S = {u["id"]: u for u in json.load(open(f"{R}/standart.json"))["urunler"]}
+S = {u["id"]: u for u in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cataless-uretim-recete", "bayi-veri", "standart.json")))["urunler"]}
 P = json.load(open(f"{R}/spek.json"))
 M = {m["id"]: m for m in K["malzemeler"]}
 GRUP_SIRA = ["Hücreler", "Modül Montaj Malzemeleri", "Alüminyum Baralar", "BMS ve Elektronik", "Güç ve Sinyal Kabloları",
