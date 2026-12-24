@@ -11,6 +11,8 @@ R = os.path.join(os.path.dirname(__file__), "..", "data")
 V = os.environ.get("BAYI_VERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cataless-uretim-recete", "bayi-veri")  # açık repoda değil
 F = json.load(open(f"{V}/fiyatlar.json")); S = json.load(open(f"{V}/standart.json")); B = json.load(open(f"{V}/bayiler.json")); P = json.load(open(f"{R}/spek.json"))
 os.makedirs(f"{R}/satici", exist_ok=True)
+OPS = json.load(open(f"{V}/opsiyonlar.json"))
+ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round(o["maliyet"] * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
 gecerli = set()
 for b in B["bayiler"]:
     urunler = []
@@ -18,7 +20,7 @@ for b in B["bayiler"]:
         g = u["grup"]; anl = b.get("istisna", {}).get(u["id"]) or u["b"] * (1 + b["oran"].get(g, 0))
         taban = round(anl * (1 + b.get("minKar", {}).get(g, 0)), 2)
         sp = P.get(u["id"], {})
-        urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} | {k: u[k] for k in ("A", "ad_en", "hazir") if k in u} |
+        urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} | {k: u[k] for k in ("A", "ad_en", "hazir") if k in u} | ops_(u["id"], (1 + b["oran"].get(g, 0)) * (1 + b.get("minKar", {}).get(g, 0))) |
                        {"model": sp.get("code") or u.get("model"), "taban": taban,
                         "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "agirlik_kg") if k in sp}})
     # Özel paket: her aile için birim değerler × (1 + sektör oranı) × (1 + min. kâr); maliyet ve oranlar dosyada yok

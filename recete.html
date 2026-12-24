@@ -79,6 +79,7 @@ textarea.inp{font:inherit;font-size:14px;resize:vertical}
 </header>
 <main class="wrap" id="app"><div class="panel"><div class="empty"><b>…</b></div></div></main>
 <div class="toast" id="toast" hidden></div>
+<script src="assets/opsiyon.js"></script>
 <script>
 {
 "use strict";
@@ -182,7 +183,7 @@ function kilitEkrani(hata){
       <button class="btn primary" type="submit">${tx("gir")}</button></form></div>`;
   setTimeout(()=>$("#sifre")&&$("#sifre").focus(),50); }
 async function ac(pw,hatirla){
-  try{ D=await coz(SIFRELI,pw); }catch(_){ D=null; return false; }
+  try{ D=await coz(SIFRELI,pw); opsKur(); }catch(_){ D=null; return false; }
   try{ (hatirla?localStorage:sessionStorage).setItem(SK,pw); }catch(_){}
   return true; }
 document.addEventListener("submit",async e=>{ if(e.target.id!=="kilit") return; e.preventDefault();
@@ -202,6 +203,10 @@ const spekMetin=(sp,d)=>(d==="tr"?sp.spec_tr:d==="en"?sp.spec_en:sp.spec_es)||sp
 /* ---------- fiyat saklama ---------- */
 const FK="recete-fiyat-"+kod;
 let FIYAT={}; try{ FIYAT=JSON.parse(localStorage.getItem(FK)||"{}")||{}; }catch(_){ FIYAT={}; }
+const fid=u=>{ const o=Ops.sec(u); return u.id+(o?":"+o.id:""); }; // satış fiyatı opsiyon başına ayrı saklanır
+const OT={tr:["Şarj aleti","standart, dahil","maliyet","Seçilen şarj cihazı"],en:["Charger","standard, included","cost","Selected charger"],es:["Cargador","estándar, incluido","coste","Cargador seleccionado"]};
+function opsKur(){ for(const u of D.urunler) if(u.ops&&u.toplam0==null){ u.toplam0=u.toplam; Object.defineProperty(u,"toplam",{get:()=>u.toplam0+Ops.fark(u)}); } }
+const satirTop=(s,u)=>{ if(u.toplam0==null) return u.toplam; const o=Ops.bul(u,s.ops); return u.toplam0+(o?o.fark:0); }; // teklif satırı eklendiği andaki opsiyonla kalır
 const fiyatYaz=()=>{ try{ localStorage.setItem(FK,JSON.stringify(FIYAT)); }catch(_){} };
 const parse=s=>{ s=String(s||"").trim().replace(/\s/g,""); if(!s) return null; if(/,\d{1,2}$/.test(s)) s=s.replace(/\./g,"").replace(",","."); else s=s.replace(/,/g,""); const v=+s; return isFinite(v)?v:null; };
 const pay=()=>+D.kar_payi||0;
@@ -212,10 +217,10 @@ let KUR_EL=0, KUR_OTO=0, KUR_TARIH="", SON_PB="USD";
 try{ KUR_EL=+localStorage.getItem(KK)||0; if(!(KUR_EL>=0.5&&KUR_EL<=3)) KUR_EL=0; SON_PB=localStorage.getItem(PK)==="EUR"?"EUR":"USD"; }catch(_){}
 const kur=()=>KUR_EL||KUR_OTO;
 const fAl=id=>{ const x=FIYAT[id]; if(x==null) return null; return typeof x==="number"?{f:x,pb:"USD"}:x; };
-const pbOf=u=>(fAl(u.id)||{}).pb||SON_PB;
+const pbOf=u=>(fAl(fid(u))||{}).pb||SON_PB;
 const kurOf=pb=>pb==="EUR"?kur():1;
 const para=(v,pb)=>v==null||!isFinite(v)?"–":nf2.format(v)+(pb==="EUR"?" €":" $");
-function hesap(u){ const x=fAl(u.id); if(!x||!(x.f>0)) return null; const k=kurOf(x.pb); if(!k) return null;
+function hesap(u){ const x=fAl(fid(u)); if(!x||!(x.f>0)) return null; const k=kurOf(x.pb); if(!k) return null;
   const m=u.toplam/k, kar=x.f-m, p=pay(), cl=kar>0?kar*p:0; return {f:x.f,pb:x.pb,k,m,kar,cl,vt:kar-cl,odeme:m+cl,oran:kar/m}; }
 async function kurGetir(){ for(const url of ["https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD","https://api.frankfurter.app/latest?from=EUR&to=USD"]){
     try{ const r=await fetch(url,{cache:"no-store"}); if(!r.ok) continue; const j=await r.json(); if(j&&j.rates&&j.rates.USD>0){ KUR_OTO=j.rates.USD; KUR_TARIH=j.date||""; return true; } }catch(_){} } return false; }
@@ -233,7 +238,7 @@ function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>
 let tdsDil=null, tdsFiyat=true, tdsAdet=1;
 function tdsMetin(u,d){
   const sp=u.spek||{}, L=T[d], h=hesap(u), n2=new Intl.NumberFormat(LOC[d],{minimumFractionDigits:2,maximumFractionDigits:2});
-  const govde=spekMetin(sp,d).split(/\n\s*\n/).slice(1).join("\n\n");
+  const govde=Ops.metin(u,spekMetin(sp,d),d).split(/\n\s*\n/).slice(1).join("\n\n");
   const lab={tr:["Ürün","Model","Konfigürasyon","Birim fiyat","Adet","Toplam","USD, KDV hariç · Adana fabrika teslim (EXW)","Teknik broşür"],
              en:["Product","Model","Configuration","Unit price","Quantity","Total","USD, excl. VAT · ex-works Adana (EXW)","Technical brochure"],
              es:["Producto","Modelo","Configuración","Precio unitario","Cantidad","Total","USD, sin IVA · en fábrica Adana (EXW)","Folleto técnico"]}[d];
@@ -278,7 +283,7 @@ function tdsPanel(u){ const d=tdsDil||dil;
 function ozet(){
   let g=null; const p=fiyatAcik();
   const rows=D.urunler.map(u=>{ const h=u.grup!==g?`<tr class="grp"><td colspan="${p?7:5}">${esc(sektor(u.grup))}</td></tr>`:""; g=u.grup; const x=hesap(u);
-    return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a><div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}${u.hazir?esc([u.V,u.A].filter(Boolean).join(" · ")):""}</div></td><td class="num">${u.satirlar.length}</td><td class="num">${usd(u.malzeme)}</td><td class="num">${usd(u.toplam-u.malzeme)}</td><td class="num"><b>${usd(u.toplam)}</b></td>`
+    return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a><div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}${u.hazir?esc([u.V,u.A].filter(Boolean).join(" · ")):""}</div></td><td class="num">${u.satirlar.length}</td><td class="num">${usd(u.malzeme)}</td><td class="num">${usd(u.toplam-u.malzeme-Ops.fark(u))}</td><td class="num"><b>${usd(u.toplam)}</b></td>`
       +(p?`<td class="num">${x?para(x.f,x.pb):"–"}</td><td class="num" style="color:var(--ok);font-weight:700">${x?para(IC()?x.kar:x.vt,x.pb):"–"}</td>`:"")+`</tr>`; }).join("");
   const aileler=[...new Set(D.urunler.flatMap(u=>URUN_BROSUR[u.id]||[]))];
   return `<div class="sayfa-bas"><div class="grow"><div class="sayfa-no">${tx("ozet")}</div><h1 class="view">${tx("urunRecete")}</h1></div></div>
@@ -298,9 +303,10 @@ function urunSayfa(u,i){
     <div><dt>${tx("nomGer")}</dt><dd>${esc(sp.v_nom?(dil==="en"?sp.v_nom.replace(",","."):sp.v_nom)+" V":(u.V||"–"))}</dd></div><div><dt>${tx("kapasite")}</dt><dd>${esc(u.Ah||"–")}</dd></div><div><dt>${tx("enerji")}</dt><dd>${u.kwh?nf2.format(u.kwh)+" kWh":"–"}</dd></div>
     <div><dt>${tx("konf")}</dt><dd>${esc(sp.config||"–")}</dd></div><div><dt>${tx("hucre")}</dt><dd>${esc(u.hucre||"–")}${u.hucreAdet?" × "+u.hucreAdet:""}</dd></div></dl>`}
   ${IC()&&u.eksik?`<div class="banner warn">${esc(tx("eksik")(u.eksik))}</div>`:""}
+  ${u.ops?`<div class="panel" style="margin-bottom:14px">${Ops.html(u,OT[dil][0],o=>o.dahil?OT[dil][1]:"+"+usd(o.fark)+" "+OT[dil][2])}</div>`:""}
   ${fiyatPanel(u)}
   ${sp.gorsel?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("gorunus")}</h2></div>${ugHtml(sp)}</div>`:""}
-  ${spekMetin(sp,dil)?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("teknik")}</h2></div><div class="spek" style="padding-top:12px">${spekHtml(spekMetin(sp,dil))}</div></div>`:""}
+  ${spekMetin(sp,dil)?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("teknik")}</h2></div><div class="spek" style="padding-top:12px">${spekHtml(Ops.metin(u,spekMetin(sp,dil),dil))}</div></div>`:""}
   ${u.hazir?"":tdsPanel(u)}
   ${br.length?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("brosurUrun")}</h2></div>${br.map(brosurSatir).join("")}</div>`:""}
   ${u.hazir&&!IC()?"":`<div class="panel"><div class="ph"><h2>${tx("malzemeListe")}</h2><span class="note">${u.satirlar.length} ${tx("kalem").toLowerCase()}</span></div>
@@ -309,6 +315,7 @@ function urunSayfa(u,i){
     <div class="panel"><div class="pb"><dl class="top" style="max-width:none">
       ${u.hazir&&!IC()?"":`<dt>${tx("malzemeTop")}</dt><dd>${usd(u.malzeme)}</dd>`}
       ${u.gider.map(x=>`<dt>${esc(tx("gider")[x.ad]||x.ad)} (${pc(x.oran*100)})</dt><dd>${usd(x.tutar)}</dd>`).join("")}
+      ${Ops.sec(u)?`<dt>+ ${esc(Ops.sec(u).kisa)}</dt><dd>${usd(Ops.fark(u))}</dd>`:""}
       <dt><b>${tx("toplam1")}</b></dt><dd class="b">${usd(u.toplam)}</dd>
       <dt class="note" style="grid-column:1/-1">${tx("teslim")}</dt></dl></div></div></div>
   <div class="gezin">${onc?`<a class="btn" href="#${esc(onc.id)}">← ${esc(urunAdi(onc))}</a>`:`<a class="btn" href="#ozet">← ${tx("ozet")}</a>`}${son?`<a class="btn primary" href="#${esc(son.id)}">${esc(urunAdi(son))} →</a>`:`<a class="btn" href="#ozet">${tx("ozet")}</a>`}</div>`;
@@ -331,9 +338,9 @@ function sonucYenile(){ const u=aktif(); if(!u) return; const box=document.creat
 document.addEventListener("click",async e=>{
   const db=e.target.closest("#dilSec button"); if(db){ dil=db.dataset.dil; tdsDil=null; try{ localStorage.setItem("recete-dil",dil); }catch(_){} sayiAyar(); render(); return; }
   const tb=e.target.closest("[data-tds]"); if(tb){ tdsDil=tb.dataset.tds; for(const b of document.querySelectorAll("[data-tds]")) b.setAttribute("aria-pressed",b===tb); tdsYenile(); return; }
-  const pbb=e.target.closest("[data-pb]"); if(pbb){ const u=aktif(); if(!u) return; const yeni=pbb.dataset.pb, x=fAl(u.id);
+  const pbb=e.target.closest("[data-pb]"); if(pbb){ const u=aktif(); if(!u) return; const yeni=pbb.dataset.pb, x=fAl(fid(u));
     if(yeni==="EUR"&&!kur()) await kurGetir();
-    if(x&&x.pb!==yeni){ const k=kur(); FIYAT[u.id]={f:k?Math.round((yeni==="EUR"?x.f/k:x.f*k)*100)/100:x.f,pb:yeni}; fiyatYaz(); }
+    if(x&&x.pb!==yeni){ const k=kur(); FIYAT[fid(u)]={f:k?Math.round((yeni==="EUR"?x.f/k:x.f*k)*100)/100:x.f,pb:yeni}; fiyatYaz(); }
     SON_PB=yeni; try{ localStorage.setItem(PK,yeni); }catch(_){} render(); return; }
   const a=e.target.closest("[data-act]"); if(!a) return; const u=aktif(); if(!u) return;
   if(a.dataset.act==="kurOto"){ e.preventDefault(); KUR_EL=0; try{ localStorage.removeItem(KK); }catch(_){} if(!KUR_OTO) await kurGetir(); render(); return; }
@@ -341,8 +348,8 @@ document.addEventListener("click",async e=>{
   if(a.dataset.act==="yazdir") yazdir(u,tdsDil||dil);
 });
 document.addEventListener("input",e=>{ const t=e.target, u=aktif(); if(!u) return;
-  if(t.id==="fiyat"){ const v=parse(t.value); if(v>0) FIYAT[u.id]={f:v,pb:pbOf(u)}; else delete FIYAT[u.id]; fiyatYaz(); const h=hesap(u); if($("#oran")) $("#oran").value=h?nf0.format(h.oran*100):""; sonucYenile(); }
-  else if(t.id==="oran"){ const v=parse(t.value); const pb=pbOf(u), k=kurOf(pb); if(!k) return; if(v!=null&&t.value.trim()!==""){ FIYAT[u.id]={f:Math.round(u.toplam/k*(1+v/100)*100)/100,pb}; } else delete FIYAT[u.id]; fiyatYaz(); const h=hesap(u); if($("#fiyat")) $("#fiyat").value=h?nf2.format(h.f):""; sonucYenile(); }
+  if(t.id==="fiyat"){ const v=parse(t.value); if(v>0) FIYAT[fid(u)]={f:v,pb:pbOf(u)}; else delete FIYAT[fid(u)]; fiyatYaz(); const h=hesap(u); if($("#oran")) $("#oran").value=h?nf0.format(h.oran*100):""; sonucYenile(); }
+  else if(t.id==="oran"){ const v=parse(t.value); const pb=pbOf(u), k=kurOf(pb); if(!k) return; if(v!=null&&t.value.trim()!==""){ FIYAT[fid(u)]={f:Math.round(u.toplam/k*(1+v/100)*100)/100,pb}; } else delete FIYAT[fid(u)]; fiyatYaz(); const h=hesap(u); if($("#fiyat")) $("#fiyat").value=h?nf2.format(h.f):""; sonucYenile(); }
   else if(t.id==="kur"){ const v=+String(t.value).replace(/\s/g,"").replace(",","."); if(!(v>=0.5&&v<=3)) return; KUR_EL=v; try{ localStorage.setItem(KK,String(v)); }catch(_){}
     const h=hesap(u); if($("#mlyt")) $("#mlyt").value=para(u.toplam/v,"EUR"); if($("#oran")) $("#oran").value=h?nf0.format(h.oran*100):""; if($("#kurNotu")) $("#kurNotu").innerHTML=`${tx("kurEl")} · <a href="#" data-act="kurOto">${tx("kurSifirla")}</a><br>${tx("kurNot")}`; sonucYenile(); }
   else if(t.id==="tdsFiyat"){ tdsFiyat=t.checked; tdsYenile(); }
@@ -352,7 +359,7 @@ document.addEventListener("change",e=>{ if(e.target.id==="fiyat"||e.target.id===
 
 function yazdir(u,d){
   const sp=u.spek||{}, L=T[d], h=hesap(u), abs=p=>new URL(p,location.href).href, n2=new Intl.NumberFormat(LOC[d],{minimumFractionDigits:2,maximumFractionDigits:2});
-  const bloklar=spekMetin(sp,d).split(/\n\s*\n/).slice(1).map(b=>{ const Lr=b.split("\n"), hh=Lr.shift(), it=[]; for(const l of Lr){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
+  const bloklar=Ops.metin(u,spekMetin(sp,d),d).split(/\n\s*\n/).slice(1).map(b=>{ const Lr=b.split("\n"), hh=Lr.shift(), it=[]; for(const l of Lr){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
     return `<h3>${esc(hh)}</h3><table>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<tr${/^(Ağırlık|Weight|Peso)$/.test(i.slice(0,k).trim())?' class="v"':""}><td>${esc(i.slice(0,k))}</td><td>${esc(i.slice(k+1).trim())}</td></tr>`:`<tr><td colspan="2">${esc(i)}</td></tr>`; }).join("")}</table>`; }).join("");
   const ust={tr:"TEKNİK VERİ SAYFASI",en:"TECHNICAL DATA SHEET",es:"FICHA TÉCNICA"}[d], fy={tr:"Birim fiyat",en:"Unit price",es:"Precio unitario"}[d], ex={tr:"USD, KDV hariç · Adana fabrika teslim (EXW)",en:"USD, excl. VAT · ex-works Adana (EXW)",es:"USD, sin IVA · en fábrica Adana (EXW)"}[d];
   const a=Math.max(1,tdsAdet), tp={tr:["Adet","Toplam"],en:["Quantity","Total"],es:["Cantidad","Total"]}[d];
@@ -414,14 +421,14 @@ function yeniTeklif(){ const v=TK.varsayilan||{}; return {no:(TK.no_onek||"")+"_
   dtoPed:0,dtoPago:0,kdv:0,re:0,muaf:true,satirlar:[]}; }
 function tekYukle(){ try{ TEK=JSON.parse(localStorage.getItem(TKK)||"null"); }catch(_){ TEK=null; } if(!TEK||!Array.isArray(TEK.satirlar)) TEK=yeniTeklif(); }
 const tekYaz=()=>{ try{ localStorage.setItem(TKK,JSON.stringify(TEK)); }catch(_){} };
-function fiyatPb(u,pb){ const x=fAl(u.id); if(!x) return 0; if(x.pb===pb) return x.f; const k=kur(); if(!k) return 0; return Math.round((pb==="EUR"?x.f/k:x.f*k)*100)/100; }
+function fiyatPb(u,pb){ const x=fAl(fid(u)); if(!x) return 0; if(x.pb===pb) return x.f; const k=kur(); if(!k) return 0; return Math.round((pb==="EUR"?x.f/k:x.f*k)*100)/100; }
 function urunSatiri(u,adet){
   const sp=u.spek||{}, ol=sp.olcu_en?sp.olcu_en.replace(/×/g,"x"):"", kg=+sp.agirlik_kg||0;
   const ad=urunAdi(u,"en").replace(/^Cataless /,"").replace(/ (Forklift|Pallet|Articulated|Manlift|Energy)/," LiFePO4 $1");
-  return {tip:"urun",id:u.id,ref:kodu(u)||"",desc:(u.hazir?hazirAd(u,"en"):"Cataless "+(kodu(u)?kodu(u)+" ":"")+ad).toUpperCase(),det:[ol,kg?nfO.format(kg)+" kg/pc":""].filter(Boolean).join(" - "),ean:"",
+  const os=Ops.sec(u); return {tip:"urun",id:u.id,...(os?{ops:os.id}:{}),ref:kodu(u)||"",desc:(u.hazir?hazirAd(u,"en"):"Cataless "+(kodu(u)?kodu(u)+" ":"")+ad).toUpperCase(),det:[ol,kg?nfO.format(kg)+" kg/pc":"",os?"incl. "+Ops.ad(os,"en"):""].filter(Boolean).join(" - "),ean:"",
     adet:adet||1,kg,fiyat:fiyatPb(u,TEK.pb),dto:0,hs:u.hazir?(u.hs||""):(TK.varsayilan||{}).hs||"",teslim:""}; }
 const ozelSatir=(o={})=>({tip:"ozel",ref:"",desc:"",det:"",ean:"",adet:1,kg:0,fiyat:0,dto:0,hs:"",maliyet:0,teslim:"",...o});
-function satirMal(s){ if(s.tip==="urun"){ const u=D.urunler.find(x=>x.id===s.id); if(!u) return NaN; const k=kurOf(TEK.pb); return k?u.toplam/k:NaN; } return +s.maliyet||0; }
+function satirMal(s){ if(s.tip==="urun"){ const u=D.urunler.find(x=>x.id===s.id); if(!u) return NaN; const k=kurOf(TEK.pb); return k?satirTop(s,u)/k:NaN; } return +s.maliyet||0; }
 const inN=v=>v||v===0?String(Math.round(v*100)/100).replace(".",dil==="en"?".":","):"";
 
 function tekHesap(){
@@ -431,8 +438,8 @@ function tekHesap(){
   return {S,sub,qty,kg,dp,dc,base,iva,re,net:base+iva+re,carpan:sub?base/sub:1}; }
 function clHesap(H){ const k=kur(), p=pay(), R=[];
   for(const s of H.S){ if(s.tip!=="urun"||!s.a) continue; const u=D.urunler.find(x=>x.id===s.id); if(!u) continue;
-    const b=(s.tutar/s.a)*H.carpan, usdB=TEK.pb==="EUR"?(k?b*k:NaN):b, kar=usdB-u.toplam, cl=kar>0?kar*p:0;
-    R.push({u,a:s.a,usdB,mal:u.toplam,ode:(u.toplam+cl)*s.a,vt:(kar-cl)*s.a}); }
+    const b=(s.tutar/s.a)*H.carpan, usdB=TEK.pb==="EUR"?(k?b*k:NaN):b, mal=satirTop(s,u), kar=usdB-mal, cl=kar>0?kar*p:0;
+    R.push({u,a:s.a,usdB,mal,ode:(mal+cl)*s.a,vt:(kar-cl)*s.a}); }
   return R; }
 
 const tkAlan=(lab,f,opt={})=>`<label class="tka${opt.genis?" g":""}"><span>${esc(lab)}</span>${opt.alan?`<textarea class="inp" rows="3" data-t="${f}" placeholder="${esc(opt.ph||"")}">${esc(TEK[f])}</textarea>`
@@ -563,6 +570,7 @@ table.kv.pay td:first-child{width:66mm}.in{padding-left:2.5mm}.rm{font-size:8.8p
 </style></head><body>${sayfalar.join("")}${son}<script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);
   w.document.close(); }
 
+Ops.kur("recete-ops-"+kod,()=>render());
 addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
 (async()=>{ render(); setSync("",tx("yuk"));
   if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err",tx("gecersiz")); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${tx("linkHata")}</b></div></div>`; return; }
@@ -570,7 +578,7 @@ addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
     if(!r.ok) throw r.status; const j=await r.json(); if(tk&&tk.sirket){ TK=tk; tekYukle(); } if(c&&c.ok) C=await c.json();
     if(j.sifreli){ SIFRELI=j; let pw=null; try{ pw=localStorage.getItem(SK)||sessionStorage.getItem(SK); }catch(_){}
       if(!(pw&&await ac(pw,!!localStorage.getItem(SK)))){ D=null; kilitEkrani(false); return; } } else D=j;
-    render(); if(fiyatAcik()&&!KUR_OTO){ if(await kurGetir()) render(); } }
+    opsKur(); render(); if(fiyatAcik()&&!KUR_OTO){ if(await kurGetir()) render(); } }
   catch(e){ setSync("err",tx("yuklenemedi")); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${tx("yukHata")}</b></div></div>`; } })();
 }
 </script>

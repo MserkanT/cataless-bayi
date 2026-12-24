@@ -224,6 +224,7 @@ dl.top .b{font-weight:800;font-size:18px;color:var(--orange)}
 <main class="wrap" id="app"><div class="panel"><div class="empty"><b>Fiyatlar yükleniyor.</b></div></div></main>
 <div class="toast" id="toast" hidden></div>
 <script src="assets/tds.js"></script>
+<script src="assets/opsiyon.js"></script>
 <script src="assets/kilit.js"></script>
 <script>
 {
@@ -320,8 +321,8 @@ function vTeklif(){
 }
 function stdMaliyet(u){ return S.STD ? u.b/(+S.STD.c||1) : 0; }
 function stdFiyat(u){ return S.STD ? (u.dahil?u.b:u.b*carpan(S.STD.c)) : 0; } // dahil: fiyata ayrıca oran eklenmez
-function stdSatir(u){
-  const mal=stdMaliyet(u), anl=+S.anl[u.id]>0?+S.anl[u.id]:null, alis=anl??stdFiyat(u);
+function stdSatir(u,o=Ops.sec(u)){
+  const fk=o?o.fark:0, mal=stdMaliyet(u)+fk, anl=+S.anl[u.id]>0?+S.anl[u.id]:null, alis=(anl??stdFiyat(u))+fk*carpan(S.STD.c); // opsiyon: maliyet farkı + anlaşılan oran
   const rk=S.rKar[u.id]!=null?+S.rKar[u.id]:(S.bKar==null?0:+S.bKar);
   const sat=alis*(1+rk/100), kdvli=sat*(1+(+S.kdv||0)/100);
   return {mal, anl, alis, rk, sat, kdvli, kar:sat-alis};
@@ -347,6 +348,7 @@ function spekHtml(txt){
     for(const l of L){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
     return `<div class="sb"><h4>${esc(h)}</h4><ul>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<li${/^(Ağırlık|Weight)$/.test(i.slice(0,k).trim())?' class="vurgu"':""}><span>${esc(i.slice(0,k))}</span><b>${esc(i.slice(k+1).trim())}</b></li>`:`<li class="tam">${esc(i)}</li>`; }).join("")}</ul></div>`; }).join("");
 }
+const opsNot=u=>{ const o=Ops.sec(u); return o?" · "+Ops.ad(o,"tr"):""; };
 function vStd(){
   if(!S.STD) return `<div class="panel"><div class="empty">Standart ürün listesi yükleniyor.</div></div>`;
   const U=S.STD.urunler, kur=+S.sKur||0, kdv=+S.kdv||0;
@@ -368,7 +370,7 @@ function vStd(){
           <div><dt>Konfigürasyon</dt><dd>${esc(o.cfg)}</dd></div><div><dt>Şarj / kesme gerilimi</dt><dd>${esc(o.vsarj)} / ${esc(o.vmin)}</dd></div>
           <div><dt>Kimya</dt><dd>${esc(o.kim)}</dd></div><div><dt>Hücre</dt><dd>${esc(o.hucre)}</dd></div><div><dt>Hücre sayısı</dt><dd>${esc(o.adet)}</dd></div></dl>`}
         ${ugHtml(o.sp,spekDil==="en")}${o.sp?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${spekDil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${spekDil==="en"}">EN</button></span><button type="button" class="btn sm" data-spkop="${esc(u.id)}">Kopyala</button></summary>
-          <div class="spek">${spekHtml(spekDil==="en"?o.sp.spec_en:o.sp.spec_tr)}</div></details>`:u.hazir?"":`<div class="teknik yok">Bu ürünün teknik özellik sayfası henüz hazırlanmadı.</div>`}${Tds.kutu(u)}
+          <div class="spek">${spekHtml(Ops.metin(u,spekDil==="en"?o.sp.spec_en:o.sp.spec_tr,spekDil))}</div></details>`:u.hazir?"":`<div class="teknik yok">Bu ürünün teknik özellik sayfası henüz hazırlanmadı.</div>`}${Tds.kutu(u)}${Ops.html(u,"Şarj aleti",x=>x.dahil?"standart, fiyata dahil":"+"+usd(x.fark*carpan(S.STD.c))+" alış")}
         <div class="merdiven">
           <div class="adim mal"><div class="l">Cataless maliyeti</div><div class="v">${usd(r.mal)}</div><div class="s">${u.kwh?usd(r.mal/u.kwh)+" / kWh":"1 adet"}</div></div>
           <div class="adim alis"><div class="l">Alış fiyatınız</div><div class="v">${usd(r.alis)}</div><div class="s">${esc(alisAc)}<br>Adana teslim, kargo hariç</div></div>
@@ -387,7 +389,7 @@ function vStd(){
   S._sec=sec;
   const ozet = adetT ? `<div class="panel ozet"><div class="ph"><h2>Teklif özeti</h2><div class="btns" style="margin-left:auto"><button class="btn primary" data-act="s-paylas">Teklifi paylaş</button><button class="btn" data-act="s-temizle">Seçimi temizle</button></div></div>
     <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">Adet</th><th class="num">Alış (birim)</th><th class="num">Satış (birim)</th><th class="num">Tutar</th></tr></thead><tbody>
-    ${sec.map(([u,a,r])=>`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(SEKTOR[u.grup]||u.grup)} · ${esc(bilgi(u))}</div></td><td class="num">${nf0.format(a)}</td><td class="num">${usd(r.alis)}</td><td class="num"><b>${usd(r.sat)}</b></td><td class="num"><b>${usd(r.sat*a)}</b></td></tr>`).join("")}
+    ${sec.map(([u,a,r])=>`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(SEKTOR[u.grup]||u.grup)} · ${esc(bilgi(u)+opsNot(u))}</div></td><td class="num">${nf0.format(a)}</td><td class="num">${usd(r.alis)}</td><td class="num"><b>${usd(r.sat)}</b></td><td class="num"><b>${usd(r.sat*a)}</b></td></tr>`).join("")}
     </tbody></table></div><div class="pb"><dl class="top">
       <dt>Alış toplamınız (Cataless'e)</dt><dd>${usd(tAlis)}</dd><dt>Kârınız</dt><dd>${usd(tSat-tAlis)}</dd>
       <dt>Satış toplamı (KDV hariç)</dt><dd><b>${usd(tSat)}</b></dd><dt>KDV %${nf0.format(kdv)}</dt><dd>${usd(tSat*kdv/100)}</dd>
@@ -439,13 +441,14 @@ function onField(e){
   ls.set(K_CFG,c); render();
 }
 const app=$("#app");
+Ops.kur("cataless-bayi-ops",()=>render());
 app.addEventListener("input",e=>{ if(e.target.tagName!=="SELECT") onField(e); });
 app.addEventListener("change",e=>{ if(e.target.tagName==="SELECT") onField(e); if(e.target.id==="f-kar"){ render(); toast(S.kar==null?"Oran silindi.":"Cataless kâr oranı kaydedildi."); } });
 app.addEventListener("click", async e=>{
   const dl=e.target.closest("[data-dil]");
   if(dl){ e.preventDefault(); spekDil=dl.dataset.dil; ls.set("cataless-bayi-spek-dil",spekDil); render(); return; }
   const sk=e.target.closest("[data-spkop]");
-  if(sk){ e.preventDefault(); const sp=SPEK[sk.dataset.spkop]; if(!sp) return; const t=sp.name_tr+" ("+sp.code+")\n\n"+(spekDil==="en"?sp.spec_en:sp.spec_tr);
+  if(sk){ e.preventDefault(); const sp=SPEK[sk.dataset.spkop]; if(!sp) return; const t=sp.name_tr+" ("+sp.code+")\n\n"+Ops.metin(S.STD.urunler.find(x=>x.id===sk.dataset.spkop),spekDil==="en"?sp.spec_en:sp.spec_tr,spekDil);
     try{ await navigator.clipboard.writeText(t); toast("Teknik özellikler kopyalandı."); }catch(_){ toast("Kopyalanamadı."); } return; }
   const sb=e.target.closest("[data-sec]");
   if(sb){ const id=sb.dataset.sec; if(S.sepet[id]!=null) delete S.sepet[id]; else S.sepet[id]=1; ls.set(K_SEPET,S.sepet); render(); return; }
@@ -463,10 +466,10 @@ app.addEventListener("click", async e=>{
   if(a==="s-temizle"){ S.sepet={}; ls.set(K_SEPET,S.sepet); render(); return; }
   if(a==="s-paylas"||a==="s-liste"){ const kur=+S.sKur||0, kdv=+S.kdv||0; let t;
     if(a==="s-liste"){ let g=null; const L=[];
-      for(const u of S.STD.urunler){ const r=stdSatir(u); if(u.grup!==g){ g=u.grup; L.push("", SEKTOR[g]||g); } L.push("• "+u.ad+" ("+(u.hazir?bilgi(u):[u.V,u.Ah,nf2.format(u.kwh)+" kWh"].filter(Boolean).join(", "))+"): "+usd(r.sat)+(kur?" / "+tl(r.sat*kur):"")); }
+      for(const u of S.STD.urunler){ const r=stdSatir(u,null); if(u.grup!==g){ g=u.grup; L.push("", SEKTOR[g]||g); } L.push("• "+u.ad+" ("+(u.hazir?bilgi(u):[u.V,u.Ah,nf2.format(u.kwh)+" kWh"].filter(Boolean).join(", "))+"): "+usd(r.sat)+(kur?" / "+tl(r.sat*kur):"")); for(const o of Ops.ekler(u)){ const x=stdSatir(u,o); L.push("   "+o.kisa+" ile: "+usd(x.sat)+(kur?" / "+tl(x.sat*kur):"")); } }
       t=["CATALESS FİYAT LİSTESİ — USD, KDV hariç (%"+nf0.format(kdv)+" KDV eklenir), Adana teslim, kargo hariç", ...L].join("\n");
     } else { const sec=S._sec||[]; let top=0;
-      const L=sec.map(([u,n,r])=>{ top+=r.sat*n; return "• "+u.ad+" ("+bilgi(u)+") × "+nf0.format(n)+" = "+usd(r.sat*n); });
+      const L=sec.map(([u,n,r])=>{ top+=r.sat*n; return "• "+u.ad+" ("+bilgi(u)+opsNot(u)+") × "+nf0.format(n)+" = "+usd(r.sat*n); });
       t=["CATALESS Teklif", ...L, "Toplam: "+usd(top)+" + %"+nf0.format(kdv)+" KDV = "+usd(top*(1+kdv/100)), "Adana teslim, kargo hariç", kur?"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")":""].filter(Boolean).join("\n"); }
     let ok=false; try{ if(navigator.share){ await navigator.share({title:"Fiyat listesi",text:t}); ok=true; } }catch(err){ if(err&&err.name==="AbortError") ok=true; }
     if(!ok){ try{ await navigator.clipboard.writeText(t); toast("Panoya kopyalandı."); }catch(_){ toast("Paylaşılamadı."); } } return; }

@@ -433,6 +433,29 @@
    "Ah": "210 Ah",
    "hucre": "EVE LF105",
    "hucreAdet": 16,
+   "ops": [
+    {
+     "id": "50a",
+     "kisa": "24V 50A",
+     "dahil": 1,
+     "ad": {
+      "tr": "24V 50A şarj cihazı",
+      "en": "24V 50A charger",
+      "es": "cargador 24V 50A"
+     },
+     "fark": 0.0
+    },
+    {
+     "id": "obc100",
+     "kisa": "24V 100A OBC",
+     "ad": {
+      "tr": "24V 100A OBC (dahili) şarj cihazı",
+      "en": "24V 100A on-board charger (OBC)",
+      "es": "cargador integrado (OBC) 24V 100A"
+     },
+     "fark": 504.0
+    }
+   ],
    "model": "CL24TR210",
    "taban": 1388.28,
    "spek": {

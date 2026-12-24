@@ -1,6 +1,6 @@
 {
  "firma": "VT Endüstriyel",
- "tarih": "2026-12-16",
+ "tarih": "2026-12-24",
  "para": "USD",
  "kar_payi": 0.5,
  "urunler": [
@@ -2176,6 +2176,29 @@
    "toplam": 810.49
   },
   {
+   "ops": [
+    {
+     "id": "50a",
+     "kisa": "24V 50A",
+     "dahil": 1,
+     "ad": {
+      "tr": "24V 50A şarj cihazı",
+      "en": "24V 50A charger",
+      "es": "cargador 24V 50A"
+     },
+     "fark": 0
+    },
+    {
+     "id": "obc100",
+     "kisa": "24V 100A OBC",
+     "ad": {
+      "tr": "24V 100A OBC (dahili) şarj cihazı",
+      "en": "24V 100A on-board charger (OBC)",
+      "es": "cargador integrado (OBC) 24V 100A"
+     },
+     "fark": 400
+    }
+   ],
    "id": "p06",
    "ad": "24V 210Ah",
    "grup": "TRANSPALET",

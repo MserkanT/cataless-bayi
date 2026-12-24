@@ -22,6 +22,8 @@ GRUP_SIRA = ["Hücreler", "Modül Montaj Malzemeleri", "Alüminyum Baralar", "BM
              "Kablo Pabuçları ve Uçları", "Konnektör ve Soketler", "Makaron, Rakor ve Kablo Koruma", "Cıvata, Somun ve Pul",
              "Kasa ve Mekanik Parçalar", "Ambalaj ve Etiket"]
 GIDER = [["İşçilik", 0.12], ["Amortisman ve yönetim", 0.03], ["Garanti", 0.03], ["Finans", 0.02]]
+OPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cataless-uretim-recete", "bayi-veri", "opsiyonlar.json")))
+ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round(o["maliyet"] * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
 urunler = []
 for p in K["urunler"]:
     if p["grup"] == "E-BIKE": continue
@@ -41,7 +43,7 @@ for p in K["urunler"]:
     mal = round(sum(x["tutar"] for x in satir), 2)
     gider = [{"ad": a, "oran": o, "tutar": round(mal * o, 2)} for a, o in GIDER]
     u = S.get(p["id"], {}); sp = P.get(p["id"], {})
-    urunler.append({"id": p["id"], "ad": p["ad"], "grup": p["grup"], "model": sp.get("code") or p["model"],
+    urunler.append(ops_(p["id"], 1) | {"id": p["id"], "ad": p["ad"], "grup": p["grup"], "model": sp.get("code") or p["model"],
                     "kwh": u.get("kwh"), "V": u.get("V"), "Ah": u.get("Ah"), "hucre": u.get("hucre"), "hucreAdet": u.get("hucreAdet"),
                     "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "spec_es", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "olcu_not_es", "olcu_eks_es", "agirlik_kg") if k in sp},
                     "satirlar": satir, "malzeme": mal, "gider": gider, "toplam": round(mal + sum(g["tutar"] for g in gider), 2)})

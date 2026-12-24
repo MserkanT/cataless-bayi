@@ -35,15 +35,16 @@ const metin=(sp,d)=>(d==="tr"?sp.spec_tr:d==="en"?sp.spec_en:sp.spec_es)||sp.spe
 function ad(u,d){ if(u.hazir) return (d==="en"?u.ad_en:d==="es"?u.ad_es:u.ad)||u.ad;
   const ek=/^Eklemli Manlift/i.test(u.ad), t=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim(), k=u.grup==="MANLIFT / TEMİZLİK"?(ek?"EM":"ML"):(TUR[d][u.grup]?u.grup:"X");
   return "Cataless "+t+" "+TUR[d][k]; }
+const metinU=(u,sp,d)=>typeof Ops==="undefined"?metin(sp,d):Ops.metin(u,metin(sp,d),d); // seçili opsiyon
 function fiyat(u){ if(!fiyatli||!ayar.fiyat) return null; const r=ayar.fiyat(u); return r&&r.f>0?{f:r.f,a:Math.max(1,Math.round(r.adet)||1)}:null; }
 const n2=d=>new Intl.NumberFormat(LOC[d],{minimumFractionDigits:2,maximumFractionDigits:2});
 function tdsMetni(u,d){ const sp=spek(u), l=L[d], h=fiyat(u), b=(URUN_BROSUR[u.id]||[])[0];
-  return `CATALESS — ${l.ust} (TDS)\n${l.urun}: ${ad(u,d)}\n`+(kod(u)?`Model: ${kod(u)}\n`:"")+(sp.config?`${l.cfg}: ${sp.config}\n`:"")+"\n"+metin(sp,d).split(/\n\s*\n/).slice(1).join("\n\n")
+  return `CATALESS — ${l.ust} (TDS)\n${l.urun}: ${ad(u,d)}\n`+(kod(u)?`Model: ${kod(u)}\n`:"")+(sp.config?`${l.cfg}: ${sp.config}\n`:"")+"\n"+metinU(u,sp,d).split(/\n\s*\n/).slice(1).join("\n\n")
     +(h?`\n\n${l.bf}: ${n2(d).format(h.f)} USD`+(h.a>1?`\n${l.adet}: ${h.a}\n${l.top}: ${n2(d).format(h.f*h.a)} USD`:"")+`\n${l.kosul}`:"")+(b?`\n\n${l.br}: ${abs(link(b,d))}`:""); }
 function bloklar(txt){ return txt.split(/\n\s*\n/).slice(1).map(b=>{ const S=b.split("\n"), h=S.shift(), it=[];
   for(const s of S){ if(/^\s*•/.test(s)) it.push(s.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+s.trim(); }
   return `<section><h3>${esc(h)}</h3><table>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<tr${/^(Ağırlık|Weight|Peso)$/.test(i.slice(0,k).trim())?' class="v"':""}><td>${esc(i.slice(0,k))}</td><td>${esc(i.slice(k+1).trim())}</td></tr>`:`<tr><td colspan="2">${esc(i)}</td></tr>`; }).join("")}</table></section>`; }); }
-function belge(u,d){ const sp=spek(u), l=L[d], h=fiyat(u), B=bloklar(metin(sp,d)), nf=n2(d), yan=sp.gorsel?B.slice(0,1):B.slice(0,0), alt=B.slice(yan.length);
+function belge(u,d){ const sp=spek(u), l=L[d], h=fiyat(u), B=bloklar(metinU(u,sp,d)), nf=n2(d), yan=sp.gorsel?B.slice(0,1):B.slice(0,0), alt=B.slice(yan.length);
   const t=new Date(), p=x=>String(x).padStart(2,"0"), gun=d==="en"?`${p(t.getMonth()+1)}/${p(t.getDate())}/${t.getFullYear()}`:`${p(t.getDate())}.${p(t.getMonth()+1)}.${t.getFullYear()}`;
   return `<!doctype html><html lang="${d}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CATALESS_${esc(kod(u)||u.id)}_TDS_${d.toUpperCase()}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">

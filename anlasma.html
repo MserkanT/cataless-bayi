@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/ortak.css">
 <script src="assets/paket.js"></script>
 <script src="assets/tds.js"></script>
+<script src="assets/opsiyon.js"></script>
 <script src="assets/kilit.js"></script>
 <style>
 .bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
@@ -61,7 +62,7 @@ let taslak=ls.get(TK,null);
 
 const bayi=()=>S.BAY&&S.BAY.bayiler.find(b=>b.id===bid);
 function aktif(b){ const t=taslak||{}; return {oran:{...b.oran,...(t.oran||{})}, minKar:{...(b.minKar||{}),...(t.minKar||{})}, istisna:t.istisna?{...t.istisna}:{...(b.istisna||{})}}; }
-function satir(u,a){ const ist=+a.istisna[u.id]>0?+a.istisna[u.id]:null; const anl=ist??u.b*(1+(+a.oran[u.grup]||0)); return {mal:u.b, ist, anl, taban:anl*(1+(+a.minKar[u.grup]||0))}; }
+function satir(u,a,o){ const ist=+a.istisna[u.id]>0?+a.istisna[u.id]:null; const fk=o?o.fark:0, anl=(ist??u.b*(1+(+a.oran[u.grup]||0)))+fk*(1+(+a.oran[u.grup]||0)); return {mal:u.b+fk, ist, anl, taban:anl*(1+(+a.minKar[u.grup]||0))}; }
 function urunHucre(u){ const sp=S.SPEK[u.id]||{};
   const ic=`<b>${esc(u.ad)}</b><div class="note">${esc(kodu(u))} · ${esc(bilgi(u))}</div>${sp.olcu?`<div class="ath-olcu">${esc(sp.olcu)} <span>(${esc(sp.olcu_eks||"")})</span></div>`:""}${sp.agirlik_kg?`<span class="ath-kg">${new Intl.NumberFormat("tr-TR").format(sp.agirlik_kg)} kg</span>`:""}${Tds.kisa(u)}`;
   return sp.gorsel?`<div class="ath"><a href="${esc(sp.gorsel)}" target="_blank" rel="noopener" title="3D görünüşü büyüt"><img src="${esc(sp.gorsel)}" alt="${esc(u.ad)} 3D görünüş" loading="lazy"></a><div>${ic}</div></div>`:ic; }
@@ -97,7 +98,7 @@ function render(){
     ${U.map(u=>{ const r=satir(u,a); return `<tr><td>${urunHucre(u)}</td>
       <td class="num mal">${usd(r.mal)}</td>
       <td class="num">${D?`<input class="inp" id="i-${esc(u.id)}" data-ist="${esc(u.id)}" inputmode="decimal" placeholder="${esc(nf2.format(u.b*(1+(+a.oran[g]||0))))}" value="${r.ist!=null?fin(r.ist):""}" aria-label="${esc(u.ad)} özel fiyat">`:(r.ist!=null?`<span class="chip warn">özel fiyat</span>`:`<span class="note">${pc(+a.oran[g]||0)}</span>`)}</td>
-      <td class="num anl">${usd(r.anl)}</td><td class="num sat">${usd(r.taban)}</td></tr>`; }).join("")}
+      <td class="num anl">${usd(r.anl)}</td><td class="num sat">${usd(r.taban)}</td></tr>`+Ops.ekler(u).map(o=>{ const x=satir(u,a,o); return `<tr><td><b>${esc(u.ad)} + ${esc(o.kisa)}</b><div class="note">şarj aleti opsiyonu, seçilirse geçerli fiyat</div></td><td class="num mal">${usd(x.mal)}</td><td class="num"><span class="note">${pc(+a.oran[g]||0)}</span></td><td class="num anl">${usd(x.anl)}</td><td class="num sat">${usd(x.taban)}</td></tr>`; }).join(""); }).join("")}
     </tbody></table></div></div></section>`; }).join("");
   $("#app").innerHTML=`<h1 class="view">${esc(b.ad)}</h1>
   <p class="lead">Cataless ile ${esc(b.ad)} arasındaki fiyat anlaşması. Tutarlar USD, KDV hariç, <b>Adana fabrika teslim, kargo hariç</b>.</p>
@@ -132,7 +133,7 @@ app.addEventListener("click",async e=>{ const btn=e.target.closest("[data-act]")
   else if(a==="satici") kopya(saticiLink(b),"Satıcı linki kopyalandı.");
   else if(a==="paylas"){ const ak=aktif(b); const L=["CATALESS – "+b.ad+" anlaşma listesi (USD, KDV hariç, Adana teslim, kargo hariç)"];
     for(const g of SIRA){ const U=S.STD.urunler.filter(u=>u.grup===g); if(!U.length) continue; L.push("",SEKTOR[g]+" (oran "+pc(+ak.oran[g]||0)+")");
-      for(const u of U){ const r=satir(u,ak); L.push("• "+u.ad+" ("+kodu(u)+"): "+usd(r.anl)); } }
+      for(const u of U){ const r=satir(u,ak); L.push("• "+u.ad+" ("+kodu(u)+"): "+usd(r.anl)); for(const o of Ops.ekler(u)) L.push("   "+o.kisa+" ile: "+usd(satir(u,ak,o).anl)); } }
     kopya(L.join("\n"),"Anlaşma listesi kopyalandı."); } });
 Tds.kur({toast});
 async function yukle(){ try{ await Tds.yukle(); const g=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); });

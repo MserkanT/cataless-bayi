@@ -17,6 +17,8 @@ V = os.environ.get("BAYI_VERI") or os.path.join(os.path.dirname(os.path.abspath(
 S = json.load(open(f"{V}/standart.json")); F = json.load(open(f"{V}/fiyatlar.json")); P = json.load(open(f"{R}/spek.json"))
 M = {m["id"]: m for m in K["malzemeler"]}; RC = {p["id"]: p for p in K["urunler"]}
 assert set(RC) == {u["id"] for u in S["urunler"]}, "katalog ile standart.json ürünleri farklı"
+OPS = json.load(open(f"{V}/opsiyonlar.json"))
+ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round(o["maliyet"] * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
 urunler = []
 for u in S["urunler"]:
     p = RC[u["id"]]; eksik = [M[m]["ad"] for m in p["recete"] if M[m]["fiyat"] is None]
@@ -24,7 +26,7 @@ for u in S["urunler"]:
     mal = sum(M[m]["fiyat"] * q for m, q in p["recete"].items()); taban = round(mal * (1 if p.get("hazir") else GIDER) * k_(u["grup"]), 2)
     if BAYI and u["id"] in BAYI.get("istisna", {}): taban = BAYI["istisna"][u["id"]]  # elle verilen bayi alış fiyatı
     sp = P.get(u["id"], {})
-    urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} | {k: u[k] for k in ("A", "ad_en", "hazir") if k in u} | {"model": sp.get("code") or u.get("model"), "taban": taban,
+    urunler.append({k: u.get(k) for k in ("id", "ad", "grup", "kwh", "V", "Ah", "hucre", "hucreAdet")} | {k: u[k] for k in ("A", "ad_en", "hazir") if k in u} | ops_(u["id"], k_(u["grup"])) | {"model": sp.get("code") or u.get("model"), "taban": taban,
         "spek": {k: sp[k] for k in ("config", "v_nom", "v_charge", "v_cutoff", "spec_tr", "spec_en", "gorsel", "olcu", "olcu_en", "olcu_eks", "olcu_eks_en", "olcu_not", "olcu_not_en", "agirlik_kg") if k in sp}})
 # Konfigüratör: fiyatlar.json ortalamalarındaki gizli kâr (×1,05) çıkarılır
 fiyat = {a: {x: round(y / GIZLI * k_(AILE.get(a, a)), 6) for x, y in v.items()} | {"hucre": {h["kod"]: round(h["b"] / GIZLI * k_(AILE.get(a, a)), 6) for h in F["hucreler"]}} for a, v in F["aileler"].items()}
