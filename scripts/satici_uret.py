@@ -12,7 +12,7 @@ V = os.environ.get("BAYI_VERI") or os.path.join(os.path.dirname(os.path.abspath(
 F = json.load(open(f"{V}/fiyatlar.json")); S = json.load(open(f"{V}/standart.json")); B = json.load(open(f"{V}/bayiler.json")); P = json.load(open(f"{R}/spek.json"))
 os.makedirs(f"{R}/satici", exist_ok=True)
 OPS = json.load(open(f"{V}/opsiyonlar.json"))
-ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round(o["maliyet"] * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
+ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round((o["maliyet"] - o.get("duser", 0)) * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
 gecerli = set()
 for b in B["bayiler"]:
     urunler = []

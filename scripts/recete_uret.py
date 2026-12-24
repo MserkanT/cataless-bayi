@@ -23,7 +23,7 @@ GRUP_SIRA = ["Hücreler", "Modül Montaj Malzemeleri", "Alüminyum Baralar", "BM
              "Kasa ve Mekanik Parçalar", "Ambalaj ve Etiket"]
 GIDER = [["İşçilik", 0.12], ["Amortisman ve yönetim", 0.03], ["Garanti", 0.03], ["Finans", 0.02]]
 OPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cataless-uretim-recete", "bayi-veri", "opsiyonlar.json")))
-ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round(o["maliyet"] * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
+ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round((o["maliyet"] - o.get("duser", 0)) * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
 urunler = []
 for p in K["urunler"]:
     if p["grup"] == "E-BIKE": continue

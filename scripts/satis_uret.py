@@ -18,7 +18,7 @@ S = json.load(open(f"{V}/standart.json")); F = json.load(open(f"{V}/fiyatlar.jso
 M = {m["id"]: m for m in K["malzemeler"]}; RC = {p["id"]: p for p in K["urunler"]}
 assert set(RC) == {u["id"] for u in S["urunler"]}, "katalog ile standart.json ürünleri farklı"
 OPS = json.load(open(f"{V}/opsiyonlar.json"))
-ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round(o["maliyet"] * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
+ops_ = lambda uid, k: {"ops": [{x: o[x] for x in ("id", "kisa", "dahil", "ad") if x in o} | {"fark": round((o["maliyet"] - o.get("duser", 0)) * k, 2)} for o in OPS[uid]]} if uid in OPS else {}  # şarj aleti opsiyonu: maliyet × bayi kârı
 urunler = []
 for u in S["urunler"]:
     p = RC[u["id"]]; eksik = [M[m]["ad"] for m in p["recete"] if M[m]["fiyat"] is None]

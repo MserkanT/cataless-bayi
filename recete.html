@@ -315,7 +315,7 @@ function urunSayfa(u,i){
     <div class="panel"><div class="pb"><dl class="top" style="max-width:none">
       ${u.hazir&&!IC()?"":`<dt>${tx("malzemeTop")}</dt><dd>${usd(u.malzeme)}</dd>`}
       ${u.gider.map(x=>`<dt>${esc(tx("gider")[x.ad]||x.ad)} (${pc(x.oran*100)})</dt><dd>${usd(x.tutar)}</dd>`).join("")}
-      ${Ops.sec(u)?`<dt>+ ${esc(Ops.sec(u).kisa)}</dt><dd>${usd(Ops.fark(u))}</dd>`:""}
+      ${Ops.sec(u)?`<dt>24V 50A → ${esc(Ops.sec(u).kisa)}</dt><dd>${usd(Ops.fark(u))}</dd>`:""}
       <dt><b>${tx("toplam1")}</b></dt><dd class="b">${usd(u.toplam)}</dd>
       <dt class="note" style="grid-column:1/-1">${tx("teslim")}</dt></dl></div></div></div>
   <div class="gezin">${onc?`<a class="btn" href="#${esc(onc.id)}">← ${esc(urunAdi(onc))}</a>`:`<a class="btn" href="#ozet">← ${tx("ozet")}</a>`}${son?`<a class="btn primary" href="#${esc(son.id)}">${esc(urunAdi(son))} →</a>`:`<a class="btn" href="#ozet">${tx("ozet")}</a>`}</div>`;
