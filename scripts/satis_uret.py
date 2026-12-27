@@ -1,6 +1,6 @@
 """ŞİFRELİ satıcı dosyası üretir: data/satici/<kod>.json (sayfa: satici.html?k=<kod>).
 İç sürüm (Cataless satış ekibi): SIFRE='…' python3 scripts/satis_uret.py <katalog.json> <kod>
-  taban = GERÇEK maliyet: malzeme × 1,20 (işçilik ve giderler), gizli kâr yok; hazır ürünler (şarj aleti, ESS parçası) yalnız alış fiyatı.
+  taban = malzeme × 1,20 (işçilik ve giderler); hazır ürünler (şarj aleti, ESS parçası) alış fiyatı. Ayarlar özel depoda: bayi-veri/satis-ekibi.json
 Bayi sürümü: SIFRE='…' python3 scripts/satis_uret.py <katalog.json> <kod> <bayi.json>
   bayi.json: {"ad": "…", "oran": {"FORKLIFT": …}, "istisna": {"<ürün id>": sabit alış fiyatı}} — taban = gerçek maliyet × (1 + sektör oranı). Bayinin dosyasına yalnız taban yazılır;
   gerçek maliyet ve oran YAZILMAZ. bayi.json bu (açık) repoya KONMAZ: cataless-uretim-recete/bayiler/.
@@ -10,10 +10,11 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"); ITER
 sifre = os.environ.get("SIFRE") or sys.exit("SIFRE ortam değişkeni gerekli")
 K = json.load(open(sys.argv[1], encoding="utf-8")); K = K.get("katalog/v1", K); kod = sys.argv[2]
 BAYI = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else None
-ORAN = BAYI["oran"] if BAYI else {}
-k_ = lambda grup: 1 + ORAN[grup] if BAYI else 1  # bayide her sektörün oranı yazılı olmalı
 AILE = {"MANLIFT": "MANLIFT / TEMİZLİK", "TÜMÜ": "MANLIFT / TEMİZLİK"}
 V = os.environ.get("BAYI_VERI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cataless-uretim-recete", "bayi-veri")  # açık repoda değil
+ORAN = (BAYI or json.load(open(f"{V}/satis-ekibi.json")))["oran"]
+k_ = lambda grup: 1 + (ORAN[grup] if BAYI else ORAN.get(grup, 0))  # bayide her sektörün oranı yazılı olmalı
+assert BAYI or set(ORAN) <= {"FORKLIFT", "TRANSPALET", "MANLIFT / TEMİZLİK", "ESS", "E-BIKE", "ŞARJ ALETİ"}
 S = json.load(open(f"{V}/standart.json")); F = json.load(open(f"{V}/fiyatlar.json")); P = json.load(open(f"{R}/spek.json"))
 M = {m["id"]: m for m in K["malzemeler"]}; RC = {p["id"]: p for p in K["urunler"]}
 assert set(RC) == {u["id"] for u in S["urunler"]}, "katalog ile standart.json ürünleri farklı"

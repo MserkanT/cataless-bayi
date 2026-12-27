@@ -58,11 +58,11 @@ function ugHtml(sp,en){ if(!sp||!sp.gorsel) return "";
 function spekHtml(txt){ return String(txt||"").split(/\n\s*\n/).slice(1).map(b=>{ const L=b.split("\n"), h=L.shift(), it=[];
     for(const l of L){ if(/^\s*•/.test(l)) it.push(l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
     return `<div class="sb"><h4>${esc(h)}</h4><ul>${it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?`<li${/^(Ağırlık|Weight)$/.test(i.slice(0,k).trim())?' class="vurgu"':""}><span>${esc(i.slice(0,k))}</span><b>${esc(i.slice(k+1).trim())}</b></li>`:`<li class="tam">${esc(i)}</li>`; }).join("")}</ul></div>`; }).join(""); }
-// ŞİFRELİ sürümler: D.mod "ic" (Cataless satış ekibi, taban = gerçek maliyet) ve "bayi" (taban = bayinin alış fiyatı).
+// ŞİFRELİ sürümler: D.mod "ic" (Cataless satış ekibi, taban = maliyet) ve "bayi" (taban = bayinin alış fiyatı).
 // ic(): ikisinde de toplu fiyatlandırma ve teklif tablosu var, kâr girilmeden müşteriye fiyat verilmez. gm(): yalnız iç sürüm.
 const ic=()=>!!(S.D&&(S.D.mod==="ic"||S.D.mod==="bayi")), gm=()=>!!(S.D&&S.D.mod==="ic");
 const karVar=u=>S.rKar[u.id]!=null||S.kar!=null;
-const M=()=>gm()?{alis:"Gerçek maliyet",alisS:"KDV hariç · işçilik ve giderler dahil, kâr yok",top:"Maliyet toplamı",lead:"Seçilen maliyetin üzerine kârınızı ekleyin ya da satış fiyatını doğrudan yazın."}
+const M=()=>gm()?{alis:"Maliyet",alisS:"KDV hariç · işçilik ve giderler dahil",top:"Maliyet toplamı",lead:"Seçilen maliyetin üzerine kârınızı ekleyin ya da satış fiyatını doğrudan yazın."}
   :{alis:"Alış fiyatınız",alisS:"KDV hariç · Adana teslim, kargo hariç",top:"Alış toplamınız",lead:"Alış fiyatınızın üzerine kârınızı ekleyin"+(ic()?" ya da satış fiyatını doğrudan yazın.":".")};
 const opsNot=(u,en)=>{ const o=Ops.sec(u); return o?" · "+Ops.ad(o,en?"en":"tr"):""; };
 const satYaz=(u,r)=>ic()&&!karVar(u)?"kâr girin":usd(r.sat);
@@ -74,7 +74,7 @@ function render(){
   $("#tabs").innerHTML=`<a href="#urunler"${paketGor||tdsGor||topluGor?"":' aria-current="page"'}><span class="n">1</span>Standart ürünler</a>${ek?`<a href="#fiyatlandir"${topluGor?' aria-current="page"':""}><span class="n">2</span>Toplu fiyatlandırma</a>`:""}${D.paket?`<a href="#konfigurator"${paketGor?' aria-current="page"':""}><span class="n">${2+ek}</span>Konfigüratör</a>`:""}<a href="#tds"${tdsGor?' aria-current="page"':""}><span class="n">${(D.paket?3:2)+ek}</span>TDS ve Datasheet</a>${ek?`<a href="#" data-cikis>Çıkış</a>`:""}`;
   if(topluGor){ topluSayfa(); return; }
   if(tdsGor){ $("#app").innerHTML=Tds.sayfa(D.urunler,SEKTOR); return; }
-  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Konfigüratör</h1><p class="lead">Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; ${gm()?"gerçek maliyet":"alış fiyatınız"} ve kârınızla müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
+  if(paketGor){ $("#app").innerHTML=`<h1 class="view">Konfigüratör</h1><p class="lead">Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; ${gm()?"maliyet":"alış fiyatınız"} ve kârınızla müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
     Paket($("#paketAlan"),{veri:D.paket, anahtar:"satici-"+kod, toast, karZorunlu:ic(),
       basamaklar:f=>({alis:f, adimlar:[{l:m.alis,v:f,s:m.alisS,cls:"alis"}]})}); return; }
   const gruplar=[]; for(const u of D.urunler){ let g=gruplar.find(x=>x.k===u.grup); if(!g){ g={k:u.grup,u:[]}; gruplar.push(g); } g.u.push(u); }
