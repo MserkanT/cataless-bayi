@@ -53,7 +53,7 @@
     B.y+=4; B.yaz("TALEP NO: "+s.no,KEN,B.y,{g:1,f:9,c:N}); B.yaz(al.length+" kalem · tutarlar KDV hariç",KEN+W,B.y,{f:7,c:[85,85,85],h:"right"}); B.y+=2.6;
     B.tablo({showHead:"everyPage",head:[["No","MALZEME ADI","Firma Bilgisi","MİKTAR","BİRİM","AMAÇ","Tutar ₺","Tutar $","Tutar €"]],
       columnStyles:{0:{cellWidth:8,...orta},1:{fontStyle:"bold"},2:{cellWidth:21},3:{cellWidth:14,...orta},4:{cellWidth:12,...orta},5:{cellWidth:22,...orta},6:{cellWidth:kt,...sag},7:{cellWidth:20,...sag},8:{cellWidth:ke,...sag}},
-      body:al.length?al.map((k,i)=>[i+1,k.ad,"",fq.format(k.alinacak),k.birim,k.amac,tl(k.tutar),us(k.tutar),eu(k.tutar)]):[[{content:"Satın alınacak malzeme yok.",colSpan:9,styles:orta}]]});
+      body:al.length?al.map((k,i)=>[i+1,gy(k.ad),"",fq.format(k.alinacak),k.birim,k.amac,tl(k.tutar),us(k.tutar),eu(k.tutar)]):[[{content:"Satın alınacak malzeme yok.",colSpan:9,styles:orta}]]});
     // toplam, gerekçe ve imza birlikte kalsın; tek başına toplam satırı sonraki sayfaya düşmesin
     const liste=s.urunler.map(u=>gy(`${u.ad} (${u.model}) × ${f0.format(u.adet)}`)).join(" · ");
     B.yer(39+3*Math.ceil(liste.length/125)); const t={fontStyle:"bold",fillColor:A,halign:"right"};

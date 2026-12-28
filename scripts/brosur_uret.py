@@ -217,59 +217,12 @@ F["transpalet24"] = dict(
               "Tiempos de carga para 0 → 90 %. Consúltenos para otras capacidades, tensiones y medidas.")])
 
 LISTE_GUV = [L("Entegre batarya yönetim sistemi (BMS)", "Integrated battery management system (BMS)", "Sistema de gestión de batería (BMS) integrado")] + GUVENLIK
-F["temizlik"] = dict(
-    baslik=L("TEMİZLİK MAKİNALARI", "CLEANING MACHINE", "BATERÍA PARA MÁQUINAS"), kisa=L("Temizlik Makinaları", "Cleaning Machines", "Máquinas de limpieza"),
-    baslik2=L("LİTYUM AKÜ", "LITHIUM BATTERY", "DE LIMPIEZA"),
-    alt=L("LiFePO4 · 24V (25,6 V) · 72 / 105 / 210 / 304 Ah · IP54 · 1C şarj–deşarj", "LiFePO4 · 24V (25.6 V) · 72 / 105 / 210 / 304 Ah · IP54 · 1C charge–discharge",
-          "LiFePO4 · 24V (25,6 V) · 72 / 105 / 210 / 304 Ah · IP54 · carga–descarga 1C"),
-    rozet=("7", O["garanti"]), banner=True, foto="foto_Temizlik_Makinalari.jpg",
-    foto_alt=L("Tek gövde, dört kapasite seçeneği<br>IP54 çelik kasa · taşıma kolu · montaj ayağı", "One body, four capacity options<br>IP54 steel case · carry handle · mounting feet",
-               "Un cuerpo, cuatro capacidades<br>Carcasa de acero IP54 · asa · patas de montaje"),
-    range_cols=[L("MODEL", "MODEL", "MODELO"), L("KAPASİTE", "CAPACITY", "CAPACIDAD"), L("ENERJİ", "ENERGY", "ENERGÍA"), L("1C AKIM", "1C CURRENT", "CORRIENTE 1C"), L("HÜCRE", "CELL", "CELDA")],
-    range=[["CL24GP072", "72 Ah", "1,8 kWh", "72 A", "CALB"], ["CL24GP105", "105 Ah", "2,7 kWh", "105 A", "EVE"], ["CL24GP210", "210 Ah", "5,4 kWh", "210 A", "EVE"], ["CL24GP304", "304 Ah", "7,8 kWh", "304 A", "EVE"]],
-    olcu_gorsel="t17.jpg",
-    olculer=[["CL24GP072", "308 × 200 × 195,6", None], ["CL24GP105", "504 × 180 × 253", None], ["CL24GP210", "500 × 320 × 253", None], ["CL24GP304", None, None]],
-    olcu_ek=L("Ölçüler montaj ayakları, kulplar ve konnektörler dahildir.", "Dimensions incl. mounting feet, handles and connectors.", "Medidas incl. patas de montaje, asas y conectores."),
-    ozellik=[R["kimya"], (L("Hücre dizilimi", "Cell configuration", "Configuración"), "8S"), (L("Nominal gerilim", "Nominal voltage", "Tensión nominal"), L("25,6 V (24 V sistem)", "25.6 V (24 V system)", "25,6 V (sistema 24 V)")),
-             (L("Çalışma gerilim aralığı", "Operating voltage range", "Rango de tensión"), "22,4 – 29,2 V"), (L("Sürekli şarj / deşarj", "Continuous charge / discharge", "Carga / descarga continua"), "1C"),
-             (L("Şarj süresi", "Charging time", "Tiempo de carga"), L("~ 1 saat (1C) · ~ 2 saat (0,5C)", "~ 1 h (1C) · ~ 2 h (0.5C)", "~ 1 h (1C) · ~ 2 h (0,5C)")), R["kullan"],
-             (L("Batarya yönetim sistemi", "Battery management system", "Sistema de gestión"), L("Entegre BMS", "Integrated BMS", "BMS integrado")), R["can"],
-             (L("Kritik voltaj ikazı / ekran", "Critical-voltage alarm / display", "Alarma de tensión crítica / pantalla"), L("Sesli + görsel · ekran çıkışı opsiyonel", "Audible + visual · display output optional", "Acústica + visual · salida de pantalla opcional")),
-             (L("Koruma sınıfı / gövde", "Protection / housing", "Protección / carcasa"), L("IP54 · çelik, elektrostatik toz boyalı", "IP54 · steel, powder-coated", "IP54 · acero con pintura en polvo")),
-             (L("Çalışma sıcaklığı (deşarj)", "Operating temp. (discharge)", "Temp. de trabajo (descarga)"), "−20 °C … +55 °C"), R["omur"], R["garanti"]],
-    stat=[("IP54", "", L("Toza ve su sıçramasına karşı koruma", "Dust and splash protection", "Protección contra polvo y salpicaduras")),
-          ("1C", "", L("Sürekli şarj / deşarj oranı", "Continuous charge / discharge rate", "Tasa continua de carga / descarga")),
-          (">4.000", "", L("%80 kapasiteye kadar tam çevrim", "Full cycles to 80% capacity", "Ciclos completos hasta 80 % de capacidad")),
-          ("7", L("YIL", "YRS", "AÑOS"), L("Standart garanti süresi", "Standard warranty", "Garantía estándar"))],
-    kartlar=[("orange", L("UYGULAMA ALANLARI", "APPLICATIONS", "APLICACIONES"),
-              [L("Zemin temizlik makinaları (scrubber / sweeper)", "Floor cleaning machines (scrubber / sweeper)", "Fregadoras y barredoras"),
-               L("Otel, hastane ve kampüs araçları", "Hotel, hospital and campus vehicles", "Vehículos de hotel, hospital y campus"),
-               L("Golf aracı / golf arabası", "Golf carts", "Carritos de golf"), L("Personel ve yük taşıma araçları", "Personnel and cargo carriers", "Vehículos de transporte de personal y carga"),
-               L("Karavan ve kamp araçları", "Caravans and RVs", "Caravanas y autocaravanas"), L("Deniz araçları (servis ve yardımcı güç)", "Marine (service and auxiliary power)", "Náutica (servicio y energía auxiliar)"),
-               L("Elektrikli çekici ve platformlar", "Electric tow tractors and platforms", "Tractores eléctricos y plataformas"),
-               L("Transpalet, istifleyici ve depo araçları", "Pallet trucks, stackers and warehouse vehicles", "Transpaletas, apiladores y vehículos de almacén"),
-               L("Otonom taşıma aracı (AGV)", "Automated guided vehicles (AGV)", "Vehículos de guiado automático (AGV)"), L("Solar ve off-grid yedekleme", "Solar and off-grid backup", "Respaldo solar y off-grid")], "o"),
-             ("navy", L("AKILLI ÖZELLİKLER", "SMART FEATURES", "FUNCIONES INTELIGENTES"),
-              [L("Sesli ve görsel kritik voltaj ikaz sistemi", "Audible and visual critical-voltage alarm", "Alarma acústica y visual de tensión crítica"), L("CAN Bus / RS485 haberleşme", "CAN Bus / RS485 communication", "Comunicación CAN Bus / RS485"),
-               L("Harici ekran çıkışı (opsiyonel)", "External display output (optional)", "Salida para pantalla externa (opcional)"), L("SOC, gerilim, akım ve sıcaklık izleme", "SOC, voltage, current and temperature monitoring", "Supervisión de SOC, tensión, corriente y temperatura"),
-               L("PC üzerinden durum izleme ve kayıt", "Status monitoring and logging via PC", "Supervisión y registro vía PC"), L("Uygulamaya özel yazılım çözümleri", "Application-specific software", "Software a medida de la aplicación"),
-               L("Uzaktan izleme altyapısına hazır", "Ready for remote monitoring", "Preparada para supervisión remota")], "o"),
-             ("navy", L("GÜVENLİK TERTİBATI", "SAFETY FEATURES", "DISPOSITIVOS DE SEGURIDAD"), LISTE_GUV, "n"),
-             ("orange", L("STANDART DONANIM", "STANDARD EQUIPMENT", "EQUIPAMIENTO ESTÁNDAR"),
-              [L("IP54 koruma sınıflı çelik kasa", "IP54 steel case", "Carcasa de acero IP54"), L("Çift taşıma kolu", "Two carry handles", "Dos asas de transporte"),
-               L("Flanşlı montaj ayakları", "Flanged mounting feet", "Patas de montaje con brida"), L("Güç konnektörü ve ayrı şarj soketi", "Power connector and separate charge socket", "Conector de potencia y toma de carga independiente"),
-               L("Açma / kapama anahtarı ve sigorta grubu", "On / off switch and fuse group", "Interruptor on / off y grupo de fusibles"), L("Haberleşme ve ekran çıkış portu", "Communication and display port", "Puerto de comunicación y pantalla"),
-               L("Servis ve güvenlik etiketleri", "Service and safety labels", "Etiquetas de servicio y seguridad")], "n")],
-    sertifika=True,
-    notlar=[L("ÖZEL ÜRETİM — Farklı kapasite (Ah), gerilim ve kasa ölçülerinde üretilebilir; araç / sistem marka ve modeline göre ölçü alınarak projelendirilir. Şarj süreleri %0 → %90 aralığı içindir.",
-              "CUSTOM BUILD — Available in other capacities (Ah), voltages and case sizes, engineered to the vehicle / system make and model. Charging times are for 0 → 90%.",
-              "FABRICACIÓN A MEDIDA — Disponible en otras capacidades (Ah), tensiones y medidas de carcasa, según marca y modelo del vehículo / sistema. Tiempos de carga para 0 → 90 %.")])
-
-F["manlift"] = dict(
-    baslik=L("MANLİFT ve PLATFORM", "MANLIFT & AERIAL PLATFORM", "BATERÍA PARA PLATAFORMAS"), kisa=L("Manlift ve Platform", "Manlift & Aerial Platform", "Plataformas elevadoras"),
-    baslik2=L("LİTYUM AKÜ", "LITHIUM BATTERY", "ELEVADORAS"),
-    alt=L("LiFePO4 · 24V / 48V · 72 – 420 Ah · Eklemli ve makaslı platformlar · Entegre BMS", "LiFePO4 · 24V / 48V · 72 – 420 Ah · Articulated and scissor platforms · Integrated BMS",
-          "LiFePO4 · 24V / 48V · 72 – 420 Ah · Plataformas articuladas y de tijera · BMS integrado"),
+# Eski "manlift" ve "temizlik" broşürlerinin yerine. Paylaşılmış eski linkler çalışsın diye ESKI_AD kopyaları da yazılır.
+F["genel"] = dict(
+    baslik=L("GENEL KULLANIM BATARYASI", "GENERAL PURPOSE BATTERY", "BATERÍA DE USO GENERAL"), kisa=L("Genel Kullanım Bataryası", "General Purpose Battery", "Batería de uso general"),
+    baslik2=L("24V ve 48V LİTYUM", "24V & 48V LITHIUM", "LITIO 24V Y 48V"),
+    alt=L("LiFePO4 · 24V / 48V · 72 – 420 Ah · Karavan, marin, golf cart, shuttle, temizlik, manlift · Entegre BMS", "LiFePO4 · 24V / 48V · 72 – 420 Ah · Motorhome, marine, golf cart, shuttle, cleaning, manlift · Integrated BMS",
+          "LiFePO4 · 24V / 48V · 72 – 420 Ah · Autocaravana, náutica, golf, shuttle, limpieza, plataformas · BMS integrado"),
     rozet=("7", O["garanti"]), banner=False, foto="foto_Temizlik_Makinalari.jpg",
     foto_alt=L("T serisi çelik gövde<br>Taşıma kolu · montaj ayağı · LCD gösterge", "T-series steel body<br>Carry handle · mounting feet · LCD gauge", "Cuerpo de acero serie T<br>Asa · patas de montaje · indicador LCD"),
     range_cols=[L("MODEL", "MODEL", "MODELO"), L("GERİLİM", "VOLTAGE", "TENSIÓN"), L("KAPASİTE", "CAPACITY", "CAPACIDAD"), L("ENERJİ", "ENERGY", "ENERGÍA"), L("HÜCRE", "CELL", "CELDA")],
@@ -301,9 +254,10 @@ F["manlift"] = dict(
                      not_=L("* 600 A tepe akımı, 3 sn. T serisi modellerde On/Off butonu pakete dahildir.", "* 600 A peak for 3 s. On/Off switch included with T-series models.",
                             "* 600 A de pico durante 3 s. Interruptor On/Off incluido en la serie T.")),
     kartlar=[("orange", L("UYGULAMA ALANLARI", "APPLICATIONS", "APLICACIONES"),
-              [L("Eklemli personel yükseltme platformları (manlift)", "Articulated boom lifts (manlift)", "Plataformas articuladas (manlift)"),
-               L("Makaslı platformlar", "Scissor lifts", "Plataformas de tijera"), L("Dikey direkli platformlar", "Vertical mast lifts", "Plataformas de mástil vertical"),
-               L("Kurşun asit akülü platformların lityuma dönüşümü", "Lead-acid to lithium conversion of platforms", "Conversión de plataformas de plomo-ácido a litio")], "o"),
+              [L("24V — Karavan, marin", "24V — Motorhome, marine", "24V — Autocaravana, náutica"),
+               L("24V — Temizlik makinesi, manlift", "24V — Cleaning machine, manlift", "24V — Máquina de limpieza, plataforma elevadora"),
+               L("48V — Golf cart, shuttle araç", "48V — Golf cart, shuttle vehicle", "48V — Carrito de golf, vehículo shuttle"),
+               L("48V — Marin, manlift", "48V — Marine, manlift", "48V — Náutica, plataforma elevadora")], "o"),
              ("navy", L("GÜVENLİK TERTİBATI", "SAFETY FEATURES", "DISPOSITIVOS DE SEGURIDAD"), LISTE_GUV, "n")],
     sertifika=False, olcu_s2=True,
     notlar=[L("Ölçüleri belirtilmeyen modellerin teknik resmi teklif aşamasında paylaşılır. Mevcut akü bölmesine göre özel ölçülendirme yapılabilir.",
@@ -538,9 +492,12 @@ def uret(aile, d, tmp):
     return out, hp
 
 
+ESKI_AD = {"genel": ("manlift", "temizlik")}
+
 if __name__ == "__main__":
     os.makedirs(CIKTI, exist_ok=True)
     tmp = os.environ.get("BROSUR_HTML") or tempfile.mkdtemp()
     for a in (sys.argv[1:] or F.keys()):
         for d in DILLER:
             o, h = uret(a, d, tmp); print(o, os.path.getsize(o))
+            for eski in ESKI_AD.get(a, ()): shutil.copyfile(o, os.path.join(CIKTI, f"{eski}_{d}.pdf"))

@@ -10,7 +10,7 @@ const Genel=(()=>{ "use strict";
   const mi=u=>!!u&&u.grup===G&&!u.hazir;
   const uyg=(u,d)=>{ const x=mi(u)&&UYG[parseInt(u.V,10)]; return x?(x[d]||x.tr).join(" · "):""; };
   document.head.appendChild(Object.assign(document.createElement("style"),{textContent:".uyg{display:block;font-size:12.5px;line-height:1.35;font-weight:600;color:var(--ink-2)}"}));
-  const yaz=t=>String(t).replaceAll(G,"GENEL KULLANIM BATARYASI").replace(/Eklemli Manlift(?= )/g,"Genel Kullanım");
+  const yaz=t=>String(t).replaceAll(G,"GENEL KULLANIM BATARYASI").replace(/(Eklemli Manlift|(?<=Kasa )Manlift)(?= )/g,"Genel Kullanım");
   return { G, mi, uyg, yaz,
     temel:ad=>String(ad).replace(ON,""),
     // yüklenen ürün listesinde görünen adı değiştirir (aynı liste ikinci kez gelirse bir şey yapmaz)

@@ -12,9 +12,9 @@ const TUR={tr:{FORKLIFT:"Forklift Aküsü",TRANSPALET:"Transpalet Aküsü",GK:"G
 const L={tr:{ust:"TEKNİK VERİ SAYFASI",urun:"Ürün",cfg:"Konfigürasyon",bf:"Birim fiyat",adet:"Adet",top:"Toplam",kosul:"USD, KDV hariç · Adana fabrika teslim (EXW)",br:"Teknik broşür"},
   en:{ust:"TECHNICAL DATA SHEET",urun:"Product",cfg:"Configuration",bf:"Unit price",adet:"Quantity",top:"Total",kosul:"USD, excl. VAT · ex-works Adana (EXW)",br:"Technical brochure"},
   es:{ust:"FICHA TÉCNICA",urun:"Producto",cfg:"Configuración",bf:"Precio unitario",adet:"Cantidad",top:"Total",kosul:"USD, sin IVA · en fábrica Adana (EXW)",br:"Folleto técnico"}};
-const BROSUR={forklift48:"48V Forklift",forklift80:"80V Ağır Hizmet Forklift",transpalet24:"24V İstif ve Transpalet",manlift:"Manlift ve Platform",temizlik:"Temizlik Makinaları",ess:"Enerji Depolama (ESS)"};
+const BROSUR={forklift48:"48V Forklift",forklift80:"80V Ağır Hizmet Forklift",transpalet24:"24V İstif ve Transpalet",genel:"Genel Kullanım Bataryası",ess:"Enerji Depolama (ESS)"};
 const URUN_BROSUR={p01:["forklift48"],p02:["forklift48"],p03:["forklift80"],p04:["forklift80"],p21:["forklift80"],p05:["transpalet24"],p06:["transpalet24"],
-  p07:["manlift","temizlik"],p08:["manlift","temizlik"],p09:["manlift","temizlik"],p10:["manlift"],p11:["manlift"],p12:["manlift"],p13:["manlift"],p20:["manlift","temizlik"],
+  p07:["genel"],p08:["genel"],p09:["genel"],p10:["genel"],p11:["genel"],p12:["genel"],p13:["genel"],p20:["genel"],
   p14:["ess"],p15:["ess"],p16:["ess"],p17:["ess"]};
 const CSS=`.tds-kutu{border:1px solid var(--line);border-radius:6px;margin:0 16px 14px;overflow:hidden;background:var(--surface)}
 .tds-bas{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:9px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}.tds-bas b{flex:1;min-width:180px;color:var(--accent)}

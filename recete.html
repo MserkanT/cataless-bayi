@@ -159,10 +159,9 @@ const birim=b=>BIRIM[dil][b]||b;
 
 /* ---------- broşürler ---------- */
 const BROSUR={forklift48:{tr:"48V Forklift",en:"48V Forklift",es:"Carretilla 48V"},forklift80:{tr:"80V Ağır Hizmet Forklift",en:"80V Heavy-Duty Forklift",es:"Carretilla 80V servicio pesado"},
-  transpalet24:{tr:"24V İstif ve Transpalet",en:"24V Stacker & Pallet Truck",es:"Apilador y transpaleta 24V"},manlift:{tr:"Manlift ve Platform",en:"Manlift & Aerial Platform",es:"Plataformas elevadoras"},
-  temizlik:{tr:"Temizlik Makinaları",en:"Cleaning Machines",es:"Máquinas de limpieza"},ess:{tr:"Enerji Depolama (ESS)",en:"Energy Storage (ESS)",es:"Almacenamiento de energía (ESS)"}};
+  transpalet24:{tr:"24V İstif ve Transpalet",en:"24V Stacker & Pallet Truck",es:"Apilador y transpaleta 24V"},genel:{tr:"Genel Kullanım Bataryası",en:"General Purpose Battery",es:"Batería de uso general"},ess:{tr:"Enerji Depolama (ESS)",en:"Energy Storage (ESS)",es:"Almacenamiento de energía (ESS)"}};
 const URUN_BROSUR={p01:["forklift48"],p02:["forklift48"],p03:["forklift80"],p04:["forklift80"],p21:["forklift80"],p05:["transpalet24"],p06:["transpalet24"],
-  p07:["manlift","temizlik"],p08:["manlift","temizlik"],p09:["manlift","temizlik"],p10:["manlift"],p11:["manlift"],p12:["manlift"],p13:["manlift"],p20:["manlift","temizlik"],
+  p07:["genel"],p08:["genel"],p09:["genel"],p10:["genel"],p11:["genel"],p12:["genel"],p13:["genel"],p20:["genel"],
   p14:["ess"],p15:["ess"],p16:["ess"],p17:["ess"]};
 // Bayi markası (data/teklif/<kod>.json → marka): TDS ve broşürlerin üstünde bayinin logosu, altında Cataless
 const marka=()=>(TK&&TK.marka)||null;
@@ -200,7 +199,7 @@ const sektor=g=>tx("sektor")[g]||g;
 const hazirAd=(u,d)=>(d==="en"?u.ad_en:d==="es"?u.ad_es:u.ad)||u.ad;
 function urunAdi(u,d){ d=d||dil; if(u.hazir) return hazirAd(u,d); const t=Genel.temel(u.ad).replace(/\s*\(T\d+\)\s*$/,"").trim();
   const k=Genel.mi(u)?"GK":(T[d].tur[u.grup]?u.grup:"X"); return "Cataless "+t+" "+T[d].tur[k]; }
-const mAd=a=>dil==="tr"?a:((C.malzeme[a]||{})[dil]||a);
+const mAd=a=>dil==="tr"?Genel.yaz(a):((C.malzeme[a]||{})[dil]||a);
 const gAd=g=>dil==="tr"?g:((C.grup[g]||{})[dil]||g);
 const spekMetin=(sp,d)=>(d==="tr"?sp.spec_tr:d==="en"?sp.spec_en:sp.spec_es)||sp.spec_en||sp.spec_tr||"";
 
