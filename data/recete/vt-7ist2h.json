@@ -1,8 +1,13 @@
 {
  "firma": "VT Endüstriyel",
- "tarih": "2026-12-24",
+ "tarih": "2026-12-28",
  "para": "USD",
- "kar_payi": 0.5,
+ "oran": {
+  "FORKLIFT": 0.18,
+  "TRANSPALET": 0.25,
+  "MANLIFT / TEMİZLİK": 0.22,
+  "ESS": 0.15
+ },
  "urunler": [
   {
    "id": "p01",

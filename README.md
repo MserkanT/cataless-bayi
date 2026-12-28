@@ -18,6 +18,7 @@ Yayın: https://mserkant.github.io/cataless-bayi/
 - `assets/tds.js` — ürün TDS'si (yazdır / PDF) ve broşür (datasheet) bağlantıları: bayi, satıcı ve anlaşma sayfalarında ortak
 - `data/spek.json` — teknik özellikler
 - `assets/genel.js` — “Genel Kullanım Bataryası” (eski Manlift / Temizlik) görünen adları ve 24V / 48V uygulama alanları; verideki `MANLIFT / TEMİZLİK` anahtarı aynı kalır
+- `data/recete/<kod>.json` → `oran`: sektör başına Cataless kârlılığı (VT). Alış fiyatı = maliyet × (1 + oran); şarj aleti ve ESS aksesuarında liste fiyatı alış fiyatıdır
 - `data/teklif/<kod>.json` — bayinin teklif formatı (logo, şirket, banka); `marka` varsa TDS ve broşürler bayi logosuyla çıkar. Bayi logolu broşür: `MARKA=vt python3 scripts/brosur_uret.py` → `assets/vt/brosur/`
 - `data/satici/<kod>.json` — **üretilir**: `python3 scripts/satici_uret.py`
 
