@@ -10,7 +10,7 @@ const nfq=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:3}), nf0=new Intl
 const usd=v=>v==null||!isFinite(v)?"–":nf2.format(v)+" $", tl=v=>v==null||!isFinite(v)?"–":nf2.format(v)+" ₺";
 const num=x=>{ if(x==null) return null; x=String(x).trim().replace(/\s|%|\$/g,""); if(!x) return null; if(x.includes(",")) x=x.replace(/\./g,"").replace(",","."); else if(/^\d{1,3}(\.\d{3})+$/.test(x)) x=x.replace(/\./g,""); const n=Number(x); return isNaN(n)?null:n; };
 const fin=v=>v==null||v===""?"":String(+(+v).toFixed(6)).replace(".",",");
-const UYG=[["FORKLIFT","Forklift"],["TRANSPALET","Transpalet / istif"],["MANLIFT","Manlift / temizlik / genel kullanım"],["ESS","Enerji depolama (ESS)"],["E-BIKE","E-bike / hafif mobilite"],["TÜMÜ","Diğer"]];
+const UYG=[["FORKLIFT","Forklift"],["TRANSPALET","Transpalet / istif"],["MANLIFT","Genel kullanım bataryası"],["ESS","Enerji depolama (ESS)"],["E-BIKE","E-bike / hafif mobilite"],["TÜMÜ","Diğer"]];
 const HW=[["modul","hucre"],["bara","kwh"],["civata","paket"],["kablo","paket"],["pabuc","paket"],["konn","paket"],["makaron","paket"],["ambalaj","paket"]];
 const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?" selected":""}>${esc(l)}</option>`;
 

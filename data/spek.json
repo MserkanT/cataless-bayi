@@ -132,7 +132,7 @@
  },
  "p07": {
   "code": "CL24EM72-T15",
-  "name_tr": "Eklemli Manlift Lityum Batarya 24V 72Ah (T15)",
+  "name_tr": "Genel Kullanım Bataryası 24V 72Ah (T15)",
   "config": "8S1P",
   "v_nom": "25,6",
   "ah": 72,
@@ -155,7 +155,7 @@
  },
  "p08": {
   "code": "CL24EM105-T16",
-  "name_tr": "Eklemli Manlift Lityum Batarya 24V 105Ah (T16)",
+  "name_tr": "Genel Kullanım Bataryası 24V 105Ah (T16)",
   "config": "8S1P",
   "v_nom": "25,6",
   "ah": 105,
@@ -178,7 +178,7 @@
  },
  "p09": {
   "code": "CL24EM210-T17",
-  "name_tr": "Eklemli Manlift Lityum Batarya 24V 210Ah (T17)",
+  "name_tr": "Genel Kullanım Bataryası 24V 210Ah (T17)",
   "config": "8S2P",
   "v_nom": "25,6",
   "ah": 210,
@@ -201,7 +201,7 @@
  },
  "p10": {
   "code": "CL48EM105-T17",
-  "name_tr": "Eklemli Manlift Lityum Batarya 48V 105Ah (T17)",
+  "name_tr": "Genel Kullanım Bataryası 48V 105Ah (T17)",
   "config": "16S1P",
   "v_nom": "51,2",
   "ah": 105,
@@ -224,7 +224,7 @@
  },
  "p11": {
   "code": "CL48EM210-T18",
-  "name_tr": "Eklemli Manlift Lityum Batarya 48V 210Ah (T18)",
+  "name_tr": "Genel Kullanım Bataryası 48V 210Ah (T18)",
   "config": "16S2P",
   "v_nom": "51,2",
   "ah": 210,
@@ -247,7 +247,7 @@
  },
  "p12": {
   "code": "CL48ML315",
-  "name_tr": "Manlift Lityum Batarya 48V 315Ah",
+  "name_tr": "Genel Kullanım Bataryası 48V 315Ah",
   "config": "16S3P",
   "v_nom": "51,2",
   "ah": 315,
@@ -260,7 +260,7 @@
  },
  "p13": {
   "code": "CL48ML420",
-  "name_tr": "Manlift Lityum Batarya 48V 420Ah",
+  "name_tr": "Genel Kullanım Bataryası 48V 420Ah",
   "config": "16S4P",
   "v_nom": "51,2",
   "ah": 420,
@@ -394,7 +394,7 @@
  },
  "p20": {
   "code": "CL24ML304",
-  "name_tr": "Manlift Lityum Batarya 24V 304Ah",
+  "name_tr": "Genel Kullanım Bataryası 24V 304Ah",
   "config": "8S1P",
   "v_nom": "25,6",
   "ah": 304,

@@ -6,9 +6,9 @@
 "use strict";
 const DILLER=["tr","en","es"], LOC={tr:"tr-TR",en:"en-US",es:"es-ES"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TUR={tr:{FORKLIFT:"Forklift Aküsü",TRANSPALET:"Transpalet Aküsü",EM:"Eklemli Manlift Aküsü",ML:"Manlift Aküsü",ESS:"Enerji Depolama Ünitesi","E-BIKE":"E-Bike Aküsü",X:"Lityum Akü"},
-  en:{FORKLIFT:"Forklift Battery",TRANSPALET:"Pallet Truck Battery",EM:"Articulated Manlift Battery",ML:"Manlift Battery",ESS:"Energy Storage Unit","E-BIKE":"E-Bike Battery",X:"Lithium Battery"},
-  es:{FORKLIFT:"Batería para carretilla",TRANSPALET:"Batería para transpaleta",EM:"Batería para plataforma articulada",ML:"Batería para plataforma",ESS:"Unidad de almacenamiento de energía","E-BIKE":"Batería para e-bike",X:"Batería de litio"}};
+const TUR={tr:{FORKLIFT:"Forklift Aküsü",TRANSPALET:"Transpalet Aküsü",GK:"Genel Kullanım Bataryası",ESS:"Enerji Depolama Ünitesi","E-BIKE":"E-Bike Aküsü",X:"Lityum Akü"},
+  en:{FORKLIFT:"Forklift Battery",TRANSPALET:"Pallet Truck Battery",GK:"General Purpose Battery",ESS:"Energy Storage Unit","E-BIKE":"E-Bike Battery",X:"Lithium Battery"},
+  es:{FORKLIFT:"Batería para carretilla",TRANSPALET:"Batería para transpaleta",GK:"Batería de uso general",ESS:"Unidad de almacenamiento de energía","E-BIKE":"Batería para e-bike",X:"Batería de litio"}};
 const L={tr:{ust:"TEKNİK VERİ SAYFASI",urun:"Ürün",cfg:"Konfigürasyon",bf:"Birim fiyat",adet:"Adet",top:"Toplam",kosul:"USD, KDV hariç · Adana fabrika teslim (EXW)",br:"Teknik broşür"},
   en:{ust:"TECHNICAL DATA SHEET",urun:"Product",cfg:"Configuration",bf:"Unit price",adet:"Quantity",top:"Total",kosul:"USD, excl. VAT · ex-works Adana (EXW)",br:"Technical brochure"},
   es:{ust:"FICHA TÉCNICA",urun:"Producto",cfg:"Configuración",bf:"Precio unitario",adet:"Cantidad",top:"Total",kosul:"USD, sin IVA · en fábrica Adana (EXW)",br:"Folleto técnico"}};
@@ -33,7 +33,7 @@ const link=(a,d)=>`assets/brosur/${a}_${d}.pdf`, abs=p=>new URL(p,location.href)
 const spek=u=>SPEK[u.id]||null, kod=u=>(spek(u)||{}).code||"";
 const metin=(sp,d)=>(d==="tr"?sp.spec_tr:d==="en"?sp.spec_en:sp.spec_es)||sp.spec_en||sp.spec_tr||"";
 function ad(u,d){ if(u.hazir) return (d==="en"?u.ad_en:d==="es"?u.ad_es:u.ad)||u.ad;
-  const ek=/^Eklemli Manlift/i.test(u.ad), t=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim(), k=u.grup==="MANLIFT / TEMİZLİK"?(ek?"EM":"ML"):(TUR[d][u.grup]?u.grup:"X");
+  const t=Genel.temel(u.ad).replace(/\s*\(T\d+\)\s*$/,"").trim(), k=Genel.mi(u)?"GK":(TUR[d][u.grup]?u.grup:"X");
   return "Cataless "+t+" "+TUR[d][k]; }
 const metinU=(u,sp,d)=>typeof Ops==="undefined"?metin(sp,d):Ops.metin(u,metin(sp,d),d); // seçili opsiyon
 function fiyat(u){ if(!fiyatli||!ayar.fiyat) return null; const r=ayar.fiyat(u); return r&&r.f>0?{f:r.f,a:Math.max(1,Math.round(r.adet)||1)}:null; }
@@ -77,7 +77,7 @@ function sayfa(urunler,sektor){ const G=[...new Set(urunler.map(u=>u.grup))];
   return `<h1 class="view">TDS ve datasheet</h1><p class="lead">Ürünlerin teknik veri sayfaları (TDS) ve teknik broşürleri; Türkçe, İngilizce ve İspanyolca. TDS açılınca yazdırabilir ya da PDF olarak kaydedebilirsiniz. Bu belgelerde fiyat yer almaz.</p>`
   +G.map(g=>{ const S=urunler.filter(u=>u.grup===g&&spek(u)); if(!S.length) return "";
     return `<section class="sektor"><div class="sh"><h2>${esc(sektor[g]||g)}</h2><span class="note">${S.length} ürün</span></div><div class="panel"><div class="tablebox"><table class="t tds-liste"><thead><tr><th>Ürün</th><th>TDS</th><th>Datasheet (broşür)</th></tr></thead><tbody>
-    ${S.map(u=>{ tut(u); const br=URUN_BROSUR[u.id]||[]; return `<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(kod(u))}</div></td><td><div class="btns">${DILLER.map(d=>`<button type="button" class="btn sm" data-tdsac="${esc(u.id)}" data-d="${d}" data-fiyatsiz>${d.toUpperCase()}</button>`).join("")}</div></td>
+    ${S.map(u=>{ tut(u); const br=URUN_BROSUR[u.id]||[]; return `<tr><td><b>${esc(u.ad)}</b>${Genel.html(u)}<div class="note">${esc(kod(u))}</div></td><td><div class="btns">${DILLER.map(d=>`<button type="button" class="btn sm" data-tdsac="${esc(u.id)}" data-d="${d}" data-fiyatsiz>${d.toUpperCase()}</button>`).join("")}</div></td>
       <td>${br.length?br.map(a=>`<div class="btns" style="margin:2px 0;align-items:center">${DILLER.map(d=>brosurDugme(a,d)).join("")}<span class="note">${esc(BROSUR[a])}</span></div>`).join(""):'<span class="tds-yok">Broşürü yok</span>'}</td></tr>`; }).join("")}</tbody></table></div></div></section>`; }).join(""); }
 function yenile(){ for(const k of document.querySelectorAll("[data-tdskutu]")){ const u=U.get(k.dataset.tdskutu), acik=k.querySelector("details")?.open; if(!u) continue; k.innerHTML=ic(u); if(acik) k.querySelector("details").open=true; } }
 document.addEventListener("click",async e=>{ const t=e.target.closest&&e.target.closest("[data-tdsdil],[data-tdsac],[data-tdskopya]"); if(!t) return;

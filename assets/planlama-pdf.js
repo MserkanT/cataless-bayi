@@ -7,6 +7,7 @@
   const KEN=9, W=210-2*KEN, ALT=297-11;
   const f2=new Intl.NumberFormat("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}), fq=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:3}), f0=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0});
   const n2=v=>f2.format(v||0), yuz=v=>v==null||!isFinite(v)?"–":n2(v*100)+" %", tar=s=>String(s||"").slice(0,10).split("-").reverse().join("."), BOS="___ /___ /___";
+  const gy=t=>typeof Genel==="undefined"?t:Genel.yaz(t); // görünen ürün/sektör adı (assets/genel.js)
   let hazir=null;
   const js=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=YOL+src; s.onload=ok; s.onerror=()=>{ s.remove(); no(new Error(src)); }; document.head.appendChild(s); });
   async function b64(ad){ const r=await fetch(YOL+ad); if(!r.ok) throw new Error(ad); const u=new Uint8Array(await r.arrayBuffer()); let t=""; for(let i=0;i<u.length;i+=8192) t+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(t); }
@@ -54,7 +55,7 @@
       columnStyles:{0:{cellWidth:8,...orta},1:{fontStyle:"bold"},2:{cellWidth:21},3:{cellWidth:14,...orta},4:{cellWidth:12,...orta},5:{cellWidth:22,...orta},6:{cellWidth:kt,...sag},7:{cellWidth:20,...sag},8:{cellWidth:ke,...sag}},
       body:al.length?al.map((k,i)=>[i+1,k.ad,"",fq.format(k.alinacak),k.birim,k.amac,tl(k.tutar),us(k.tutar),eu(k.tutar)]):[[{content:"Satın alınacak malzeme yok.",colSpan:9,styles:orta}]]});
     // toplam, gerekçe ve imza birlikte kalsın; tek başına toplam satırı sonraki sayfaya düşmesin
-    const liste=s.urunler.map(u=>`${u.ad} (${u.model}) × ${f0.format(u.adet)}`).join(" · ");
+    const liste=s.urunler.map(u=>gy(`${u.ad} (${u.model}) × ${f0.format(u.adet)}`)).join(" · ");
     B.yer(39+3*Math.ceil(liste.length/125)); const t={fontStyle:"bold",fillColor:A,halign:"right"};
     B.tablo({columnStyles:{0:{cellWidth:W-20-kt-ke},1:{cellWidth:kt},2:{cellWidth:20},3:{cellWidth:ke}},body:[[{content:"Toplam:",styles:{...sag,fontStyle:"bold",lineWidth:0}},{content:tl(top),styles:t},{content:n2(top)+" $",styles:t},{content:eu(top),styles:t}]]});
     B.y+=2; B.tablo({styles:{halign:"center",fontSize:7.5},head:[["AYRINTILI TALEP GEREKÇESİ"]],body:[[`Üretim planı kapsamındaki malzeme ihtiyacıdır. Satış için ${f0.format(say("SATIŞ"))} adet, stok için ${f0.format(say("STOK"))} adet ürün üretilecek / temin edilecektir.\n`+
@@ -64,7 +65,7 @@
   }
 
   function rapor(s,B,oranAd){
-    const T=s.toplam, f=s.form||{}, orta={halign:"center"}, sag={halign:"right"}, ad=u=>`${u.grup} – ${u.ad} (${u.model})`, d=B.d;
+    const T=s.toplam, f=s.form||{}, orta={halign:"center"}, sag={halign:"right"}, ad=u=>gy(`${u.grup} – ${u.ad} (${u.model})`), d=B.d;
     B.bas("ÜRETİM – SATIŞ – KÂRLILIK ÖZETİ",[["Tarih:",tar(s.tarih)],["Talep No:",s.no],["Hazırlayan:",f.gorev]]);
     const kp=[["ÜRETİLECEK",f0.format(T.adet)+" adet"],["TOPLAM MALİYET",n2(T.maliyet)+" $"],["TOPLAM SATIŞ",n2(T.satis)+" $"],["TOPLAM KÂR",n2(T.kar)+" $",T.kar<0?KIR:YES],["KÂRLILIK",yuz(T.satis?T.kar/T.satis:null)]], w=W/5;
     d.setDrawColor(...G); d.rect(KEN,B.y,W,11.5); kp.forEach(([a,b,c],i)=>{ const x=KEN+i*w; if(i) d.line(x,B.y,x,B.y+11.5); B.yaz(a,x+2,B.y+3.4,{f:6,c:[85,85,85],b:1}); B.yaz(b,x+2,B.y+7.8,{f:10,b:1,c:c||N}); }); B.y+=14.2;

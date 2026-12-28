@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/ortak.css">
 <script src="assets/paket.js"></script>
 <script src="assets/tds.js"></script>
+<script src="assets/genel.js"></script>
 <script src="assets/opsiyon.js"></script>
 <style>
 .merdiven{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -40,7 +41,7 @@ const fin=v=>v==null||v===""?"":String(+(+v).toFixed(6)).replace(".",",");
 const trDate=s=>{ if(!s) return "–"; const [y,m,d]=String(s).slice(0,10).split("-"); return d+"."+m+"."+y; };
 let toastT; const toast=m=>{ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3200); };
 const setSync=(c,t)=>{ $("#sync").className="sync "+c; $("#syncText").textContent=t; };
-const SEKTOR={"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Manlift / Temizlik","ESS":"Enerji Depolama (ESS)","E-BIKE":"E-Bike / Hafif Mobilite","ŞARJ ALETİ":"Şarj Aletleri"};
+const SEKTOR={"FORKLIFT":"Forklift","TRANSPALET":"Transpalet / İstif","MANLIFT / TEMİZLİK":"Genel Kullanım Bataryası","ESS":"Enerji Depolama (ESS)","E-BIKE":"E-Bike / Hafif Mobilite","ŞARJ ALETİ":"Şarj Aletleri"};
 const bilgi=u=>u.hazir?[u.V,u.A].filter(Boolean).join(" · ")||"Hazır ürün":nf2.format(u.kwh)+" kWh"; // hazır ürün: şarj aleti, ESS aksesuarı
 const kod=new URLSearchParams(location.search).get("k")||"";
 const P="cataless-satici-"+kod+"-";
@@ -81,12 +82,12 @@ function render(){
   let tA=0,tS=0,tK=0,n=0; const sec=[];
   const bolum=gruplar.map(g=>{ const secili=g.u.filter(u=>S.sepet[u.id]!=null);
     const kart=g.u.map(u=>{ const on=S.sepet[u.id]!=null, r=hesap(u);
-      return `<button type="button" class="pcard" data-sec="${esc(u.id)}" aria-pressed="${on}"><span class="tik">✓</span><span class="pt">${esc(u.ad)}</span><span class="pm">${esc(u.model)}</span>
+      return `<button type="button" class="pcard" data-sec="${esc(u.id)}" aria-pressed="${on}"><span class="tik">✓</span><span class="pt">${esc(u.ad)}</span>${Genel.html(u)}<span class="pm">${esc(u.model)}</span>
         <span class="ps">${u.hazir?`<span>${esc(bilgi(u))}</span>`:`<span>${esc(u.V||"")}</span>${u.Ah?`<span>${esc(u.Ah)}</span>`:""}<span>${nf2.format(u.kwh)} kWh</span>`}</span>
         <span class="pf"><span>Satış fiyatınız</span><b>${satYaz(u,r)}</b></span></button>`; }).join("");
     const det=secili.map(u=>{ const o=ozellik(u), r=hesap(u), a=Math.max(1,+S.sepet[u.id]||1); tA+=r.alis*a; tS+=r.sat*a; tK+=u.kwh*a; n+=a; sec.push([u,a,r]);
       const sp=u.spek||{}, metin=Ops.metin(u,S.dil==="en"?sp.spec_en:sp.spec_tr,S.dil);
-      return `<div class="dk"><div class="dh"><div class="grow"><h3>${esc(u.ad)}</h3><div class="note">${esc(SEKTOR[g.k]||g.k)} · ${esc(u.model)}</div></div><button class="btn sm" data-sec="${esc(u.id)}">Seçimden çıkar</button></div>
+      return `<div class="dk"><div class="dh"><div class="grow"><h3>${esc(u.ad)}</h3><div class="note">${esc(SEKTOR[g.k]||g.k)} · ${esc(u.model)}</div>${Genel.html(u,S.dil)}</div><button class="btn sm" data-sec="${esc(u.id)}">Seçimden çıkar</button></div>
         ${u.hazir?"":`<dl class="oz"><div><dt>Nominal gerilim</dt><dd>${esc(o.vnom)}</dd></div><div><dt>Kapasite</dt><dd>${esc(o.Ah)}</dd></div><div><dt>Enerji</dt><dd>${esc(o.kwh)}</dd></div><div><dt>Konfigürasyon</dt><dd>${esc(o.cfg)}</dd></div>
           <div><dt>Şarj / kesme gerilimi</dt><dd>${esc(o.vs)} / ${esc(o.vk)}</dd></div><div><dt>Kimya</dt><dd>${esc(o.kim)}</dd></div><div><dt>Hücre</dt><dd>${esc(o.hucre)}</dd></div><div><dt>Hücre sayısı</dt><dd>${esc(o.adet)}</dd></div></dl>`}
         ${ugHtml(sp,S.dil==="en")}${metin?`<details class="teknik" open><summary><span>Teknik özellikler</span><span class="seg dil" role="group" aria-label="Dil"><button type="button" data-dil="tr" aria-pressed="${S.dil==="tr"}">TR</button><button type="button" data-dil="en" aria-pressed="${S.dil==="en"}">EN</button></span></summary><div class="spek">${spekHtml(metin)}</div></details>`:""}${Tds.kutu(u)}${Ops.html(u,"Şarj aleti",o=>o.dahil?"standart, fiyata dahil":"+"+usd(o.fark)+(gm()?" maliyet":" alış"))}
@@ -126,7 +127,7 @@ function topluSayfa(){ let g=null; const bos=S.D.urunler.filter(u=>!karVar(u)).l
   ${bos?`<div class="banner warn" style="margin:0 16px 12px">${bos} ürünün fiyatı yok. Genel kâr yazın ya da ürüne özel fiyat girin.</div>`:""}
   <div class="tablebox"><table class="t"><thead><tr><th>Ürün</th><th class="num">${M().alis}</th><th>Kâr %</th><th>Satış fiyatı ($)</th><th class="num">Kâr ($)</th><th class="num">KDV dahil</th></tr></thead><tbody>
   ${S.D.urunler.map(u=>{ const r=hesap(u), v=karVar(u), b=u.grup!==g?`<tr class="grp"><td colspan="6">${esc(SEKTOR[u.grup]||u.grup)}</td></tr>`:""; g=u.grup;
-    return b+`<tr><td><b>${esc(u.ad)}</b><div class="note">${esc(u.hazir?bilgi(u):u.model+" · "+bilgi(u))}</div>${Ops.ekler(u).map(o=>`<div class="note">${esc(o.kisa)} ile: <b>${v?usd(hesap(u,o).sat):"alış "+usd(hesap(u,o).alis)}</b></div>`).join("")}</td><td class="num">${usd(r.alis)}</td>
+    return b+`<tr><td><b>${esc(u.ad)}</b>${Genel.html(u)}<div class="note">${esc(u.hazir?bilgi(u):u.model+" · "+bilgi(u))}</div>${Ops.ekler(u).map(o=>`<div class="note">${esc(o.kisa)} ile: <b>${v?usd(hesap(u,o).sat):"alış "+usd(hesap(u,o).alis)}</b></div>`).join("")}</td><td class="num">${usd(r.alis)}</td>
       <td><input class="inp" style="width:84px" id="rk-${esc(u.id)}" data-rkar="${esc(u.id)}" aria-label="${esc(u.ad)} kâr yüzdesi" inputmode="decimal" placeholder="${S.kar==null?"":esc(fin(S.kar))}" value="${rkYaz(u.id)}"></td>
       <td><input class="inp" style="width:112px" id="sf-${esc(u.id)}" data-sfiyat="${esc(u.id)}" aria-label="${esc(u.ad)} satış fiyatı" inputmode="decimal" value="${v?fin(r.sat.toFixed(2)):""}"></td>
       <td class="num"${r.kar<0?' style="color:var(--bad)"':""}>${v?usd(r.kar):"–"}</td><td class="num">${v?usd(r.kdvli):"–"}</td></tr>`; }).join("")}</tbody></table></div></div>
@@ -139,7 +140,7 @@ function teklifTablosu(liste){ const en=S.dil==="en", kdv=+S.kdv||0, n2=en?nf2en
   return {metin:[H,...R,...T.map(([l,v])=>["","","","",l,v])].map(x=>x.join("\t")).join("\n"),
     html:`<table style="border-collapse:collapse;font-family:Arial;font-size:10pt"><tr>${H.map(h=>`<th style="border:1px solid #999;padding:5px 8px;background:#1F2D64;color:#fff">${esc(h)}</th>`).join("")}</tr>${R.map(x=>`<tr>${x.map((c,i)=>td(c,i>2)).join("")}</tr>`).join("")}${T.map(([l,v],i)=>`<tr><td colspan="5" style="border:1px solid #999;padding:4px 8px;text-align:right;${i===2?"font-weight:bold;":""}">${esc(l)}</td>${td(v,1,i===2)}</tr>`).join("")}</table>`}; }
 const karsiz=liste=>{ if(!ic()) return false; const b=liste.find(([u])=>!karVar(u)); if(b) toast("Önce kâr ya da satış fiyatı girin: "+b[0].ad); return !!b; };
-const SEKTOR_EN={"FORKLIFT":"Forklift","TRANSPALET":"Pallet Truck / Stacker","MANLIFT / TEMİZLİK":"Aerial Work Platform / Cleaning","ESS":"Energy Storage (ESS)","E-BIKE":"E-Bike / Light Mobility","ŞARJ ALETİ":"Battery Chargers"};
+const SEKTOR_EN={"FORKLIFT":"Forklift","TRANSPALET":"Pallet Truck / Stacker","MANLIFT / TEMİZLİK":"General Purpose Battery","ESS":"Energy Storage (ESS)","E-BIKE":"E-Bike / Light Mobility","ŞARJ ALETİ":"Battery Chargers"};
 const nf2en=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 function teklifMetni(liste){ // liste: [[urun, adet]]; yalnız müşteriye gidecek bilgiler (alış ve kâr yok)
   const en=S.dil==="en", kdv=+S.kdv||0, kur=+S.kur||0, para=v=>en?"USD "+nf2en.format(v):nf2.format(v)+" $";
@@ -158,9 +159,9 @@ function teklifMetni(liste){ // liste: [[urun, adet]]; yalnız müşteriye gidec
   if(kur) L.push(en?"TRY equivalent (excl. VAT): "+nf2.format(top*kur)+" TRY (rate "+nf2.format(kur)+")":"TL karşılığı (KDV hariç): "+tl(top*kur)+" (kur "+nf2.format(kur)+")");
   L.push(en?"Prices in USD. Delivery: ex-works Adana factory; freight not included.":"Fiyatlar USD'dir. Teslim: Adana fabrika teslim, nakliye fiyata dahil değildir.");
   return L.join("\n"); }
-function urunAdi(u,en){ if(u.hazir) return en?u.ad_en||u.ad:u.ad; const eklemli=/^Eklemli Manlift/i.test(u.ad), temel=u.ad.replace(/^Eklemli Manlift\s*/i,"").replace(/\s*\(T\d+\)\s*$/,"").trim();
+function urunAdi(u,en){ if(u.hazir) return en?u.ad_en||u.ad:u.ad; const temel=Genel.temel(u.ad).replace(/\s*\(T\d+\)\s*$/,"").trim();
   const tur={"FORKLIFT":en?"Forklift Battery":"Forklift Aküsü","TRANSPALET":en?"Pallet Truck Battery":"Transpalet Aküsü",
-    "MANLIFT / TEMİZLİK":eklemli?(en?"Articulated Boom Lift Battery":"Eklemli Manlift Aküsü"):(en?"Aerial Work Platform Battery":"Manlift Aküsü"),
+    "MANLIFT / TEMİZLİK":en?"General Purpose Battery":"Genel Kullanım Bataryası",
     "ESS":en?"Energy Storage Unit":"Enerji Depolama Ünitesi","E-BIKE":en?"E-Bike Battery":"E-Bike Aküsü"}[u.grup]||(en?"Lithium Battery":"Lityum Akü");
   return "Cataless "+temel+" "+tur; }
 const secilenler=()=>S.D.urunler.filter(u=>S.sepet[u.id]!=null).map(u=>[u,Math.max(1,+S.sepet[u.id]||1)]);
@@ -204,7 +205,7 @@ function kilitEkrani(hata){ S.D=null; $("#tabs").innerHTML=""; $("#altBaslik").t
 async function ac(pw,hatirla){ let d; try{ d=await coz(KILIT,pw); }catch(_){ return false; } try{ (hatirla?localStorage:sessionStorage).setItem(SK,pw); }catch(_){} S.D=d; await goster(); return true; }
 document.addEventListener("submit",async e=>{ if(e.target.id!=="kilit") return; e.preventDefault(); const b=e.target.querySelector("button"), pw=$("#sifre").value.trim(), h=$("#hatirla").checked; b.disabled=true; b.textContent="Açılıyor…"; if(!await ac(pw,h)) kilitEkrani(true); });
 document.addEventListener("click",e=>{ if(!e.target.closest("[data-cikis]")) return; e.preventDefault(); try{ localStorage.removeItem(SK); sessionStorage.removeItem(SK); }catch(_){} kilitEkrani(false); });
-async function goster(){ await Tds.yukle(); $("#altBaslik").textContent=S.D.bayi+(ic()?"":" · Satış"); document.title="CATALESS · "+S.D.bayi+(ic()?"":" satış"); setSync("ok","Fiyat listesi güncel · "+trDate(S.D.guncelleme)); render(); }
+async function goster(){ Genel.duzelt(S.D.urunler); await Tds.yukle(); $("#altBaslik").textContent=S.D.bayi+(ic()?"":" · Satış"); document.title="CATALESS · "+S.D.bayi+(ic()?"":" satış"); setSync("ok","Fiyat listesi güncel · "+trDate(S.D.guncelleme)); render(); }
 async function yukle(){ if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err","Geçersiz link"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Bu link eksik ya da hatalı.</b><br>Bayinizden satış linkini yeniden isteyin.</div></div>`; return; }
   try{ const r=await fetch("data/satici/"+kod+".json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw r.status; const j=await r.json();
     if(j.sifreli){ KILIT=j; let pw=null, kal=false; try{ pw=localStorage.getItem(SK); kal=!!pw; pw=pw||sessionStorage.getItem(SK); }catch(_){} if(!(pw&&await ac(pw,kal))) kilitEkrani(false); return; }

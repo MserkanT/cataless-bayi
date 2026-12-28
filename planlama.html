@@ -24,7 +24,7 @@ async function coz(v,pw){
   const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:v.iter,hash:"SHA-256"},km,384));
   const key=await crypto.subtle.importKey("raw",bits.slice(0,32),"AES-CBC",false,["decrypt"]);
   return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-CBC",iv:bits.slice(32)},key,ct)); }
-function ac(html){ document.open(); document.write(html); document.close(); }
+function ac(html){ html=html.replace("</title>",'</title><script src="assets/genel.js"><\/script><script>Genel.izle()<\/script>'); document.open(); document.write(html); document.close(); }
 function kilit(hata){
   $("#app").innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><div class="ph"><h2>Üretim Planlama · şifre</h2></div>
     <form id="kilit" class="pb" style="display:flex;flex-direction:column;gap:12px">
