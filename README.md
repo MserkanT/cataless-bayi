@@ -17,6 +17,7 @@ Yayın: https://mserkant.github.io/cataless-bayi/
 - `cataless-uretim-recete/bayi-veri/bayiler.json` — bayi başına `oran` (sektör), `istisna` (ürün id → $), `minKar` (sektör), `kod` (satıcı linki)
 - `assets/tds.js` — ürün TDS'si (yazdır / PDF) ve broşür (datasheet) bağlantıları: bayi, satıcı ve anlaşma sayfalarında ortak
 - `data/spek.json` — teknik özellikler
+- `data/teklif/<kod>.json` — bayinin teklif formatı (logo, şirket, banka); `marka` varsa TDS ve broşürler bayi logosuyla çıkar. Bayi logolu broşür: `MARKA=vt python3 scripts/brosur_uret.py` → `assets/vt/brosur/`
 - `data/satici/<kod>.json` — **üretilir**: `python3 scripts/satici_uret.py`
 
 ## Bayi anlaşması güncelleme

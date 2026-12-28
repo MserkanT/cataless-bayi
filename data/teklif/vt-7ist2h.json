@@ -1,5 +1,6 @@
 {
  "logo": "assets/vt/logo.png",
+ "marka": {"ad": "VT Industrial", "dosya": "VT", "brosur": "assets/vt/brosur"},
  "sirket": ["VT Industrial Solution S.L.", "C\\ Valle de Tobalina, 10, 09001", "Burgos, España", "Tfno.: +34 947 496 037", "NIF/VAT: B44709160", "Web: www.vtindustrial.es", "E-Mail: pedidos@vtindustrial.es"],
  "kimlik": [["NIF/VAT/EORI", "ESB44709160"], ["REX Nº", "ESREX18694"]],
  "sicil": "VT Industrial Solution S.L. inscrita en el Registro Mercantil de Burgos, Tomo 807, Libro 598, Sección 8, Folio 197, Hoja BU 19275, Inscripción 1 - NIF: B44709160",

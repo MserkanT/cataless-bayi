@@ -1,14 +1,22 @@
 """Cataless teknik broşürleri (TR / EN / ES) — 2 sayfa A4 PDF.
 Kullanım: python3 scripts/brosur_uret.py [aile ...]
 Çıktı: assets/brosur/<aile>_<dil>.pdf   (Google Chrome headless ile basılır)
+Bayi markalı sürüm: MARKA=vt python3 scripts/brosur_uret.py → üstte bayinin logosu, altta Cataless; çıktı assets/vt/brosur/
 Kaynak görseller: scripts/brosur_kaynak/ (fotoğraf, logo, sertifika küçük resimleri) ve assets/urun/ (3D görünüşler)."""
-import os, sys, subprocess, html, tempfile
+import os, sys, shutil, subprocess, html, tempfile
 
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KAY = os.path.join(KOK, "scripts", "brosur_kaynak")
 URUN = os.path.join(KOK, "assets", "urun")
-CIKTI = os.path.join(KOK, "assets", "brosur")
+# MARKA: bayi kısa adı → (üst satır, dosya başlığı). Logo: assets/<marka>/logo.png (beyaz zeminli)
+MARKALAR = {"vt": ("VT INDUSTRIAL SOLUTION S.L.", "VT Industrial")}
+MARKA = os.environ.get("MARKA", "")
+UST_SATIR, BASLIK = MARKALAR[MARKA] if MARKA else ("CATALESS ENERGY STORAGE SYSTEMS", "Cataless")
+LOGO1 = os.path.join(KOK, "assets", MARKA, "logo.png") if MARKA else os.path.join(KAY, "logo_beyaz_t.png")
+LOGO2 = LOGO1 if MARKA else os.path.join(KAY, "logo_renkli.png")
+CIKTI = os.path.join(KOK, "assets", MARKA, "brosur") if MARKA else os.path.join(KOK, "assets", "brosur")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+if not os.path.exists(CHROME): CHROME = shutil.which("google-chrome") or shutil.which("chromium") or CHROME
 DILLER = ("tr", "en", "es")
 
 
@@ -356,6 +364,7 @@ body{margin:0;font-family:'Poppins',sans-serif;color:#1b2340;-webkit-print-color
 .hero{height:100mm;background:linear-gradient(135deg,#1c2a5e 0%,#283a7c 60%,#22306a 100%);color:#fff;padding:14mm 14mm 0;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:52mm;top:-20mm;width:22mm;height:240mm;background:linear-gradient(180deg,rgba(230,120,60,.0),rgba(230,120,60,.35));transform:rotate(25deg)}
 .hero .logo{height:14mm}
+.hero .logo.bayi{height:21mm;background:#fff;border-radius:2.5mm;padding:2mm 4mm;margin:-3.5mm 0;display:block}
 .rozet{position:absolute;right:14mm;top:10mm;width:25mm;height:25mm;border:2.2px solid #e5783a;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .rozet b{font-size:20pt;font-weight:800;line-height:1}.rozet span{font-size:6pt;letter-spacing:.08em;font-weight:600;margin-top:1mm;text-align:center}
 .eyebrow{margin-top:10mm;font-size:7.4pt;letter-spacing:.42em;color:#aab4d8;font-weight:600}
@@ -451,9 +460,9 @@ def sayfa1(f, d):
     foto = f.get("foto") and os.path.join(KAY, f["foto"]) or os.path.join(URUN, f["foto_render"])
     st = "".join(f"<div><b>{e(num(a, d))}{f'<small>{e(t(b, d))}</small>' if t(b, d) else ''}</b><span>{e(t(c, d))}</span></div>" for a, b, c in f["stat"])
     return f"""<section class="pg"><div class="hero">
-<img class="logo" src="file://{KAY}/logo_beyaz_t.png">
+<img class="logo{' bayi' if MARKA else ''}" src="file://{LOGO1}">
 <div class="rozet"><b>{e(f['rozet'][0])}</b><span>{e(t(f['rozet'][1], d))}</span></div>
-<div class="eyebrow">CATALESS ENERGY STORAGE SYSTEMS</div>
+<div class="eyebrow">{UST_SATIR}</div>
 <h1>{e(t(f['baslik'], d))}<em>{e(t(B, d))}</em></h1>
 <div class="alt">{e(t(f['alt'], d))}</div>
 {f'<div class="banner">{t(O["banner"], d)}</div>' if f.get('banner') else ''}
@@ -510,7 +519,7 @@ def sayfa2(f, d):
 <div><div class="chips"><span>CE</span><span>IEC 62133-1</span><span>IEC 62619:2022</span><span>UN 38.3</span><span>EN 61000-6-1 / -3</span></div><div class="ctxt">{e(t(O['cert_txt'], d))}</div></div></div>"""
     notlar = "" if f.get("uyum") else "".join(f"› {e(t(n, d))}<br>" for n in f.get("notlar", []))
     ad = t(f["kisa"], d)
-    return f"""<section class="pg"><div class="bas2"><img src="file://{KAY}/logo_renkli.png"><div><b>{e(ad)}</b><span>LiFePO4 {e(t(L('Lityum Akü', 'Lithium Battery', 'Batería de litio'), d))}</span></div></div>
+    return f"""<section class="pg"><div class="bas2"><img src="file://{LOGO2}"{' style="height:14mm;margin:-2mm 0 -1mm"' if MARKA else ''}><div><b>{e(ad)}</b><span>LiFePO4 {e(t(L('Lityum Akü', 'Lithium Battery', 'Batería de litio'), d))}</span></div></div>
 <div class="ic">{govde}{cert}<div class="notlar">{notlar}</div></div>
 <div class="ayak"><div><h4>{e(t(O['merkez'], d))}</h4><p>{'<br>'.join(ADRES['merkez'])}</p></div><div><h4>{e(t(O['fabrika'], d))}</h4><p>{'<br>'.join(ADRES['fabrika'])}</p></div>
 <div><h4>{e(t(O['iletisim'], d))}</h4><p>{e(t(O['tel'], d))}<br>{e(t(O['eposta'], d))} : info@cataless.com<br>cataless.com</p></div>
@@ -519,7 +528,7 @@ def sayfa2(f, d):
 
 def uret(aile, d, tmp):
     f = F[aile]
-    doc = f"""<!doctype html><html lang="{d}"><head><meta charset="utf-8"><title>Cataless · {e(t(f['kisa'], d))} · {e(t(O['brosur'], d))}</title>
+    doc = f"""<!doctype html><html lang="{d}"><head><meta charset="utf-8"><title>{BASLIK} · {e(t(f['kisa'], d))} · {e(t(O['brosur'], d))}</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>{CSS}</style></head>
 <body>{sayfa1(f, d)}{sayfa2(f, d)}</body></html>"""
     hp = os.path.join(tmp, f"{aile}_{d}.html"); open(hp, "w", encoding="utf-8").write(doc)

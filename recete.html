@@ -65,6 +65,7 @@ textarea.inp{font:inherit;font-size:14px;resize:vertical}
 .tks-ust{display:flex;gap:8px;align-items:center;margin-bottom:8px}.tks-ust .grow{flex:1}.tks-tut{font-weight:700;font-variant-numeric:tabular-nums}
 .tks-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 10px}.tks-g .r{grid-column:span 1}.tks-g .d{grid-column:span 3}.tks-g .d2{grid-column:span 4}.tks-g .e{grid-column:span 2}
 @media (max-width:760px){.tks-g{grid-template-columns:repeat(2,minmax(0,1fr))}.tks-g .d,.tks-g .d2{grid-column:span 2}.tks-g .e,.tks-g .r{grid-column:span 1}}
+.tks-sj{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}.tka select.inp{text-align:left}
 .tk-ekle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px}.tk-ekle .grow{flex:1}.tk-ekle select{max-width:340px}.tk-ekle label{display:flex;gap:6px;align-items:center;font-size:13px}
 @media print{header.top,.menu,.gezin,.btns,.tds-ust,.dil{display:none!important}.duzen{display:block}body{background:#fff}.panel{border-color:#ccc}}
 </style>
@@ -162,8 +163,10 @@ const BROSUR={forklift48:{tr:"48V Forklift",en:"48V Forklift",es:"Carretilla 48V
 const URUN_BROSUR={p01:["forklift48"],p02:["forklift48"],p03:["forklift80"],p04:["forklift80"],p21:["forklift80"],p05:["transpalet24"],p06:["transpalet24"],
   p07:["manlift","temizlik"],p08:["manlift","temizlik"],p09:["manlift","temizlik"],p10:["manlift"],p11:["manlift"],p12:["manlift"],p13:["manlift"],p20:["manlift","temizlik"],
   p14:["ess"],p15:["ess"],p16:["ess"],p17:["ess"]};
-const brosurLink=(a,d)=>`assets/brosur/${a}_${d}.pdf`;
-const brosurSatir=a=>`<div class="br"><b>${esc(BROSUR[a][dil])}</b>${DILLER.map(d=>`<a class="btn sm${d===dil?" primary":""}" href="${brosurLink(a,d)}" download="CATALESS_${a}_${d.toUpperCase()}.pdf">${tx("indir")}<small>${d.toUpperCase()}</small></a>`).join("")}</div>`;
+// Bayi markası (data/teklif/<kod>.json → marka): TDS ve broşürlerin üstünde bayinin logosu, altında Cataless
+const marka=()=>(TK&&TK.marka)||null;
+const brosurLink=(a,d)=>`${marka()?marka().brosur:"assets/brosur"}/${a}_${d}.pdf`;
+const brosurSatir=a=>`<div class="br"><b>${esc(BROSUR[a][dil])}</b>${DILLER.map(d=>`<a class="btn sm${d===dil?" primary":""}" href="${brosurLink(a,d)}" download="${marka()?marka().dosya:"CATALESS"}_${a}_${d.toUpperCase()}.pdf">${tx("indir")}<small>${d.toUpperCase()}</small></a>`).join("")}</div>`;
 
 let D=null, C={grup:{},malzeme:{}}, SIFRELI=null;
 const SK="recete-sifre-"+kod;
@@ -243,7 +246,7 @@ function tdsMetin(u,d){
              en:["Product","Model","Configuration","Unit price","Quantity","Total","USD, excl. VAT · ex-works Adana (EXW)","Technical brochure"],
              es:["Producto","Modelo","Configuración","Precio unitario","Cantidad","Total","USD, sin IVA · en fábrica Adana (EXW)","Folleto técnico"]}[d];
   const ust={tr:"TEKNİK VERİ SAYFASI (TDS)",en:"TECHNICAL DATA SHEET (TDS)",es:"FICHA TÉCNICA (TDS)"}[d];
-  let s=`CATALESS — ${ust}\n${lab[0]}: ${urunAdi(u,d)}\n`+(kodu(u)?`${lab[1]}: ${kodu(u)}\n`:"")+(sp.config?`${lab[2]}: ${sp.config}\n`:"")+"\n"+govde;
+  let s=`${marka()?marka().ad:"CATALESS"} — ${ust}\n${lab[0]}: ${urunAdi(u,d)}\n`+(kodu(u)?`${lab[1]}: ${kodu(u)}\n`:"")+(sp.config?`${lab[2]}: ${sp.config}\n`:"")+"\n"+govde;
   if(tdsFiyat&&h){ const a=Math.max(1,Math.round(tdsAdet)||1); s+=`\n\n${lab[3]}: ${n2.format(h.f)} ${h.pb}`+(a>1?`\n${lab[4]}: ${a}\n${lab[5]}: ${n2.format(h.f*a)} ${h.pb}`:"")+`\n${lab[6].replace(/^USD/,h.pb)}`; }
   const b=(URUN_BROSUR[u.id]||[])[0]; if(b) s+=`\n\n${lab[7]}: ${new URL(brosurLink(b,d),location.href).href}`;
   return s; }
@@ -364,16 +367,16 @@ function yazdir(u,d){
   const ust={tr:"TEKNİK VERİ SAYFASI",en:"TECHNICAL DATA SHEET",es:"FICHA TÉCNICA"}[d], fy={tr:"Birim fiyat",en:"Unit price",es:"Precio unitario"}[d], ex={tr:"USD, KDV hariç · Adana fabrika teslim (EXW)",en:"USD, excl. VAT · ex-works Adana (EXW)",es:"USD, sin IVA · en fábrica Adana (EXW)"}[d];
   const a=Math.max(1,tdsAdet), tp={tr:["Adet","Toplam"],en:["Quantity","Total"],es:["Cantidad","Total"]}[d];
   const w=window.open("","_blank"); if(!w){ toast("Pop-up"); return; }
-  w.document.write(`<!doctype html><html lang="${d}"><head><meta charset="utf-8"><title>CATALESS · ${esc(kodu(u)||urunAdi(u,d))} · TDS</title>
+  w.document.write(`<!doctype html><html lang="${d}"><head><meta charset="utf-8"><title>${esc(marka()?marka().ad:"CATALESS")} · ${esc(kodu(u)||urunAdi(u,d))} · TDS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
 <style>@page{size:A4;margin:14mm}body{font-family:Saira,Arial,sans-serif;color:#1b2340;margin:0}header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e5783a;padding-bottom:8px}
-header img{height:40px}header div{text-align:right}header b{display:block;font-size:12px;letter-spacing:.2em;color:#e5783a}header span{font-size:11px;color:#6a7190}
+header img{height:${marka()?58:40}px}header div{text-align:right}header b{display:block;font-size:12px;letter-spacing:.2em;color:#e5783a}header span{font-size:11px;color:#6a7190}
 h1{font-size:22px;margin:16px 0 2px;color:#1f2d64}.kod{color:#6a7190;font-size:13px;margin-bottom:12px}.ust{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
 .ust img{width:100%;max-height:260px;object-fit:contain;border:1px solid #e3e6ef;border-radius:6px;padding:6px}h3{font-size:12.5px;color:#e5783a;margin:12px 0 4px;letter-spacing:.04em;text-transform:uppercase}
 table{width:100%;border-collapse:collapse;font-size:12.5px}td{padding:4px 6px;border-bottom:1px solid #eceef4}td:last-child{text-align:right;font-weight:600}tr.v td{background:#e5783a;color:#fff;font-weight:700}
 .fiyat{margin-top:16px;border:2px solid #1f2d64;border-radius:6px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}.fiyat b{font-size:22px}.fiyat small{display:block;color:#6a7190;font-size:11px}
 footer{margin-top:18px;font-size:10.5px;color:#6a7190;border-top:1px solid #e3e6ef;padding-top:6px;display:flex;justify-content:space-between}</style></head><body>
-<header><img src="${abs("assets/logo.png")}"><div><b>${ust}</b><span>${tarih(new Date().toISOString())}</span></div></header>
+<header><img src="${abs(marka()?TK.logo:"assets/logo.png")}" alt=""><div><b>${ust}</b><span>${tarih(new Date().toISOString())}</span></div></header>
 <h1>${esc(urunAdi(u,d))}</h1><div class="kod">${esc(kodu(u))}${sp.config?" · "+esc(sp.config):""}</div>
 <div class="ust">${sp.gorsel?`<div><img src="${abs(sp.gorsel)}"></div>`:""}<div>${bloklar.split("<h3>").slice(0,2).join("<h3>")}</div></div>${bloklar.split("<h3>").length>2?"<h3>"+bloklar.split("<h3>").slice(2).join("<h3>"):""}
 ${tdsFiyat&&h?`<div class="fiyat"><div>${fy}<small>${ex.replace(/^USD/,h.pb)}</small></div><div style="text-align:right"><b>${n2.format(h.f)} ${h.pb}</b>${a>1?`<small>${tp[0]}: ${a} · ${tp[1]}: ${n2.format(h.f*a)} ${h.pb}</small>`:""}</div></div>`:""}
@@ -385,7 +388,9 @@ ${tdsFiyat&&h?`<div class="fiyat"><div>${fy}<small>${ex.replace(/^USD/,h.pb)}</s
 let TK=null, TEK=null;
 const TKK="recete-teklif-"+kod;
 const TT={
- tr:{menu:"Teklif hazırla",lead:"Kendi teklif formatınızda, belirlediğiniz fiyat ve adetlerle teklif hazırlayın. Farklı Cataless ürünlerini ve kendi kalemlerinizi (ör. şarj cihazı) ekleyebilirsiniz. Teklif bu cihazda saklanır.",
+ tr:{menu:"Teklif hazırla",noNot:"Teklif no her yeni teklifte otomatik 1 artar. Numarayı elle değiştirirseniz sonraki teklif oradan devam eder.",teknik:"Teknik özellikleri teklife ekle",teknikNot:"Kalem satırında kısa özet, teklifin sonunda ürün başına tam teknik özellik tablosu",
+  sj:"Şarj aleti",sjModel:"Model (gerilim / akım)",sjSec:"Model seçin…",sjKendi:"Kendi şarj aletim (serbest)",sjV:"Gerilim (V)",sjA:"Akım (A)",sjBos:"Belirtilmedi",sjNot:"Yalnız seçtiğiniz özellikler teklife yazılır.",
+  lead:"Kendi teklif formatınızda, belirlediğiniz fiyat ve adetlerle teklif hazırlayın. Farklı Cataless ürünlerini ve kendi kalemlerinizi (ör. şarj cihazı) ekleyebilirsiniz. Teklif bu cihazda saklanır.",
   ust:"Teklif bilgileri",kalemler:"Kalemler",urunEkle:"Cataless ürünü ekle",ozelEkle:"+ Serbest kalem",sarjEkle:"+ Şarj cihazı",agirEkle:"+ Ekstra ağırlık / ambalaj",serbest:"Serbest kalem",mal:"Maliyet / adet",malSiz:"Sizin maliyetiniz / adet",marj:"Kâr %",karT:"Kâr / adet",teslimS:"Teslim tarihi / Delivery",teslimPh:"ör. 15/02/2027 veya 4-6 hafta",brutKar:"Toplam kâr (brüt, maliyeti girilen kalemler)",sec:"Ürün seçin…",adet:"Adet",ekle:"Ekle",sil:"Sil",yukari:"↑",
   ref:"Referans / Item",aciklama:"Açıklama / Description",detay:"Özellik satırı (ölçü, ağırlık, teknik detay)",ean:"EAN",kg:"Kg / adet",fiyat:"Birim fiyat",dto:"İndirim %",hs:"HS Code",tutar:"Tutar",
   bos:"Henüz kalem yok. Aşağıdan Cataless ürünü ya da serbest kalem ekleyin.",alt:"Teklif verisi (2. sayfa)",ind:"İndirim ve vergiler",bosSevk:"Boş bırakılırsa fatura adresiyle aynı",bosBrut:"Boşsa net ağırlık",
@@ -393,7 +398,9 @@ const TT={
   cl:"Cataless hesabı — yalnız sizde görünür, teklife yazılmaz",clNot:"Cataless ürünleri için teklifteki net birim fiyat (tüm indirimler düşülmüş) USD’ye çevrilir ve kâr anlaşmaya göre paylaşılır. Serbest kalemler bu hesaba girmez.",
   clOde:"Cataless’e ödenecek",vtKar:"Sizin kârınız",birimNet:"Net birim (USD)",maliyet:"Maliyet (USD)",toplam:"Toplam",teklifeEkle:"Teklife ekle",eklendi:"Teklife eklendi.",kurYok:"EUR teklif için kur bulunamadı; ürün sayfasında kuru girin.",
   muaf:"İhracat KDV muafiyeti notunu yaz",netOde:"Ödenecek toplam",fiyatsiz:"Fiyat 0: birim fiyatı girin."},
- en:{menu:"Prepare offer",lead:"Prepare an offer in your own offer format with the prices and quantities you set. You can add different Cataless products and your own items (e.g. a charger). The offer is stored on this device.",
+ en:{menu:"Prepare offer",noNot:"The offer number goes up by 1 with every new offer. If you edit it, the next offer continues from there.",teknik:"Add technical specifications to the offer",teknikNot:"Short summary on the item line, full specification table per product at the end of the offer",
+  sj:"Charger",sjModel:"Model (voltage / current)",sjSec:"Select model…",sjKendi:"My own charger (free item)",sjV:"Voltage (V)",sjA:"Current (A)",sjBos:"Not specified",sjNot:"Only the features you select are printed on the offer.",
+  lead:"Prepare an offer in your own offer format with the prices and quantities you set. You can add different Cataless products and your own items (e.g. a charger). The offer is stored on this device.",
   ust:"Offer details",kalemler:"Items",urunEkle:"Add Cataless product",ozelEkle:"+ Free item",sarjEkle:"+ Charger",agirEkle:"+ Extra weight / packaging",serbest:"Free item",mal:"Cost / pc",malSiz:"Your cost / pc",marj:"Margin %",karT:"Profit / pc",teslimS:"Delivery date",teslimPh:"e.g. 15/02/2027 or 4-6 weeks",brutKar:"Total profit (gross, items with cost)",sec:"Select product…",adet:"Qty",ekle:"Add",sil:"Remove",yukari:"↑",
   ref:"Referencia / Item",aciklama:"Descripción / Description",detay:"Detail line (dimensions, weight, specs)",ean:"EAN",kg:"Kg / pc",fiyat:"Unit price",dto:"Disc. %",hs:"HS Code",tutar:"Amount",
   bos:"No items yet. Add a Cataless product or a free item below.",alt:"Offer data (page 2)",ind:"Discounts and taxes",bosSevk:"Leave empty to use the Bill To address",bosBrut:"Empty = net weight",
@@ -401,7 +408,9 @@ const TT={
   cl:"Cataless account — visible only to you, not printed on the offer",clNot:"For Cataless products the net unit price in the offer (after all discounts) is converted to USD and the profit is shared as agreed. Free items are not included.",
   clOde:"Payable to Cataless",vtKar:"Your profit",birimNet:"Net unit (USD)",maliyet:"Cost (USD)",toplam:"Total",teklifeEkle:"Add to offer",eklendi:"Added to the offer.",kurYok:"No exchange rate for a EUR offer; enter the rate on a product page.",
   muaf:"Print the VAT-exempt export note",netOde:"Net to pay",fiyatsiz:"Price 0: enter the unit price."},
- es:{menu:"Preparar oferta",lead:"Prepare una oferta en su propio formato con los precios y cantidades que fije. Puede añadir distintos productos Cataless y sus propias partidas (p. ej. un cargador). La oferta se guarda en este dispositivo.",
+ es:{menu:"Preparar oferta",noNot:"El número de oferta aumenta en 1 con cada oferta nueva. Si lo modifica, la siguiente continúa desde ahí.",teknik:"Añadir especificaciones técnicas a la oferta",teknikNot:"Resumen en la línea de la partida y tabla completa por producto al final de la oferta",
+  sj:"Cargador",sjModel:"Modelo (tensión / corriente)",sjSec:"Seleccione modelo…",sjKendi:"Mi propio cargador (partida libre)",sjV:"Tensión (V)",sjA:"Corriente (A)",sjBos:"Sin especificar",sjNot:"En la oferta solo se imprimen las características que seleccione.",
+  lead:"Prepare una oferta en su propio formato con los precios y cantidades que fije. Puede añadir distintos productos Cataless y sus propias partidas (p. ej. un cargador). La oferta se guarda en este dispositivo.",
   ust:"Datos de la oferta",kalemler:"Partidas",urunEkle:"Añadir producto Cataless",ozelEkle:"+ Partida libre",sarjEkle:"+ Cargador",agirEkle:"+ Peso extra / embalaje",serbest:"Partida libre",mal:"Coste / ud.",malSiz:"Su coste / ud.",marj:"Margen %",karT:"Beneficio / ud.",teslimS:"Fecha de entrega / Delivery",teslimPh:"p. ej. 15/02/2027 o 4-6 semanas",brutKar:"Beneficio total (bruto, partidas con coste)",sec:"Seleccione producto…",adet:"Cant.",ekle:"Añadir",sil:"Quitar",yukari:"↑",
   ref:"Referencia / Item",aciklama:"Descripción / Description",detay:"Línea de detalle (medidas, peso, especificaciones)",ean:"EAN",kg:"Kg / ud.",fiyat:"Precio unitario",dto:"Dto. %",hs:"HS Code",tutar:"Importe",
   bos:"Aún no hay partidas. Añada un producto Cataless o una partida libre.",alt:"Datos de la oferta (página 2)",ind:"Descuentos e impuestos",bosSevk:"Vacío = igual que Datos Fiscales",bosBrut:"Vacío = peso neto",
@@ -416,17 +425,54 @@ const pbS=pb=>pb==="USD"?"$":"€";
 const tarihO=s=>{ const [y,m,d]=String(s||"").split("-"); return d?`${d}/${m}/${y}`:""; };
 const num=v=>{ const x=parse(v); return x==null?0:x; };
 
-function yeniTeklif(){ const v=TK.varsayilan||{}; return {no:(TK.no_onek||"")+"___",musteri:"[ ]",tarih:new Date().toISOString().slice(0,10),ref:"",incoterm:v.incoterm||"",gecerlilik:v.gecerlilik||"",
+/* Teklif no: her yeni teklifte sondaki sayı 1 artar (basamak sayısı korunur). Son numara bu cihazda saklanır. */
+const TNK="recete-teklif-no-"+kod;
+const noArtir=n=>{ const m=/^(.*?)(\d+)$/.exec(String(n||"").trim()); return m?m[1]+(BigInt(m[2])+1n).toString().padStart(m[2].length,"0"):null; };
+function siradakiNo(onceki){ let son=null; try{ son=localStorage.getItem(TNK); }catch(_){} return noArtir(onceki)||noArtir(son)||(TK.no_onek||"")+"001"; }
+const noSakla=()=>{ if(noArtir(TEK.no)) try{ localStorage.setItem(TNK,TEK.no.trim()); }catch(_){} };
+function yeniTeklif(onceki){ const v=TK.varsayilan||{}; return {no:siradakiNo(onceki),musteri:"[ ]",tarih:new Date().toISOString().slice(0,10),incoterm:v.incoterm||"",gecerlilik:v.gecerlilik||"",
   odemeSekli:v.odemeSekli||"",odemeKosul:v.odemeKosul||"",pb:v.pb||"EUR",fatura:"",sevk:"",palet:v.palet||"[ ]",mensei:v.mensei||"",koken:v.koken||"-",brut:"",teslim:v.teslim||"",
-  dtoPed:0,dtoPago:0,kdv:0,re:0,muaf:true,satirlar:[]}; }
-function tekYukle(){ try{ TEK=JSON.parse(localStorage.getItem(TKK)||"null"); }catch(_){ TEK=null; } if(!TEK||!Array.isArray(TEK.satirlar)) TEK=yeniTeklif(); }
+  dtoPed:0,dtoPago:0,kdv:0,re:0,muaf:true,teknik:true,satirlar:[]}; }
+function tekYukle(){ try{ TEK=JSON.parse(localStorage.getItem(TKK)||"null"); }catch(_){ TEK=null; } if(!TEK||!Array.isArray(TEK.satirlar)) TEK=yeniTeklif();
+  if(!noArtir(TEK.no)&&/_+$/.test(TEK.no||"_")) TEK.no=siradakiNo(); // eski "PVKC0000___" taslağı
+  if(TEK.teknik===undefined) TEK.teknik=true; delete TEK.ref;
+  for(const s of TEK.satirlar) if(!s.sarj&&(sarjMi(D&&D.urunler.find(u=>u.id===s.id))||(s.tip==="ozel"&&s.desc==="CARGADOR / CHARGER"))) s.sarj={};
+  noSakla(); tekYaz(); }
 const tekYaz=()=>{ try{ localStorage.setItem(TKK,JSON.stringify(TEK)); }catch(_){} };
 function fiyatPb(u,pb){ const x=fAl(fid(u)); if(!x) return 0; if(x.pb===pb) return x.f; const k=kur(); if(!k) return 0; return Math.round((pb==="EUR"?x.f/k:x.f*k)*100)/100; }
 function urunSatiri(u,adet){
   const sp=u.spek||{}, ol=sp.olcu_en?sp.olcu_en.replace(/×/g,"x"):"", kg=+sp.agirlik_kg||0;
   const ad=urunAdi(u,"en").replace(/^Cataless /,"").replace(/ (Forklift|Pallet|Articulated|Manlift|Energy)/," LiFePO4 $1");
-  const os=Ops.sec(u); return {tip:"urun",id:u.id,...(os?{ops:os.id}:{}),ref:kodu(u)||"",desc:(u.hazir?hazirAd(u,"en"):"Cataless "+(kodu(u)?kodu(u)+" ":"")+ad).toUpperCase(),det:[ol,kg?nfO.format(kg)+" kg/pc":"",os?"incl. "+Ops.ad(os,"en"):""].filter(Boolean).join(" - "),ean:"",
+  const os=Ops.sec(u); return {tip:"urun",id:u.id,...(os?{ops:os.id}:{}),...(sarjMi(u)?{sarj:{}}:{}),ref:kodu(u)||"",desc:sarjMi(u)?sarjAdi(u.V,u.A):(u.hazir?hazirAd(u,"en"):"Cataless "+(kodu(u)?kodu(u)+" ":"")+ad).toUpperCase(),det:[ol,kg?nfO.format(kg)+" kg/pc":"",os?"incl. "+Ops.ad(os,"en"):""].filter(Boolean).join(" - "),ean:"",
     adet:adet||1,kg,fiyat:fiyatPb(u,TEK.pb),dto:0,hs:u.hazir?(u.hs||""):(TK.varsayilan||{}).hs||"",teslim:""}; }
+/* Şarj aleti: katalogdaki model (gerilim/akım) + seçilen özellikler. Yalnız seçilenler teklife yazılır. */
+const sarjMi=u=>!!u&&u.grup==="ŞARJ ALETİ";
+const SJ=[
+ {k:"tip",ad:{tr:"Tip",en:"Type",es:"Tipo"},sec:{harici:{tr:"Harici",en:"External",es:"Externo"},obc:{tr:"Dahili (OBC)",en:"On-board (OBC)",es:"Integrado (OBC)"}}},
+ {k:"giris",ad:{tr:"Şebeke girişi",en:"AC input",es:"Entrada CA"},sec:{f1:{tr:"230 V AC, 1 faz",en:"230 V AC, 1-phase",es:"230 V CA, monofásica"},f3:{tr:"400 V AC, 3 faz",en:"400 V AC, 3-phase",es:"400 V CA, trifásica"}}},
+ {k:"soket",ad:{tr:"Çıkış konnektörü",en:"Output connector",es:"Conector de salida"},sec:{r80:"REMA 80A",r160:"REMA 160A",r320:"REMA DIN 320A",a50:"Anderson SB50",a175:"Anderson SB175",a350:"Anderson SB350",acik:{tr:"Açık uç / pabuç",en:"Open end / lugs",es:"Extremo abierto / terminales"}}},
+ {k:"kablo",ad:{tr:"Çıkış kablosu",en:"Output cable",es:"Cable de salida"},sec:{m2:"2 m",m3:"3 m",m5:"5 m",m10:"10 m"}},
+ {k:"hab",ad:{tr:"Haberleşme",en:"Communication",es:"Comunicación"},sec:{yok:{tr:"Yok",en:"None",es:"Sin comunicación"},can:"CAN Bus",rs:"RS485"}},
+ {k:"ip",ad:{tr:"Koruma sınıfı",en:"Protection class",es:"Grado de protección"},sec:{ip20:"IP20",ip21:"IP21",ip54:"IP54",ip65:"IP65",ip67:"IP67"}}];
+const dd=(v,d)=>v&&typeof v==="object"?v[d]:v;
+const ikiDil=(a,b)=>a===b?a:a+" / "+b;
+function sarjOz(s){ const j=s.sarj; if(!j) return []; const u=s.tip==="urun"&&D.urunler.find(x=>x.id===s.id), v=u?u.V:j.v?j.v+" V":"", a=u?u.A:j.a?j.a+" A":"", R=[];
+  if(v) R.push(["Tensión nominal","Nominal voltage",v]); if(a) R.push(["Corriente de carga","Charging current",a]);
+  for(const o of SJ){ const x=o.sec[j[o.k]]; if(x) R.push([o.ad.es,o.ad.en,ikiDil(dd(x,"es"),dd(x,"en"))]); } return R; }
+const sarjAdi=(v,a)=>{ const x=[v&&String(v).replace(/\s/g,""),a&&String(a).replace(/\s/g,"")].filter(Boolean).join(" "); return x?`CARGADOR DE BATERÍA ${x} / BATTERY CHARGER ${x}`:"CARGADOR / CHARGER"; };
+function sarjModel(s,id){ const u=D.urunler.find(x=>x.id===id);
+  if(u){ s.tip="urun"; s.id=u.id; s.desc=sarjAdi(u.V,u.A); s.hs=u.hs||s.hs; s.fiyat=fiyatPb(u,TEK.pb); delete s.sarj.kendi; }
+  else { if(s.tip==="urun") s.fiyat=0; s.tip="ozel"; delete s.id; s.sarj.kendi=id==="kendi"?1:0; s.desc=s.sarj.kendi?sarjAdi(s.sarj.v&&s.sarj.v+"V",s.sarj.a&&s.sarj.a+"A"):sarjAdi(); } }
+/* Ürünün teknik özellikleri (ES + EN eşli). Teklif satırı eklendiği andaki opsiyonla kalır. */
+function spekSatir(s,u,d){ const o=u.ops?Ops.bul(u,s.ops):null, t=spekMetin(u.spek||{},d);
+  return String(t).split(/\n\s*\n/).slice(1).map(b=>{ const L=b.split("\n"), h=L.shift(), it=[];
+    for(const l of L){ if(/^\s*•/.test(l)) it.push(o&&/24V 50A/.test(l)?l.replace(/^\s*•\s*/,"").replace(/:.*$/,": "+Ops.ad(o,d)):l.replace(/^\s*•\s*/,"")); else if(it.length) it[it.length-1]+=" "+l.trim(); }
+    return {h,it:it.map(i=>{ const k=i.indexOf(":"); return k>0&&k<48?[i.slice(0,k).trim(),i.slice(k+1).trim()]:[i,""]; })}; }); }
+const sayiEs=x=>x.replace(/\d[\d.,]*\d/g,m=>m.replace(/[.,]/g,c=>c==="."?",":"."));
+function spekEs(s,u){ const A=spekSatir(s,u,"es"), B=spekSatir(s,u,"en"), v=(a,b)=>!b||a===sayiEs(b)?(b||a):ikiDil(a,b);
+  return A.map((g,i)=>({h:B[i]?ikiDil(g.h,B[i].h):g.h,it:g.it.map((r,j)=>{ const e=((B[i]||{}).it||[])[j]; return e?[ikiDil(r[0],e[0]),v(r[1],e[1])]:r; })})); }
+function kisaOz(s,u){ const sp=u.spek||{}, en=x=>String(x||"").replace(",","."); if(u.hazir) return "";
+  return [sp.v_nom?en(sp.v_nom)+" V":"",u.Ah||"",u.kwh?nfO.format(u.kwh)+" kWh":"","LiFePO4"+(sp.config?" "+sp.config:""),u.hucre||""].filter(Boolean).join(" · "); }
 const ozelSatir=(o={})=>({tip:"ozel",ref:"",desc:"",det:"",ean:"",adet:1,kg:0,fiyat:0,dto:0,hs:"",maliyet:0,teslim:"",...o});
 function satirMal(s){ if(s.tip==="urun"){ const u=D.urunler.find(x=>x.id===s.id); if(!u) return NaN; const k=kurOf(TEK.pb); return k?satirTop(s,u)/k:NaN; } return +s.maliyet||0; }
 const inN=v=>v||v===0?String(Math.round(v*100)/100).replace(".",dil==="en"?".":","):"";
@@ -444,12 +490,17 @@ function clHesap(H){ const k=kur(), p=pay(), R=[];
 
 const tkAlan=(lab,f,opt={})=>`<label class="tka${opt.genis?" g":""}"><span>${esc(lab)}</span>${opt.alan?`<textarea class="inp" rows="3" data-t="${f}" placeholder="${esc(opt.ph||"")}">${esc(TEK[f])}</textarea>`
   :`<input class="inp" data-t="${f}" ${opt.tip?`type="${opt.tip}"`:""} ${opt.sayi?'inputmode="decimal"':""} value="${esc(TEK[f])}" placeholder="${esc(opt.ph||"")}">`}</label>`;
+function sarjHtml(s,i){ const j=s.sarj, kat=D.urunler.filter(sarjMi), opt=(v,ad,on)=>`<option value="${esc(v)}"${on?" selected":""}>${esc(ad)}</option>`;
+  return `<div class="tks-sj"><div class="tks-g"><label class="tka e"><span>${tt("sjModel")}</span><select class="inp" data-sj="${i}:model">${opt("",tt("sjSec"),s.tip!=="urun"&&!j.kendi)}${kat.map(u=>opt(u.id,[u.V,u.A].join(" · "),s.tip==="urun"&&s.id===u.id)).join("")}${opt("kendi",tt("sjKendi"),!!j.kendi)}</select></label>
+    ${j.kendi?["v","a"].map(f=>`<label class="tka"><span>${tt(f==="v"?"sjV":"sjA")}</span><input class="inp" inputmode="decimal" data-sjt="${i}:${f}" value="${esc(j[f]||"")}"></label>`).join(""):""}
+    ${SJ.map(o=>`<label class="tka e"><span>${esc(o.ad[dil])}</span><select class="inp" data-sj="${i}:${o.k}">${opt("",tt("sjBos"),!j[o.k])}${Object.entries(o.sec).map(([k,v])=>opt(k,dd(v,dil),j[o.k]===k)).join("")}</select></label>`).join("")}</div>
+    <div class="note" style="margin-top:6px">${tt("sjNot")}</div></div>`; }
 function satirHtml(s,i,H){ const P=v=>nfO.format(v)+" "+pbS(TEK.pb), x=H.S[i];
   const L=(lab,f,opt={})=>`<label class="tka${opt.c?" "+opt.c:""}"><span>${esc(lab)}</span><input class="inp" data-s="${i}:${f}" ${opt.id?`id="${opt.id}-${i}"`:""} ${opt.sayi?'inputmode="decimal"':""} ${opt.ph?`placeholder="${esc(opt.ph)}"`:""} value="${esc(opt.v!==undefined?opt.v:opt.sayi?(s[f]?inN(+s[f]):""):(s[f]||""))}"></label>`;
   const c=satirMal(s), f0=+s.fiyat||0, var_=c>0&&isFinite(c);
-  return `<div class="tks${s.tip==="urun"?" urun":""}"><div class="tks-ust"><b>${i+1}.</b> ${s.tip==="urun"?`<span class="chip info">Cataless</span>`:`<span class="chip mute">${esc(tt("serbest"))}</span>`}
+  return `<div class="tks${s.tip==="urun"?" urun":""}"><div class="tks-ust"><b>${i+1}.</b> ${s.tip==="urun"?`<span class="chip info">Cataless</span>`:`<span class="chip mute">${esc(tt("serbest"))}</span>`}${s.sarj?` <span class="chip mute">${esc(tt("sj"))}</span>`:""}
       <span class="grow"></span><span class="tks-tut" id="tl-${i}">${P(x.tutar)}</span>${i?`<button class="btn sm" data-tka="yukari" data-i="${i}" title="${tt("yukari")}">${tt("yukari")}</button>`:""}<button class="btn sm danger" data-tka="sil" data-i="${i}">${tt("sil")}</button></div>
-    <div class="tks-g">${L(tt("ref"),"ref",{c:"r"})}${L(tt("aciklama"),"desc",{c:"d"})}${L(tt("detay"),"det",{c:"d2"})}${L(tt("ean"),"ean",{c:"e"})}
+    ${s.sarj?sarjHtml(s,i):""}<div class="tks-g">${L(tt("ref"),"ref",{c:"r"})}${L(tt("aciklama"),"desc",{c:"d"})}${L(tt("detay"),"det",{c:"d2"})}${L(tt("ean"),"ean",{c:"e"})}
       ${L(tt("adet"),"adet",{sayi:1})}${L(tt("kg"),"kg",{sayi:1})}${L(tt("dto"),"dto",{sayi:1})}${L(tt("hs"),"hs")}${L(tt("teslimS"),"teslim",{c:"e",ph:tt("teslimPh")})}
       ${s.tip==="urun"?`<label class="tka"><span>${tt("mal")} (${TEK.pb})</span><input class="inp" value="${isFinite(c)?esc(inN(c)):"–"}" disabled></label>`:L(tt("malSiz")+" ("+TEK.pb+")","maliyet",{sayi:1})}
       ${L(tt("marj"),"marj",{sayi:1,id:"mj",v:var_&&f0?inN((f0-c)/c*100):""})}${L(tt("karT")+" ("+TEK.pb+")","karT",{sayi:1,id:"kt",v:var_&&f0?inN(f0-c):""})}${L(tt("fiyat")+" ("+TEK.pb+")","fiyat",{sayi:1,id:"fy"})}</div>
@@ -472,15 +523,15 @@ function teklifSayfa(){
     <div class="btns" style="display:flex;gap:8px"><button class="btn" data-tka="yeni">${tt("yeni")}</button><button class="btn primary" data-tka="pdf">${tt("pdf")}</button></div></div>
   <p class="lead">${tt("lead")}</p>
   <div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tt("ust")}</h2></div><div class="tkf">
-    ${tkAlan("Número de Oferta / Document Nº","no")}${tkAlan("Cliente / Customer Nº","musteri")}${tkAlan("Fecha / Date","tarih",{tip:"date"})}${tkAlan("Referencia / Reference","ref")}
+    ${tkAlan("Número de Oferta / Document Nº","no")}${tkAlan("Cliente / Customer Nº","musteri")}${tkAlan("Fecha / Date","tarih",{tip:"date"})}
     ${tkAlan("Incoterm","incoterm",{ph:"CIF - Cost Insurance Freight / CHILE"})}${tkAlan("Validez / Validity","gecerlilik")}${tkAlan("Forma de Pago / Payment Method","odemeSekli")}${tkAlan("Condición de Pago / Payment Term","odemeKosul")}
     <label class="tka"><span>Moneda / Currency</span><div class="seg">${["EUR","USD"].map(x=>`<button type="button" data-tka="pb" data-pb2="${x}" aria-pressed="${TEK.pb===x}">${x} / ${pbS(x)}</button>`).join("")}</div></label>
-    ${tkAlan("Datos Fiscales / Bill To","fatura",{alan:1,genis:1})}${tkAlan("Datos de Envío / Ship To","sevk",{alan:1,genis:1,ph:tt("bosSevk")})}</div></div>
+    ${tkAlan("Datos Fiscales / Bill To","fatura",{alan:1,genis:1})}${tkAlan("Datos de Envío / Ship To","sevk",{alan:1,genis:1,ph:tt("bosSevk")})}</div><div class="note" style="padding:0 16px 12px">${tt("noNot")}</div></div>
   <div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tt("kalemler")}</h2><span class="note">${TEK.satirlar.length}</span></div>
     <div class="tkl">${TEK.satirlar.length?TEK.satirlar.map((s,i)=>satirHtml(s,i,H)).join(""):`<div class="empty" style="padding:18px"><b>${tt("bos")}</b></div>`}</div>
     <div class="tk-ekle"><b>${tt("urunEkle")}</b><select class="inp" id="tkUrun"><option value="">${tt("sec")}</option>${secenek}</select>
       <label>${tt("adet")} <input class="inp w60" id="tkUrunAdet" inputmode="numeric" value="1"></label><button class="btn primary" data-tka="urunEkle">${tt("ekle")}</button>
-      <span class="grow"></span><button class="btn" data-tka="ozelEkle" data-on="sarj">${tt("sarjEkle")}</button><button class="btn" data-tka="ozelEkle" data-on="agir">${tt("agirEkle")}</button><button class="btn" data-tka="ozelEkle">${tt("ozelEkle")}</button></div></div>
+      <span class="grow"></span><label title="${esc(tt("teknikNot"))}"><input type="checkbox" data-t="teknik"${TEK.teknik?" checked":""}> ${tt("teknik")}</label><button class="btn" data-tka="ozelEkle" data-on="sarj">${tt("sarjEkle")}</button><button class="btn" data-tka="ozelEkle" data-on="agir">${tt("agirEkle")}</button><button class="btn" data-tka="ozelEkle">${tt("ozelEkle")}</button></div></div>
   <div class="toplamlar" style="margin-top:0"><div class="panel"><div class="ph"><h2>${tt("ind")}</h2></div><div class="tkf">
       ${tkAlan("Dto. Ped. / Dsc. (%)","dtoPed",{sayi:1})}${tkAlan("Dto. Cond. Pago / Payment Term Dsc (%)","dtoPago",{sayi:1})}${tkAlan("IVA / VAT (%)","kdv",{sayi:1})}${tkAlan("R.E. (%)","re",{sayi:1})}
       <label class="tka g" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-t="muaf"${TEK.muaf?" checked":""}> <span>${tt("muaf")}</span></label></div></div>
@@ -494,7 +545,7 @@ function tekTazele(){ const H=tekHesap(); H.S.forEach((s,i)=>{ const e=$("#tl-"+
   const m=$('.menu a[href="#teklif"] span'); if(m) m.textContent=TEK.satirlar.length||""; }
 const SAYI_T=["dtoPed","dtoPago","kdv","re"], SAYI_S=["adet","kg","fiyat","dto","maliyet"];
 document.addEventListener("input",e=>{ const t=e.target; if(!TEK) return;
-  if(t.dataset.t){ const f=t.dataset.t; TEK[f]=t.type==="checkbox"?t.checked:SAYI_T.includes(f)?num(t.value):t.value; tekYaz(); tekTazele(); }
+  if(t.dataset.t){ const f=t.dataset.t; TEK[f]=t.type==="checkbox"?t.checked:SAYI_T.includes(f)?num(t.value):t.value; if(f==="no") noSakla(); tekYaz(); tekTazele(); }
   else if(t.dataset.s){ const [i,f]=t.dataset.s.split(":"), s=TEK.satirlar[+i]; if(!s) return; const c=satirMal(s), ok=c>0&&isFinite(c);
     if(f==="marj"||f==="karT"){ if(!ok||t.value.trim()==="") return; const v=num(t.value); s.fiyat=Math.round((f==="marj"?c*(1+v/100):c+v)*100)/100; const fy=$("#fy-"+i); if(fy) fy.value=inN(s.fiyat); }
     else s[f]=SAYI_S.includes(f)?num(t.value):t.value;
@@ -502,52 +553,23 @@ document.addEventListener("input",e=>{ const t=e.target; if(!TEK) return;
     if(f!=="marj"){ const e=$("#mj-"+i); if(e) e.value=ok2&&fv?inN((fv-c2)/c2*100):""; }
     if(f!=="karT"){ const e=$("#kt-"+i); if(e) e.value=ok2&&fv?inN(fv-c2):""; }
     tekYaz(); tekTazele(); } });
+document.addEventListener("change",e=>{ const t=e.target; if(!TEK||!t.dataset.sj) return; const [i,k]=t.dataset.sj.split(":"), s=TEK.satirlar[+i]; if(!s||!s.sarj) return;
+  if(k==="model"){ sarjModel(s,t.value); tekYaz(); render(); } else { if(t.value) s.sarj[k]=t.value; else delete s.sarj[k]; tekYaz(); } });
+document.addEventListener("input",e=>{ const t=e.target; if(!TEK||!t.dataset.sjt) return; const [i,f]=t.dataset.sjt.split(":"), s=TEK.satirlar[+i]; if(!s||!s.sarj) return;
+  s.sarj[f]=t.value.trim(); sarjModel(s,"kendi"); const e2=$(`[data-s="${i}:desc"]`); if(e2) e2.value=s.desc; tekYaz(); });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-tka]"); if(!b||!TEK) return; const a=b.dataset.tka, i=+b.dataset.i;
   if(a==="sil"){ TEK.satirlar.splice(i,1); }
   else if(a==="yukari"&&i>0){ const s=TEK.satirlar; [s[i-1],s[i]]=[s[i],s[i-1]]; }
-  else if(a==="ozelEkle"){ const on=b.dataset.on; TEK.satirlar.push(ozelSatir(on==="sarj"?{desc:"CARGADOR / CHARGER",hs:"85044055"}:on==="agir"?{desc:"EMBALAJE / PACKAGING - PESO EXTRA / EXTRA WEIGHT"}:{})); }
+  else if(a==="ozelEkle"){ const on=b.dataset.on; TEK.satirlar.push(ozelSatir(on==="sarj"?{desc:"CARGADOR / CHARGER",hs:"85044055",sarj:{}}:on==="agir"?{desc:"EMBALAJE / PACKAGING - PESO EXTRA / EXTRA WEIGHT"}:{})); }
   else if(a==="urunEkle"){ const u=D.urunler.find(x=>x.id===$("#tkUrun").value); if(!u) return; TEK.satirlar.push(urunSatiri(u,Math.max(1,parseInt($("#tkUrunAdet").value,10)||1))); }
   else if(a==="pb"){ const y=b.dataset.pb2; if(y===TEK.pb) return; const k=kur(); if(k) TEK.satirlar.forEach(s=>{ s.fiyat=Math.round((y==="EUR"?s.fiyat/k:s.fiyat*k)*100)/100; }); TEK.pb=y; }
-  else if(a==="yeni"){ if(!confirm(tt("yeniOnay"))) return; TEK=yeniTeklif(); }
-  else if(a==="pdf"){ teklifYazdir(); return; }
+  else if(a==="yeni"){ if(!confirm(tt("yeniOnay"))) return; const n=TEK.no, dolu=TEK.satirlar.length||TEK.basildi; TEK=yeniTeklif(n); if(!dolu&&noArtir(n)) TEK.no=n; noSakla(); } // boş taslak numara harcamaz
+  else if(a==="pdf"){ TEK.basildi=1; noSakla(); tekYaz(); teklifYazdir(); return; }
   else if(a==="ekleUrun"){ const u=aktif(); if(!u) return; TEK.satirlar.push(urunSatiri(u,Math.max(1,parseInt(($("#tkAdet")||{}).value,10)||1))); tekYaz(); toast(tt("eklendi")); render(); return; }
   else return;
   tekYaz(); render(); });
 
-function teklifYazdir(){
-  const H=tekHesap(), T=TK, pb=TEK.pb, S=pbS(pb), P=v=>nfO.format(v), abs=p=>new URL(p,location.href).href;
-  const ust=`<div class="hd"><img src="${abs(T.logo)}" class="lg"><div class="co">${T.sirket.map((l,j)=>j?esc(l):`<b>${esc(l)}</b>`).join("<br>")}</div>
-    <table class="id">${T.kimlik.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>`;
-  const bas=`<tr><th style="width:15%">Referencia / Item</th><th style="width:33%">Descripción / Description</th><th style="width:7%">Uds. /<br>Qty.</th><th style="width:10%">Kg</th><th style="width:10%">Precio /<br>Price<br>${pb} (${S})</th><th style="width:10%">Dto./Dsc.<br>Agr (%)</th><th style="width:15%">Importe /<br>Amount<br>${pb} (${S})</th></tr>`;
-  const satir=s=>`<tr class="it"><td>${esc(s.ref)}</td><td>${esc(s.desc)}${s.det?`<div class="dt">${esc(s.det)}</div>`:""}${s.teslim?`<div class="dt">Plazo de Entrega / Delivery: ${esc(s.teslim)}</div>`:""}<div class="dt">EAN:${s.ean?" "+esc(s.ean):""}</div></td><td class="c">${qO(s.a)}</td><td class="c">${P(s.kgT)}</td><td class="c">${P(+s.fiyat||0)}</td><td class="c">${+s.dto?P(+s.dto):""}</td><td class="r">${P(s.tutar)}</td></tr>`;
-  const yuk=s=>1+(s.det?.55:0)+(s.teslim?.55:0)+.55+Math.floor(String(s.desc||"").length/48)*.6;
-  const parcalar=[]; let cur=[], yk=0, cap=11;
-  for(const s of H.S){ const y=yuk(s); if(cur.length&&yk+y>cap){ parcalar.push(cur); cur=[]; yk=0; cap=19; } cur.push(s); yk+=y; }
-  parcalar.push(cur);
-  const N=parcalar.length+1, ayak=n=>`<div class="ft"><div class="sc">${esc(T.sicil)}</div><div class="pg"><span>Oferta/Offer: ${esc(TEK.no)}</span><span>Pág. ${n} / ${N}</span></div></div>`;
-  const kv=(k,v,b)=>`<tr><td${b?' class="b"':""}>${k}</td><td${b?' class="b"':""}>: ${esc(v)}</td></tr>`;
-  const sevk=TEK.sevk.trim()?TEK.sevk:TEK.fatura;
-  const kutu1=`<div class="bx2"><div class="bx of"><div class="bt">Oferta / Offer</div><table class="kv">${kv("Número de Oferta / Document Nº",TEK.no,1)}${kv("Cliente / Customer Nº",TEK.musteri,1)}${kv("Fecha / Date",tarihO(TEK.tarih))}${kv("Referencia / Reference",TEK.ref)}${kv("Incoterm",TEK.incoterm)}${kv("Validez / Validity",TEK.gecerlilik)}
-      <tr><td colspan="2" style="height:14px"></td></tr>${kv("Forma de Pago /Payment Method",TEK.odemeSekli)}${kv("Condición de Pago / Payment Term",TEK.odemeKosul)}${kv("Moneda /Currency",pb+" / "+S)}</table></div>
-    <div class="sg"><div class="bx ad"><div class="bt">Datos Fiscales / Bill To</div><div class="ac">${esc(TEK.fatura).replace(/\n/g,"<br>")}</div></div><div class="bx ad"><div class="bt">Datos de Envío / Ship To</div><div class="ac">${esc(sevk).replace(/\n/g,"<br>")}</div></div></div></div>`;
-  const toplam=`<div class="tb"><table><tr><td>Total Excl. Tax / Antes de Imp.</td><td>: ${P(H.sub)} ${S}</td><td>IVA / VAT (${S})</td><td>: ${P(H.iva)} ${S}</td><td rowspan="3" class="net"><b>Total / Net to Pay ${pb} (${S}):</b><div>${P(H.net)} ${S}</div></td></tr>
-    <tr><td>Dto. Ped. / Dsc. (%)</td><td>: ${P(H.dp)} ${S}(${P(+TEK.dtoPed||0)}%)</td><td>R.E. (${S})</td><td>: ${P(H.re)} ${S}</td></tr><tr><td>Dto. Cond. Pago / Payment Term Dsc (%)</td><td>: ${P(H.dc)} ${S}(${P(+TEK.dtoPago||0)}%)</td><td></td><td></td></tr></table></div>`;
-  const sayfalar=parcalar.map((p,j)=>{ const son=j===parcalar.length-1;
-    return `<section class="pg1">${ust}${j===0?kutu1:""}<div class="it-bx"><table class="its"><thead>${bas}</thead><tbody>${p.map(satir).join("")}<tr class="dol"><td colspan="7"></td></tr></tbody></table>
-      ${son?`<div class="st"><span>Subtotal</span><span class="q">${P(H.qty)}</span><span class="k">${P(H.kg)}</span><span class="a">${P(H.sub)} ${S}</span></div>`:""}</div>${son?toplam:""}${ayak(j+1)}</section>`; });
-  const hs={}; H.S.forEach(s=>{ const k=(s.hs||"").trim(); if(!k) return; (hs[k]=hs[k]||{a:0,kg:0,t:0}); hs[k].a+=s.a; hs[k].kg+=s.kgT; hs[k].t+=s.tutar; });
-  const brut=String(TEK.brut).trim()?num(TEK.brut):H.kg, odEn=(T.odeme_en||{})[TEK.odemeSekli]||TEK.odemeSekli;
-  const kv2=(k,v)=>`<tr><td>${k}</td><td>: ${v}</td></tr>`;
-  const son=`<section class="pg1">${ust}<table class="its"><thead>${bas}</thead></table>
-    <h3>Información de la Oferta / Offer Data</h3><div class="od"><table class="kv">${kv2("Cantidad / Pcs",qO(H.qty)+" Pcs.")}${kv2("Pallets",esc(TEK.palet))}</table>
-      <table class="kv">${kv2("País Procedencia Mercancía / Item Procedence",esc(TEK.mensei))}${kv2("País Origen / Origin Country",esc(TEK.koken))}${kv2("Peso Neto / Net Weight",P(H.kg)+" Kg")}${kv2("Peso Bruto / Gross Weight",P(brut)+" Kg")}${kv2("Plazo de Entrega / Delivery Time",esc(TEK.teslim))}</table></div>
-    <h3>Información de Pago / Payment Information</h3><table class="kv pay">${kv2("Forma de Pago / Payment method",esc(odEn))}${kv2("Condición de Pago / Payment Term",esc(TEK.odemeKosul))}${kv2("Incoterm / Shipping",esc(TEK.incoterm))}
-      <tr><td colspan="2" style="height:10px"></td></tr>${kv2("Beneficiario / Beneficiary Name",esc(T.banka.beneficiario))}<tr><td>Banco / Bank Account</td><td>: ${T.banka.satirlar.map((l,j)=>j?`<div class="in">${esc(l)}</div>`:esc(l)).join("")}</td></tr>
-      <tr><td colspan="2" style="height:10px"></td></tr>${kv2("Importe Total / Amount",P(H.net)+" "+S)}</table>
-    <h3>Información General / Remarks</h3><div class="rm"><p>HSCode:</p><ul>${Object.entries(hs).map(([k,v])=>`<li>${esc(k)} - ${P(v.a)} Pcs - ${P(v.kg)} Kg - ${P(v.t)} ${S}</li>`).join("")}</ul>
-      ${TEK.muaf?`<p>${esc(T.kdv_muaf)}</p>`:""}</div><div class="kl">${T.kalin.map(esc).join("<br>")}</div><div class="kv-t">${esc(T.kvkk)}</div>${ayak(N)}</section>`;
-  const w=window.open("","_blank"); if(!w){ toast("Pop-up"); return; }
-  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(TEK.no)} ${esc(TEK.ref)}</title><style>
+const TKCSS=`
 @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#111;font-size:8.6pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 section.pg1{width:210mm;height:297mm;padding:9mm 12mm 0;position:relative;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
 .hd{display:grid;grid-template-columns:64mm 1fr 59mm;align-items:start;margin-bottom:3mm;height:38mm}.lg{width:54mm;margin-top:4mm}.co{font-size:9pt;line-height:1.36;padding:2mm 0 0 2mm;white-space:nowrap}.co b{font-size:9.6pt}
@@ -566,8 +588,61 @@ h3{text-align:center;font-size:11pt;margin:6mm auto 3mm;width:56%;border-bottom:
 .od{display:grid;grid-template-columns:1fr 1.35fr;align-items:start}.od table.kv td:first-child{width:44mm}.od table.kv:last-child td:first-child{width:67mm;white-space:nowrap}
 table.kv.pay td:first-child{width:66mm}.in{padding-left:2.5mm}.rm{font-size:8.8pt;margin:0 2.5mm}.rm ul{margin:1mm 0 3mm 18mm;padding:0;list-style:"· "}
 .kl{font-weight:700;font-size:8.3pt;margin:7mm 0 6mm;line-height:1.5}.kv-t{font-size:7.3pt;line-height:1.45}
+.dt.oz{color:#4a4a4a}
+.tb2{border:1px solid #9a9a9a;border-radius:2mm;overflow:hidden;margin-bottom:5mm;flex:none}.tb2h{background:linear-gradient(#ececec,#d6d6d6);border-bottom:1px solid #9a9a9a;font-weight:700;font-size:9.4pt;padding:1.6mm 2.5mm}
+.tb2g{padding:2mm 2.5mm 2.5mm}.tb2s.iki{columns:2;column-gap:5mm}.tb2i{height:21mm;margin-bottom:1mm;break-inside:avoid;display:flex;align-items:center;justify-content:center}.tb2i img{max-width:100%;max-height:100%}
+.tb2k{margin-bottom:1.2mm;break-inside:avoid}.tb2k b{display:block;font-size:8pt;color:#25567b;border-bottom:1px solid #9a9a9a;padding:.6mm 0}.tb2k table{width:100%;border-collapse:collapse}.tb2k td{font-size:6.8pt;line-height:1.18;padding:.35mm 1mm .35mm 0;border-bottom:1px solid #e6e6e6;vertical-align:top}.tb2k td:first-child:not([colspan]){width:47%;color:#444}.tb2k td+td{font-weight:700}
 @media screen{body{background:#888}section.pg1{background:#fff;margin:8mm auto;box-shadow:0 2px 10px rgba(0,0,0,.3)}}
-</style></head><body>${sayfalar.join("")}${son}<script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);
+`;
+function teklifYazdir(){
+  const H=tekHesap(), T=TK, pb=TEK.pb, S=pbS(pb), P=v=>nfO.format(v), abs=p=>new URL(p,location.href).href;
+  const ust=`<div class="hd"><img src="${abs(T.logo)}" class="lg"><div class="co">${T.sirket.map((l,j)=>j?esc(l):`<b>${esc(l)}</b>`).join("<br>")}</div>
+    <table class="id">${T.kimlik.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>`;
+  const bas=`<tr><th style="width:15%">Referencia / Item</th><th style="width:33%">Descripción / Description</th><th style="width:7%">Uds. /<br>Qty.</th><th style="width:10%">Kg</th><th style="width:10%">Precio /<br>Price<br>${pb} (${S})</th><th style="width:10%">Dto./Dsc.<br>Agr (%)</th><th style="width:15%">Importe /<br>Amount<br>${pb} (${S})</th></tr>`;
+  const urunu=s=>s.tip==="urun"?D.urunler.find(x=>x.id===s.id):null;
+  const ozet=s=>{ if(!TEK.teknik) return []; if(s.sarj){ const o=sarjOz(s).filter(r=>!s.desc.includes(r[2].replace(/\s/g,""))); return o.length?[o.map(r=>r[2]).join(" · ")]:[]; } const u=urunu(s), k=u?kisaOz(s,u):""; return k?[k]:[]; };
+  const satir=s=>`<tr class="it"><td>${esc(s.ref)}</td><td>${esc(s.desc)}${s.det?`<div class="dt">${esc(s.det)}</div>`:""}${ozet(s).map(x=>`<div class="dt oz">${esc(x)}</div>`).join("")}${s.teslim?`<div class="dt">Plazo de Entrega / Delivery: ${esc(s.teslim)}</div>`:""}<div class="dt">EAN:${s.ean?" "+esc(s.ean):""}</div></td><td class="c">${qO(s.a)}</td><td class="c">${P(s.kgT)}</td><td class="c">${P(+s.fiyat||0)}</td><td class="c">${+s.dto?P(+s.dto):""}</td><td class="r">${P(s.tutar)}</td></tr>`;
+  const yuk=s=>1+ozet(s).reduce((t,x)=>t+.55*Math.ceil(x.length/46),0)+(s.det?.55:0)+(s.teslim?.55:0)+.55+Math.floor(String(s.desc||"").length/48)*.6;
+  const parcalar=[]; let cur=[], yk=0, cap=17;
+  for(const s of H.S){ const y=yuk(s); if(cur.length&&yk+y>cap){ parcalar.push(cur); cur=[]; yk=0; cap=29; } cur.push(s); yk+=y; }
+  parcalar.push(cur);
+  /* Ek: ürün başına tam teknik özellikler. Yükseklikler gizli çerçevede ölçülüp sayfalara dağıtılır. */
+  const gor=new Set(), bloklar=[];
+  if(TEK.teknik) for(const s of H.S){ const u=urunu(s); let G=null, gorsel="", ad="";
+    if(s.sarj){ const o=sarjOz(s); if(o.length){ G=[{h:"Características / Features",it:o.map(r=>[ikiDil(r[0],r[1]),r[2]])}]; ad=s.desc; } }
+    else if(u&&spekMetin(u.spek||{},"es")){ G=spekEs(s,u); gorsel=(u.spek||{}).gorsel||""; ad=s.desc; }
+    if(!G) continue; const key=JSON.stringify([ad,G]); if(gor.has(key)) continue; gor.add(key);
+    bloklar.push(`<div class="tb2"><div class="tb2h">${esc(ad)}</div><div class="tb2g"><div class="tb2s${G.length>1?" iki":""}">${gorsel?`<div class="tb2i"><img src="${abs(gorsel)}" alt=""></div>`:""}${G.map(g=>`<div class="tb2k"><b>${esc(g.h)}</b><table>${g.it.map(r=>r[1]?`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`:`<tr><td colspan="2">${esc(r[0])}</td></tr>`).join("")}</table></div>`).join("")}</div></div></div>`); }
+  const ekSayfa=[]; if(bloklar.length){ const f=document.createElement("iframe"); f.style.cssText="position:absolute;left:-9999px;top:0;width:1000px;height:1200px;visibility:hidden"; document.body.append(f);
+    const fd=f.contentDocument; fd.open(); fd.write(`<!doctype html><html><head><style>${TKCSS}</style></head><body><div style="width:186mm">${bloklar.join("")}</div><i id="mm" style="display:block;height:100mm"></i></body></html>`); fd.close();
+    const mm=fd.getElementById("mm").getBoundingClientRect().height/100, SINIR=211; let top=0, bu=[];
+    [...fd.querySelectorAll(".tb2")].forEach((b,j)=>{ const h=b.getBoundingClientRect().height/mm+5; if(bu.length&&top+h>SINIR){ ekSayfa.push(bu); bu=[]; top=0; } bu.push(bloklar[j]); top+=h; });
+    ekSayfa.push(bu); f.remove(); }
+  const N=parcalar.length+1+ekSayfa.length, ayak=n=>`<div class="ft"><div class="sc">${esc(T.sicil)}</div><div class="pg"><span>Oferta/Offer: ${esc(TEK.no)}</span><span>Pág. ${n} / ${N}</span></div></div>`;
+  const kv=(k,v,b)=>`<tr><td${b?' class="b"':""}>${k}</td><td${b?' class="b"':""}>: ${esc(v)}</td></tr>`;
+  const sevk=TEK.sevk.trim()?TEK.sevk:TEK.fatura;
+  const kutu1=`<div class="bx2"><div class="bx of"><div class="bt">Oferta / Offer</div><table class="kv">${kv("Número de Oferta / Document Nº",TEK.no,1)}${kv("Cliente / Customer Nº",TEK.musteri,1)}${kv("Fecha / Date",tarihO(TEK.tarih))}${kv("Incoterm",TEK.incoterm)}${kv("Validez / Validity",TEK.gecerlilik)}
+      <tr><td colspan="2" style="height:14px"></td></tr>${kv("Forma de Pago /Payment Method",TEK.odemeSekli)}${kv("Condición de Pago / Payment Term",TEK.odemeKosul)}${kv("Moneda /Currency",pb+" / "+S)}</table></div>
+    <div class="sg"><div class="bx ad"><div class="bt">Datos Fiscales / Bill To</div><div class="ac">${esc(TEK.fatura).replace(/\n/g,"<br>")}</div></div><div class="bx ad"><div class="bt">Datos de Envío / Ship To</div><div class="ac">${esc(sevk).replace(/\n/g,"<br>")}</div></div></div></div>`;
+  const toplam=`<div class="tb"><table><tr><td>Total Excl. Tax / Antes de Imp.</td><td>: ${P(H.sub)} ${S}</td><td>IVA / VAT (${S})</td><td>: ${P(H.iva)} ${S}</td><td rowspan="3" class="net"><b>Total / Net to Pay ${pb} (${S}):</b><div>${P(H.net)} ${S}</div></td></tr>
+    <tr><td>Dto. Ped. / Dsc. (%)</td><td>: ${P(H.dp)} ${S}(${P(+TEK.dtoPed||0)}%)</td><td>R.E. (${S})</td><td>: ${P(H.re)} ${S}</td></tr><tr><td>Dto. Cond. Pago / Payment Term Dsc (%)</td><td>: ${P(H.dc)} ${S}(${P(+TEK.dtoPago||0)}%)</td><td></td><td></td></tr></table></div>`;
+  const sayfalar=parcalar.map((p,j)=>{ const son=j===parcalar.length-1;
+    return `<section class="pg1">${ust}${j===0?kutu1:""}<div class="it-bx"><table class="its"><thead>${bas}</thead><tbody>${p.map(satir).join("")}<tr class="dol"><td colspan="7"></td></tr></tbody></table>
+      ${son?`<div class="st"><span>Subtotal</span><span class="q">${P(H.qty)}</span><span class="k">${P(H.kg)}</span><span class="a">${P(H.sub)} ${S}</span></div>`:""}</div>${son?toplam:""}${ayak(j+1)}</section>`; });
+  const hs={}; H.S.forEach(s=>{ const k=(s.hs||"").trim(); if(!k) return; (hs[k]=hs[k]||{a:0,kg:0,t:0}); hs[k].a+=s.a; hs[k].kg+=s.kgT; hs[k].t+=s.tutar; });
+  const brut=String(TEK.brut).trim()?num(TEK.brut):H.kg, odEn=(T.odeme_en||{})[TEK.odemeSekli]||TEK.odemeSekli;
+  const kv2=(k,v)=>`<tr><td>${k}</td><td>: ${v}</td></tr>`;
+  const son=`<section class="pg1">${ust}<table class="its"><thead>${bas}</thead></table>
+    <h3>Información de la Oferta / Offer Data</h3><div class="od"><table class="kv">${kv2("Cantidad / Pcs",qO(H.qty)+" Pcs.")}${kv2("Pallets",esc(TEK.palet))}</table>
+      <table class="kv">${kv2("País Procedencia Mercancía / Item Procedence",esc(TEK.mensei))}${kv2("País Origen / Origin Country",esc(TEK.koken))}${kv2("Peso Neto / Net Weight",P(H.kg)+" Kg")}${kv2("Peso Bruto / Gross Weight",P(brut)+" Kg")}${kv2("Plazo de Entrega / Delivery Time",esc(TEK.teslim))}</table></div>
+    <h3>Información de Pago / Payment Information</h3><table class="kv pay">${kv2("Forma de Pago / Payment method",esc(odEn))}${kv2("Condición de Pago / Payment Term",esc(TEK.odemeKosul))}${kv2("Incoterm / Shipping",esc(TEK.incoterm))}
+      <tr><td colspan="2" style="height:10px"></td></tr>${kv2("Beneficiario / Beneficiary Name",esc(T.banka.beneficiario))}<tr><td>Banco / Bank Account</td><td>: ${T.banka.satirlar.map((l,j)=>j?`<div class="in">${esc(l)}</div>`:esc(l)).join("")}</td></tr>
+      <tr><td colspan="2" style="height:10px"></td></tr>${kv2("Importe Total / Amount",P(H.net)+" "+S)}</table>
+    <h3>Información General / Remarks</h3><div class="rm"><p>HSCode:</p><ul>${Object.entries(hs).map(([k,v])=>`<li>${esc(k)} - ${P(v.a)} Pcs - ${P(v.kg)} Kg - ${P(v.t)} ${S}</li>`).join("")}</ul>
+      ${TEK.muaf?`<p>${esc(T.kdv_muaf)}</p>`:""}</div><div class="kl">${T.kalin.map(esc).join("<br>")}</div><div class="kv-t">${esc(T.kvkk)}</div>${ayak(parcalar.length+1)}</section>`;
+  const ekler=ekSayfa.map((b,j)=>`<section class="pg1">${ust}<h3 style="margin-top:0;width:70%">Especificaciones Técnicas / Technical Specifications</h3>${b.join("")}${ayak(parcalar.length+2+j)}</section>`).join("");
+  const w=window.open("","_blank"); if(!w){ toast("Pop-up"); return; }
+  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(TEK.no)}</title><style>${TKCSS}</style></head><body>${sayfalar.join("")}${son}${ekler}<script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);
   w.document.close(); }
 
 Ops.kur("recete-ops-"+kod,()=>render());
@@ -575,10 +650,10 @@ addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
 (async()=>{ render(); setSync("",tx("yuk"));
   if(!/^[a-z0-9-]+$/i.test(kod)){ setSync("err",tx("gecersiz")); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${tx("linkHata")}</b></div></div>`; return; }
   try{ const [r,c,tk]=await Promise.all([fetch("data/recete/"+kod+".json?t="+Date.now(),{cache:"no-store"}),fetch("data/ceviri.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null),fetch("data/teklif/"+kod+".json?t="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null)]);
-    if(!r.ok) throw r.status; const j=await r.json(); if(tk&&tk.sirket){ TK=tk; tekYukle(); } if(c&&c.ok) C=await c.json();
+    if(!r.ok) throw r.status; const j=await r.json(); if(tk&&tk.sirket) TK=tk; if(c&&c.ok) C=await c.json();
     if(j.sifreli){ SIFRELI=j; let pw=null; try{ pw=localStorage.getItem(SK)||sessionStorage.getItem(SK); }catch(_){}
       if(!(pw&&await ac(pw,!!localStorage.getItem(SK)))){ D=null; kilitEkrani(false); return; } } else D=j;
-    opsKur(); render(); if(fiyatAcik()&&!KUR_OTO){ if(await kurGetir()) render(); } }
+    opsKur(); if(TK) tekYukle(); render(); if(fiyatAcik()&&!KUR_OTO){ if(await kurGetir()) render(); } }
   catch(e){ setSync("err",tx("yuklenemedi")); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>${tx("yukHata")}</b></div></div>`; } })();
 }
 </script>
