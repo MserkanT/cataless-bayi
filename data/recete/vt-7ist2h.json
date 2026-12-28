@@ -6,7 +6,8 @@
   "FORKLIFT": 0.18,
   "TRANSPALET": 0.25,
   "MANLIFT / TEMİZLİK": 0.22,
-  "ESS": 0.15
+  "ESS": 0.15,
+  "ŞARJ ALETİ": 0.1
  },
  "urunler": [
   {
@@ -6637,13 +6638,13 @@
      "ad": "Şarj Aleti 24V 15A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 112.2,
-     "tutar": 112.2
+     "fiyat": 93.5,
+     "tutar": 93.5
     }
    ],
-   "malzeme": 112.2,
+   "malzeme": 93.5,
    "gider": [],
-   "toplam": 112.2
+   "toplam": 93.5
   },
   {
    "id": "p23",
@@ -6662,13 +6663,13 @@
      "ad": "Şarj Aleti 24V 30A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 180.0,
-     "tutar": 180.0
+     "fiyat": 150,
+     "tutar": 150
     }
    ],
-   "malzeme": 180.0,
+   "malzeme": 150,
    "gider": [],
-   "toplam": 180.0
+   "toplam": 150
   },
   {
    "id": "p24",
@@ -6687,13 +6688,13 @@
      "ad": "Şarj Aleti 24V 50A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 234.0,
-     "tutar": 234.0
+     "fiyat": 195,
+     "tutar": 195
     }
    ],
-   "malzeme": 234.0,
+   "malzeme": 195,
    "gider": [],
-   "toplam": 234.0
+   "toplam": 195
   },
   {
    "id": "p25",
@@ -6712,13 +6713,13 @@
      "ad": "Şarj Aleti 24V 100A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 408.0,
-     "tutar": 408.0
+     "fiyat": 340,
+     "tutar": 340
     }
    ],
-   "malzeme": 408.0,
+   "malzeme": 340,
    "gider": [],
-   "toplam": 408.0
+   "toplam": 340
   },
   {
    "id": "p26",
@@ -6737,13 +6738,13 @@
      "ad": "Şarj Aleti 48V 25A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 224.4,
-     "tutar": 224.4
+     "fiyat": 187,
+     "tutar": 187
     }
    ],
-   "malzeme": 224.4,
+   "malzeme": 187,
    "gider": [],
-   "toplam": 224.4
+   "toplam": 187
   },
   {
    "id": "p27",
@@ -6762,13 +6763,13 @@
      "ad": "Şarj Aleti 48V 50A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 475.2,
-     "tutar": 475.2
+     "fiyat": 396,
+     "tutar": 396
     }
    ],
-   "malzeme": 475.2,
+   "malzeme": 396,
    "gider": [],
-   "toplam": 475.2
+   "toplam": 396
   },
   {
    "id": "p28",
@@ -6787,13 +6788,13 @@
      "ad": "Şarj Aleti 48V 200A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 1254.0,
-     "tutar": 1254.0
+     "fiyat": 1045,
+     "tutar": 1045
     }
    ],
-   "malzeme": 1254.0,
+   "malzeme": 1045,
    "gider": [],
-   "toplam": 1254.0
+   "toplam": 1045
   },
   {
    "id": "p29",
@@ -6812,13 +6813,13 @@
      "ad": "Şarj Aleti 80V 200A",
      "birim": "ADET",
      "miktar": 1,
-     "fiyat": 1920.0,
-     "tutar": 1920.0
+     "fiyat": 1600,
+     "tutar": 1600
     }
    ],
-   "malzeme": 1920.0,
+   "malzeme": 1600,
    "gider": [],
-   "toplam": 1920.0
+   "toplam": 1600
   }
  ]
 }

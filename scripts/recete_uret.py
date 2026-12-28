@@ -31,6 +31,7 @@ for p in K["urunler"]:
     satir = []
     if p.get("hazir"):
         ic = os.environ.get("IC") == "1"; o = p.get("ekOran") or 0
+        if oran and p["grup"] in oran and p["grup"] == "ŞARJ ALETİ": o = 0  # Cataless kârlılığı sayfada ayrı satırda eklenir
         for mid, q in p["recete"].items():
             m = M[mid]; bf = round(m["fiyat"] * (1 if ic else 1 + o), 4)
             satir.append({"grup": m["grup"], "ad": m["ad"] if ic else p["ad"], "birim": m["birim"], "miktar": q, "fiyat": bf, "tutar": round(q * bf, 4)})
