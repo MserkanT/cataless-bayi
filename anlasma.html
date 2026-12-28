@@ -12,6 +12,7 @@
 <script src="assets/tds.js"></script>
 <script src="assets/genel.js"></script>
 <script src="assets/opsiyon.js"></script>
+<script src="assets/talep.js"></script>
 <script src="assets/kilit.js"></script>
 <style>
 .bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
@@ -78,8 +79,9 @@ function render(){
     ${bid?`<div class="banner warn">“${esc(bid)}” adında bir bayi kaydı bulunamadı.</div>`:""}
     <div class="bayiler">${S.BAY.bayiler.map(x=>`<a class="bkart" href="?b=${encodeURIComponent(x.id)}"><b>${esc(x.ad)}</b><span class="note">${x.sorumlu?"Sorumlu: "+esc(x.sorumlu)+" · ":""}Güncelleme ${trDate(x.guncelleme)}</span></a>`).join("")}</div>`; return; }
   document.title="CATALESS · "+b.ad+" anlaşma listesi";
-  const paketGor=(location.hash==="#konfigurator"||location.hash==="#paket"), tdsGor=location.hash==="#tds";
-  $("#tabs").innerHTML=`<a href="#liste"${paketGor||tdsGor?"":' aria-current="page"'}><span class="n">1</span>Anlaşma listesi</a><a href="#konfigurator"${paketGor?' aria-current="page"':""}><span class="n">2</span>Konfigüratör</a><a href="#tds"${tdsGor?' aria-current="page"':""}><span class="n">3</span>TDS ve Datasheet</a><a href="#" data-cikis>Çıkış</a>`;
+  const paketGor=(location.hash==="#konfigurator"||location.hash==="#paket"), tdsGor=location.hash==="#tds", talepGor=location.hash==="#talep";
+  $("#tabs").innerHTML=`<a href="#liste"${paketGor||tdsGor||talepGor?"":' aria-current="page"'}><span class="n">1</span>Anlaşma listesi</a>${Talep.sekme(talepGor)}<a href="#konfigurator"${paketGor?' aria-current="page"':""}><span class="n">2</span>Konfigüratör</a><a href="#tds"${tdsGor?' aria-current="page"':""}><span class="n">3</span>TDS ve Datasheet</a><a href="#" data-cikis>Çıkış</a>`;
+  if(talepGor){ Talep.ac($("#app")); return; }
   if(tdsGor){ $("#app").innerHTML=Tds.sayfa(S.STD.urunler,SEKTOR); return; }
   const a=aktif(b), D=S.duzen;
   if(paketGor){ $("#app").innerHTML=`<h1 class="view">Konfigüratör</h1><p class="lead">${esc(b.ad)} için batarya konfigüratörü. Hücreyi, kullanım alanını, voltajı ve paralel sayısını seçin; Cataless maliyeti, ${esc(b.ad)} alış fiyatı ve müşteri fiyatı anında hesaplanır.</p><div id="paketAlan"></div>`;
@@ -139,7 +141,8 @@ app.addEventListener("click",async e=>{ const btn=e.target.closest("[data-act]")
 Tds.kur({toast});
 async function yukle(){ try{ await Tds.yukle(); const g=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
     const c=await g("data/spek.json").catch(()=>({})), V=await Kilit.ac("data/ana.json",{baslik:"Anlaşma listesi", app:$("#app"), durum:setSync}), b=V.bayiler;
-    Genel.duzelt(V.standart.urunler); S.STD=V.standart; S.BAY=b; S.SPEK=c; S.FIY=V.fiyatlar; setSync("ok","Liste güncel · "+trDate(b.guncelleme)); render(); }
+    Genel.duzelt(V.standart.urunler); S.STD=V.standart; S.BAY=b;
+    Talep.kur({anahtar:"anlasma-"+bid, model:kodu, urunler:()=>S.STD.urunler, alis:(u,o)=>satir(u,aktif(bayi()),o).anl, firma:()=>bayi().ad, sayfa:()=>bayi().ad+" (anlaşma listesi)", sektor:g=>SEKTOR[g]||g, toast, fiyatAd:"Bayi alışı"}); S.SPEK=c; S.FIY=V.fiyatlar; setSync("ok","Liste güncel · "+trDate(b.guncelleme)); render(); }
   catch(_){ setSync("err","Liste yüklenemedi"); $("#app").innerHTML=`<div class="panel"><div class="empty"><b>Liste yüklenemedi.</b><br>İnternet bağlantısını kontrol edip sayfayı yenileyin.</div></div>`; } }
 addEventListener("hashchange",()=>{ render(); scrollTo({top:0}); });
 yukle();

@@ -82,6 +82,7 @@ textarea.inp{font:inherit;font-size:14px;resize:vertical}
 <div class="toast" id="toast" hidden></div>
 <script src="assets/genel.js"></script>
 <script src="assets/opsiyon.js"></script>
+<script src="assets/talep.js"></script>
 <script>
 {
 "use strict";
@@ -208,7 +209,9 @@ const FK="recete-fiyat-"+kod;
 let FIYAT={}; try{ FIYAT=JSON.parse(localStorage.getItem(FK)||"{}")||{}; }catch(_){ FIYAT={}; }
 const fid=u=>{ const o=Ops.sec(u); return u.id+(o?":"+o.id:""); }; // satış fiyatı opsiyon başına ayrı saklanır
 const OT={tr:["Şarj aleti","standart, dahil","maliyet","Seçilen şarj cihazı"],en:["Charger","standard, included","cost","Selected charger"],es:["Cargador","estándar, incluido","coste","Cargador seleccionado"]};
-function opsKur(){ for(const u of D.urunler) if(u.ops&&u.toplam0==null){ u.toplam0=u.toplam; Object.defineProperty(u,"toplam",{get:()=>u.toplam0+Ops.fark(u)}); } }
+function opsKur(){ Talep.kur({anahtar:kod, dil:()=>dil, urunler:()=>D.urunler, alis:(u,o)=>alisY((u.toplam0??u.toplam)+(o?o.fark:0),u), firma:()=>IC()?"Cataless":D.firma, sayfa:()=>D.firma+(IC()?" (iç kullanım)":""), sektor, toast, fiyatAd:IC()?"Maliyet":"Alış",
+    getir:()=>{ const G={}; for(const s of (TEK&&TEK.satirlar)||[]) if(s.tip==="urun"&&s.id){ const k=s.id+(s.ops?":"+s.ops:""); G[k]=(G[k]||0)+(+s.adet||1); } return G; }});
+  for(const u of D.urunler) if(u.ops&&u.toplam0==null){ u.toplam0=u.toplam; Object.defineProperty(u,"toplam",{get:()=>u.toplam0+Ops.fark(u)}); } }
 const satirTop=(s,u)=>{ if(u.toplam0==null) return alis(u); const o=Ops.bul(u,s.ops); return alisY(u.toplam0+(o?o.fark:0),u); }; // teklif satırı eklendiği andaki opsiyonla kalır
 const fiyatYaz=()=>{ try{ localStorage.setItem(FK,JSON.stringify(FIYAT)); }catch(_){} };
 const parse=s=>{ s=String(s||"").trim().replace(/\s/g,""); if(!s) return null; if(/,\d{1,2}$/.test(s)) s=s.replace(/\./g,"").replace(",","."); else s=s.replace(/,/g,""); const v=+s; return isFinite(v)?v:null; };
@@ -334,10 +337,11 @@ function render(){
   for(const b of document.querySelectorAll("#dilSec button")) b.setAttribute("aria-pressed",b.dataset.dil===dil);
   if(!D){ if(SIFRELI) kilitEkrani(false); return; } const h=location.hash.slice(1), i=D.urunler.findIndex(u=>u.id===h);
   $("#altBaslik").textContent=D.firma+" · "+tx("baslik"); document.title="CATALESS · "+D.firma+" · "+tx("baslik"); setSync("ok",tx("guncel")+" "+tarih(D.tarih));
-  $("#tabs").innerHTML=`<a aria-current="page">${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+(IC()?`<a href="planlama.html">Üretim Planlama</a>`:"")+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
-  let g=null; const tkA=TK&&h==="teklif"; const menu=`<a href="#ozet"${i<0&&!tkA?' aria-current="page"':""}><b>${tx("ozet")}</b></a>`+(TK?`<a href="#teklif"${tkA?' aria-current="page"':""}><b>${tt("menu")}</b><span>${TEK.satirlar.length||""}</span></a>`:"")+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(sektor(u.grup))}</h3>`:""; g=u.grup; const x=hesap(u);
+  $("#tabs").innerHTML=`<a href="#ozet"${h==="talep"?"":` aria-current="page"`}>${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+Talep.sekme(h==="talep")+(IC()?`<a href="planlama.html">Üretim Planlama</a>`:"")+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
+  let g=null; const tkA=TK&&h==="teklif", tlA=h==="talep"; const menu=`<a href="#ozet"${i<0&&!tkA&&!tlA?' aria-current="page"':""}><b>${tx("ozet")}</b></a>`+(TK?`<a href="#teklif"${tkA?' aria-current="page"':""}><b>${tt("menu")}</b><span>${TEK.satirlar.length||""}</span></a>`:"")+`<a href="#talep"${tlA?' aria-current="page"':""}><b>${esc(Talep.ad())}</b></a>`+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(sektor(u.grup))}</h3>`:""; g=u.grup; const x=hesap(u);
     return t+`<a href="#${esc(u.id)}"${u.id===h?' aria-current="page"':""}>${esc(u.hazir?hazirAd(u,dil):Genel.temel(u.ad))}<span>${x?para(x.f,x.pb):usd(alis(u))}</span></a>`; }).join("");
-  $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="${tx("urunK")}">${menu}</nav><div>${i<0?(tkA?teklifSayfa():ozet()):urunSayfa(D.urunler[i],i)}</div></div>`;
+  $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="${tx("urunK")}">${menu}</nav><div>${i<0?(tkA?teklifSayfa():tlA?`<div id="talepKap"></div>`:ozet()):urunSayfa(D.urunler[i],i)}</div></div>`;
+  if(tlA) Talep.ac($("#talepKap"));
 }
 function tdsYenile(){ const u=aktif(); if(u&&$("#tdsMetin")) $("#tdsMetin").textContent=tdsMetin(u,tdsDil||dil); }
 function sonucYenile(){ const u=aktif(); if(!u) return; const box=document.createElement("div"); box.innerHTML=fiyatPanel(u); const s=box.querySelector("#sonuc"); if(s&&$("#sonuc")) $("#sonuc").innerHTML=s.innerHTML;
