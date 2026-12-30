@@ -1,6 +1,6 @@
 """Doğrudan satış müşterisi için ŞİFRELİ ürün + alış fiyatı sayfası (recete.html?k=<kod>).
 Kullanım: python3 scripts/dogrudan_uret.py <katalog.json> <kod>
-- Ayar özel depoda: cataless-uretim-recete/dogrudan/<kod>.json {"ad", "oran": {sektör: oran, "diger": oran}}; bu (açık) repoya KONMAZ.
+- Ayar özel depoda: cataless-uretim-recete/dogrudan/<kod>.json {"ad", "oran": {sektör: oran, "diger": oran}, "nakliye": palet başına $}; bu (açık) repoya KONMAZ.
 - Şifre: ~/.cataless-bayi-sifreler.json → "<kod>". Talep ekranı anahtarı: "<kod>:talep".
 - Müşterinin dosyasına yalnız alış fiyatı ve fiyatsız reçete içeriği yazılır; maliyet, birim fiyat ve oran YAZILMAZ.
 - SUPA_URL + SUPA_KEY verilirse talepler ortak kayda düşer (talepler.html); verilmezse yalnız e-posta gider.
@@ -29,7 +29,7 @@ for u in D["urunler"]:
     y["satirlar"] = [] if u.get("hazir") else [{k: s[k] for k in ("grup", "ad", "birim", "miktar")} for s in u["satirlar"]]
     if "ops" in u: y["ops"] = [o | {"fark": round(o["fark"] * c, 2)} for o in u["ops"]]
     U.append(y); print(f'{u["grup"][:18]:18} {u["ad"][:36]:36} maliyet {u["toplam"]:9.2f}  alış {y["alis"]:9.2f}')
-out = {"mod": "dogrudan", "firma": A["ad"], "tarih": D["tarih"], "para": "USD", "urunler": U}
+out = {"mod": "dogrudan", "firma": A["ad"], "tarih": D["tarih"], "para": "USD", "nakliye": A.get("nakliye", 0), "urunler": U}
 if os.environ.get("SUPA_URL") and os.environ.get("SUPA_KEY"):
     out["talep"] = {"url": os.environ["SUPA_URL"], "key": os.environ["SUPA_KEY"], "anahtar": P[kod + ":talep"]}
 ham = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode()
