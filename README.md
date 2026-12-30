@@ -9,6 +9,8 @@ Yayın: https://mserkant.github.io/cataless-bayi/
 | `satici.html?k=cataless-satis-…` | Cataless satış ekibi | **Şifreli.** Maliyet, toplu fiyatlandırma, teklif metni ve tablosu; `SIFRE=… python3 scripts/satis_uret.py <katalog.json> <kod>` üretir |
 | `satici.html?k=<bayi>-…` (şifreli) | Şifreli bayi | Yalnız alış fiyatı; toplu fiyatlandırma, teklif metni ve tablosu. `satis_uret.py <katalog> <kod> <bayi.json>`; oranlar özel depoda |
 | (veri) `data/ana.json` | index.html + anlasma.html | **Şifreli.** `SIFRE=… python3 scripts/ana_uret.py` ile özel depodaki bayi-veri'den üretilir |
+| `recete.html?k=<müşteri>-…` (şifreli, `mod: dogrudan`) | Doğrudan satış müşterisi | Yalnız alış fiyatı, fiyatsız reçete içeriği, forklift/transpalette özel talep, talep formu ve “Taleplerim” (stok/termin cevabı). `python3 scripts/dogrudan_uret.py <katalog.json> <kod>`; ayar ve veritabanı kurulumu özel depoda (`dogrudan/`) |
+| `talepler.html` | Cataless | **Şifreli.** Gelen talepler; ürün başına stok ve termin yazılır, müşteri görür. Bağlantı bilgisi: `scripts/talepler_uret.py` |
 | `index.html` | Eski bayi konfigüratörü | Standart ürünler, özel paket |
 
 ## Veri

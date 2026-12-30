@@ -1,0 +1,78 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CATALESS · Gelen Talepler</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="assets/ortak.css">
+<style>
+.gt{margin-bottom:18px}.gt .ph{flex-wrap:wrap;gap:8px 12px}.gt .bilgi{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 14px;font-size:13px}
+.gt .bilgi a{color:var(--accent)}
+.sat{padding:12px 14px;border-top:1px solid var(--line)}
+.sat-ust{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline}.sat-ust b{font-size:14.5px}.sat-ust .t{margin-left:auto;font-variant-numeric:tabular-nums}
+.ist{margin:6px 0 0;padding:7px 10px;border-radius:4px;background:var(--amber-soft);color:var(--amber);font-size:13px;font-weight:600}
+.cev{display:grid;grid-template-columns:minmax(150px,1.2fr) 90px minmax(140px,1fr) minmax(160px,2fr);gap:10px;margin-top:10px}
+@media (max-width:760px){.cev{grid-template-columns:1fr 1fr}}
+.cev label,.alt label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);min-width:0}
+.cev .inp,.alt .inp{width:100%;max-width:none;text-align:left;font-size:15px;padding:7px 9px}
+.alt{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:12px;align-items:end;padding:14px;border-top:1px solid var(--line);background:var(--surface-2)}
+@media (max-width:760px){.alt{grid-template-columns:1fr}}
+.alt textarea{font-family:inherit;resize:vertical}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><div class="row1">
+  <div class="brand"><img src="assets/logo.png" alt="CATALESS Energy Storage Systems"><small>Gelen Talepler</small></div>
+  <div class="sync" id="sync"><span class="dot"></span><span id="syncText">…</span></div>
+</div></div><div class="tabbar"><div class="wrap"><nav class="tabs"><a href="talepler.html" aria-current="page">Gelen talepler</a><a href="recete.html?k=yonetim-y7ybse">Ürün Listesi</a><a href="planlama.html">Üretim Planlama</a><a href="#" data-cikis>Çıkış</a></nav></div></div></header>
+<main class="wrap" id="app"><div class="panel"><div class="empty"><b>Yükleniyor…</b></div></div></main>
+<div class="toast" id="toast" hidden></div>
+<script src="assets/kilit.js"></script>
+<script src="assets/talep-kayit.js"></script>
+<script>
+{
+"use strict";
+const $=q=>document.querySelector(q), {esc,para,gun,chip,L}=TalepKayit, X=L.tr;
+const DURUM={...X.durum,yeni:"Yeni"}, KAPALI=["teslim","iptal"];
+const setSync=(c,t)=>{ $("#sync").className="sync "+c; $("#syncText").textContent=t; };
+const toast=m=>{ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(toast.z); toast.z=setTimeout(()=>t.hidden=true,3000); };
+let C=null, jeton=null, R=[], son="", taslak={}, hepsi=false;
+async function giris(){ const r=await fetch(C.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({email:C.eposta,password:Kilit.sifre()})});
+  if(!r.ok) throw new Error("giriş "+r.status); jeton=(await r.json()).access_token; }
+async function istek(yol,o={},tekrar){ if(!jeton) await giris();
+  const r=await fetch(C.url+"/rest/v1/"+yol,{cache:"no-store",...o,headers:{apikey:C.key,Authorization:"Bearer "+jeton,"Content-Type":"application/json",...o.headers}});
+  if(r.status===401&&!tekrar){ jeton=null; return istek(yol,o,true); } if(!r.ok) throw new Error("kayıt "+r.status); return r.json(); }
+const T=t=>taslak[t.no]||{durum:t.durum,not:(t.cevap||{}).not||"",satirlar:(t.cevap||{}).satirlar||{}};
+function kart(t){ const v=t.veri, c=T(t), sec=(o,s)=>Object.entries(o).map(([k,a])=>`<option value="${k}"${k===s?" selected":""}>${esc(a)}</option>`).join("");
+  return `<section class="panel gt" data-no="${esc(t.no)}"><div class="ph"><h2>${esc(v.firma||t.bayi)}</h2>${t.durum==="yeni"?`<span class="chip info">Yeni</span>`:chip(t.durum)}<span class="note">${esc(t.no)} · ${esc(gun(t.olusturma,"tr",true))}</span><b style="margin-left:auto">${v.top?para(v.top):""}</b></div>
+    <div class="bilgi"><span>${esc(v.tur)}</span><span><b>${esc(v.ad)}</b></span><a href="tel:${esc(String(v.tel||"").replace(/[^+\d]/g,""))}">${esc(v.tel)}</a><a href="mailto:${esc(encodeURIComponent(v.eposta||"").replace("%40","@"))}?subject=${esc(encodeURIComponent(t.no))}">${esc(v.eposta)}</a>${v.musteri?`<span>Müşteri: <b>${esc(v.musteri)}</b></span>`:""}
+      <span>İstenen teslim: <b>${esc(gun(v.tarih))||"belirtilmedi"}</b></span><span>${esc(v.teslim)}${v.adres?": "+esc(v.adres):""}</span></div>
+    ${v.not?`<div style="padding:0 14px 12px;white-space:pre-wrap"><b>Not:</b> ${esc(v.not)}</div>`:""}
+    ${(v.satirlar||[]).map((s,i)=>{ const k=c.satirlar[i]||{}; return `<div class="sat" data-i="${i}"><div class="sat-ust"><b>${esc(s.n)} × ${esc(s.ad)}</b><span class="note">${esc(s.model)}</span><span class="t">${s.f!=null?`${para(s.f)} · <b>${para(s.f*s.n)}</b>`:"liste dışı, fiyat verilecek"}</span></div>
+      ${s.ozel?`<div class="ist">Özel talep: ${esc(s.ozel)}</div>`:""}
+      <div class="cev"><label>Stok<select class="inp" data-f="stok">${sec({"":"Seçin",...X.stok},k.stok||"")}</select></label><label>Stok adedi<input class="inp" data-f="adet" inputmode="numeric" maxlength="6" value="${esc(k.adet||"")}"></label><label>Termin<input class="inp" type="date" data-f="termin" value="${esc(k.termin||"")}"></label><label>Açıklama<input class="inp" data-f="not" maxlength="300" value="${esc(k.not||"")}"></label></div></div>`; }).join("")}
+    <div class="alt"><label>Talep durumu<select class="inp" data-g="durum">${sec(DURUM,c.durum)}</select></label><label>Müşteriye genel not<textarea class="inp" rows="1" maxlength="1000" data-g="not">${esc(c.not)}</textarea></label><button type="button" class="btn primary" data-kaydet>Kaydet, müşteri görsün</button></div></section>`; }
+function ciz(){ const acik=R.filter(t=>!KAPALI.includes(t.durum)), yeni=R.filter(t=>t.durum==="yeni").length, G=hepsi?R:acik;
+  document.title=(yeni?"("+yeni+") ":"")+"CATALESS · Gelen Talepler";
+  $("#app").innerHTML=`<div class="btns" style="margin-bottom:14px"><h1 class="view" style="margin:0;flex:1">Gelen talepler</h1><div class="seg" role="group"><button data-h="" aria-pressed="${!hepsi}">Açık (${acik.length})</button><button data-h="1" aria-pressed="${hepsi}">Hepsi (${R.length})</button></div></div>
+    <p class="lead">Her ürün için stok ve termin yazıp kaydedin; müşteri kendi sayfasındaki “Taleplerim” bölümünde görür.</p>${G.length?G.map(kart).join(""):`<div class="panel"><div class="empty"><b>${hepsi?"Henüz talep gelmedi.":"Açık talep yok."}</b></div></div>`}`; }
+async function yukle(zorla){ try{ const V=await istek("bayi_talepler?select=no,bayi,veri,durum,cevap,olusturma,cevap_zamani&order=olusturma.desc&limit=500"), s=JSON.stringify(V);
+    setSync("ok","Güncel · "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));
+    // yazarken ekran yenilenmesin
+    if(s!==son&&(zorla||!document.activeElement.closest(".gt"))){ const once=new Set(R.map(t=>t.no)); if(son&&V.some(t=>!once.has(t.no))) toast("Yeni talep geldi."); son=s; R=V; ciz(); } }
+  catch(e){ console.error(e.message); setSync("err","Bağlantı yok"); if(!son) $("#app").innerHTML=`<div class="banner bad">Talepler yüklenemedi. Bağlantıyı kontrol edip sayfayı yenileyin.</div>`; } }
+document.addEventListener("input",e=>{ const k=e.target.closest(".gt"); if(!k) return; const t=R.find(x=>x.no===k.dataset.no), d=taslak[t.no]=JSON.parse(JSON.stringify(T(t))), f=e.target.dataset;
+  if(f.g) d[f.g]=e.target.value; else if(f.f){ const i=e.target.closest(".sat").dataset.i, s=d.satirlar[i]={...d.satirlar[i]}; if(e.target.value) s[f.f]=e.target.value; else delete s[f.f];
+    // ilk cevapla birlikte durum "Yeni"de kalmasın
+    if(d.durum==="yeni"){ d.durum="inceleniyor"; k.querySelector('[data-g="durum"]').value="inceleniyor"; } } });
+document.addEventListener("click",async e=>{ const h=e.target.closest("[data-h]"); if(h){ hepsi=!!h.dataset.h; ciz(); return; }
+  const b=e.target.closest("[data-kaydet]"); if(!b) return; const no=b.closest(".gt").dataset.no, c=T(R.find(x=>x.no===no)); b.disabled=true; b.textContent="Kaydediliyor…";
+  try{ const g=await istek("bayi_talepler?no=eq."+encodeURIComponent(no)+"&select=no",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({durum:c.durum,cevap:{not:c.not.trim(),satirlar:c.satirlar},cevap_zamani:new Date().toISOString()})});
+    if(g.length!==1) throw new Error("satır bulunamadı"); delete taslak[no]; toast("Kaydedildi. Müşteri artık görüyor."); await yukle(true); }
+  catch(x){ console.error(x.message); b.disabled=false; b.textContent="Kaydet, müşteri görsün"; toast("Kaydedilemedi, tekrar deneyin."); } });
+(async()=>{ try{ C=await Kilit.ac("data/talepler.json",{baslik:"Gelen Talepler",app:$("#app"),durum:setSync,sk:"recete-sifre-yonetim-y7ybse"}); }
+  catch(_){ setSync("err","Yüklenemedi"); $("#app").innerHTML='<div class="banner bad">Yüklenemedi. Bağlantıyı kontrol edip sayfayı yenileyin.</div>'; return; }
+  await yukle(); setInterval(()=>{ if(document.visibilityState==="visible") yukle(); },30000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") yukle(); }); })();
+}
+</script>
+</body></html>

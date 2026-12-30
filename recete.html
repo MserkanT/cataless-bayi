@@ -83,6 +83,7 @@ textarea.inp{font:inherit;font-size:14px;resize:vertical}
 <script src="assets/genel.js"></script>
 <script src="assets/opsiyon.js"></script>
 <script src="assets/talep.js"></script>
+<script src="assets/talep-kayit.js"></script>
 <script>
 {
 "use strict";
@@ -154,7 +155,14 @@ const T={
   sektor:{"FORKLIFT":"Carretilla elevadora","TRANSPALET":"Transpaleta / Apilador","MANLIFT / TEMİZLİK":"Batería de uso general","ESS":"Almacenamiento de energía (ESS)","ŞARJ ALETİ":"Cargadores de batería"},
   tur:{"FORKLIFT":"Batería para carretilla","TRANSPALET":"Batería para transpaleta","GK":"Batería de uso general","ESS":"Unidad de almacenamiento de energía","X":"Batería de litio"},
   gider:{"İşçilik":"Mano de obra","Amortisman ve yönetim":"Amortización y gestión","Garanti":"Garantía","Finans":"Financiación"}}};
-const tx=k=>T[dil][k]??T.tr[k];
+// Doğrudan satış müşterisi (D.mod "dogrudan"): yalnız alış fiyatı görünür; satış/kâr alanı yok, reçete içeriği fiyatsız ve kapalı gelir
+const DT={
+ tr:{baslik:"Ürün ve Fiyat Listesi",urunRecete:"Ürünler ve alış fiyatlarınız",tds:"Teknik detaylar (TDS)",alis1:"Alış fiyatınız (1 adet)",lead:f=>`${f} için Cataless alış fiyatları. Ürüne tıklayınca teknik özellikler, reçete içeriği ve teknik broşür açılır. Tutarlar USD, KDV hariç, Adana fabrika teslim.`,icerik:"Reçete içeriğini göster",icNot:"Miktarlar 1 adet ürün içindir.",talep:"Talep oluştur",ist:"Özel talep",istPh:"ör. ölçü, ağırlık, konnektör, kablo boyu, araç modeli"},
+ en:{baslik:"Product & Price List",urunRecete:"Products and your purchase prices",tds:"Technical data sheet (TDS)",alis1:"Your purchase price (1 unit)",lead:f=>`Cataless purchase prices for ${f}. Click a product for its technical specifications, bill of materials and brochure. Amounts in USD, excl. VAT, ex-works Adana.`,icerik:"Show bill of materials",icNot:"Quantities are for 1 unit.",talep:"Send request",ist:"Special request",istPh:"e.g. size, weight, connector, cable length, vehicle model"},
+ es:{baslik:"Lista de productos y precios",urunRecete:"Productos y sus precios de compra",tds:"Ficha técnica (TDS)",alis1:"Su precio de compra (1 unidad)",lead:f=>`Precios de compra Cataless para ${f}. Haga clic en un producto para ver sus especificaciones, la lista de materiales y el folleto. Importes en USD, sin IVA, en fábrica Adana.`,icerik:"Mostrar lista de materiales",icNot:"Cantidades para 1 unidad.",talep:"Enviar solicitud",ist:"Petición especial",istPh:"p. ej. medidas, peso, conector, longitud del cable, modelo"}};
+const DS=()=>!!D&&D.mod==="dogrudan", dt=k=>DT[dil][k];
+const ozelTalep=u=>DS()&&!u.hazir&&(u.grup==="FORKLIFT"||u.grup==="TRANSPALET");
+const tx=k=>(DS()&&["baslik","urunRecete","tds"].includes(k)?dt(k):T[dil][k])??T.tr[k];
 const BIRIM={tr:{"ADET":"adet","MT":"m","M2":"m²","GRAM":"g","KG":"kg"},en:{"ADET":"pcs","MT":"m","M2":"m²","GRAM":"g","KG":"kg"},es:{"ADET":"ud.","MT":"m","M2":"m²","GRAM":"g","KG":"kg"}};
 const birim=b=>BIRIM[dil][b]||b;
 
@@ -209,7 +217,8 @@ const FK="recete-fiyat-"+kod;
 let FIYAT={}; try{ FIYAT=JSON.parse(localStorage.getItem(FK)||"{}")||{}; }catch(_){ FIYAT={}; }
 const fid=u=>{ const o=Ops.sec(u); return u.id+(o?":"+o.id:""); }; // satış fiyatı opsiyon başına ayrı saklanır
 const OT={tr:["Şarj aleti","standart, dahil","maliyet","Seçilen şarj cihazı"],en:["Charger","standard, included","cost","Selected charger"],es:["Cargador","estándar, incluido","coste","Cargador seleccionado"]};
-function opsKur(){ Talep.kur({anahtar:kod, dil:()=>dil, urunler:()=>D.urunler, alis:(u,o)=>alisY((u.toplam0??u.toplam)+(o?o.fark:0),u), firma:()=>IC()?"Cataless":D.firma, sayfa:()=>D.firma+(IC()?" (iç kullanım)":""), sektor, toast, fiyatAd:IC()?"Maliyet":"Alış",
+function opsKur(){ if(DS()) for(const u of D.urunler) u.toplam??=u.alis;
+  Talep.kur({ozelTalep, musteriYok:DS(), kayit:D.talep?{gonder:(no,v)=>TalepKayit.gonder(D.talep,no,v)}:null, anahtar:kod, dil:()=>dil, urunler:()=>D.urunler, alis:(u,o)=>alisY((u.toplam0??u.toplam)+(o?o.fark:0),u), firma:()=>IC()?"Cataless":D.firma, sayfa:()=>D.firma+(IC()?" (iç kullanım)":""), sektor, toast, fiyatAd:IC()?"Maliyet":"Alış",
     getir:()=>{ const G={}; for(const s of (TEK&&TEK.satirlar)||[]) if(s.tip==="urun"&&s.id){ const k=s.id+(s.ops?":"+s.ops:""); G[k]=(G[k]||0)+(+s.adet||1); } return G; }});
   for(const u of D.urunler) if(u.ops&&u.toplam0==null){ u.toplam0=u.toplam; Object.defineProperty(u,"toplam",{get:()=>u.toplam0+Ops.fark(u)}); } }
 const satirTop=(s,u)=>{ if(u.toplam0==null) return alis(u); const o=Ops.bul(u,s.ops); return alisY(u.toplam0+(o?o.fark:0),u); }; // teklif satırı eklendiği andaki opsiyonla kalır
@@ -285,12 +294,26 @@ function fiyatPanel(u){
 function tdsPanel(u){ const d=tdsDil||dil;
   return `<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("tds")}</h2></div>
     <div class="tds-ust"><span class="note">${tx("tdsDil")}</span><div class="seg" id="tdsDil">${DILLER.map(x=>`<button data-tds="${x}" aria-pressed="${x===d}">${x.toUpperCase()}</button>`).join("")}</div>
-      <label><input type="checkbox" id="tdsFiyat"${tdsFiyat?" checked":""}${hesap(u)?"":" disabled"}> ${tx("fiyatEkle")}</label>
-      <label>${tx("adet")} <input class="inp w60" id="tdsAdet" inputmode="numeric" value="${tdsAdet}"></label><span class="grow"></span>
+      ${DS()?"":`<label><input type="checkbox" id="tdsFiyat"${tdsFiyat?" checked":""}${hesap(u)?"":" disabled"}> ${tx("fiyatEkle")}</label>
+      <label>${tx("adet")} <input class="inp w60" id="tdsAdet" inputmode="numeric" value="${tdsAdet}"></label>`}<span class="grow"></span>
       <button class="btn sm" data-act="kopyala">${tx("kopyala")}</button><button class="btn sm primary" data-act="yazdir">${tx("yazdir")}</button></div>
     <pre class="tds" id="tdsMetin">${esc(tdsMetin(u,d))}</pre></div>`; }
 
-function ozet(){
+function ozetDogrudan(){ let g=null;
+  const rows=D.urunler.map(u=>{ const h=u.grup!==g?`<tr class="grp"><td colspan="3">${esc(sektor(u.grup))}</td></tr>`:""; g=u.grup;
+    return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a>${Genel.html(u,dil)}<div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}${u.hazir?esc([u.V,u.A].filter(Boolean).join(" · ")):""}</div></td><td class="num"><b style="font-size:15px">${usd(alis(u))}</b></td><td class="num"><a class="btn sm" href="#talep" data-tekle="${esc(fid(u))}" style="text-decoration:none">${dt("talep")}</a></td></tr>`; }).join("");
+  return `<div class="sayfa-bas"><div class="grow"><h1 class="view">${tx("urunRecete")}</h1></div><a class="btn primary" href="#talep" style="text-decoration:none">${dt("talep")}</a></div><p class="lead">${esc(dt("lead")(D.firma))}</p>
+  <div class="panel" style="margin-bottom:14px"><div class="tablebox"><table class="t ozet-tablo"><thead><tr><th>${tx("urunK")}</th><th class="num">${tx("alis")}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="panel"><div class="ph"><h2>${tx("brosur")}</h2><span class="note">${tx("tumBrosur")}</span></div>${[...new Set(D.urunler.flatMap(u=>URUN_BROSUR[u.id]||[]))].map(brosurSatir).join("")}</div>`; }
+function alisPanel(u){ const k=fid(u); return `<div class="panel" style="margin-bottom:14px"><div class="pb" style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end">
+    <div style="flex:1 1 200px"><div class="note">${dt("alis1")}</div><b style="font-size:26px;color:var(--accent);font-variant-numeric:tabular-nums">${usd(alis(u))}</b><div class="note">${tx("teslim")}</div></div>
+    <label class="tka" style="width:80px">${tx("adet")}<input class="inp" id="tpAdet" inputmode="numeric" value="1"></label>
+    ${ozelTalep(u)?`<label class="tka" style="flex:2 1 260px">${dt("ist")}<input class="inp" id="tpIst" maxlength="500" value="${esc(Talep.istek(k))}" placeholder="${esc(dt("istPh"))}"></label>`:""}
+    <a class="btn primary" href="#talep" data-tekle="${esc(k)}" style="text-decoration:none">${dt("talep")}</a></div></div>`; }
+// talep düğmesi ürünü forma ekler, ardından bağlantı talep sekmesini açar
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-tekle]"); if(b) Talep.ekle(b.dataset.tekle,$("#tpAdet")?.value,($("#tpIst")?.value||"").trim()); });
+const icerik=u=>{ let g=null; return `<details class="panel"><summary class="ph" style="cursor:pointer"><b>${dt("icerik")}</b> <span class="note">${u.satirlar.length} ${tx("kalem").toLowerCase()}</span></summary><div class="tablebox"><table class="t"><thead><tr><th>${tx("malzeme")}</th><th class="num">${tx("miktar")}</th></tr></thead><tbody>${u.satirlar.map(s=>{ const h=s.grup!==g?`<tr class="grp"><td colspan="2">${esc(gAd(s.grup))}</td></tr>`:""; g=s.grup; return h+`<tr><td>${esc(mAd(s.ad))}</td><td class="num">${nfq.format(s.miktar)} <small>${esc(birim(s.birim))}</small></td></tr>`; }).join("")}</tbody></table></div><div class="note" style="padding:10px 14px">${dt("icNot")}</div></details>`; };
+function ozet(){ if(DS()) return ozetDogrudan();
   let g=null; const p=fiyatAcik();
   const rows=D.urunler.map(u=>{ const h=u.grup!==g?`<tr class="grp"><td colspan="${p?(oranli()?9:7):5}">${esc(sektor(u.grup))}</td></tr>`:""; g=u.grup; const x=hesap(u);
     return h+`<tr><td><a href="#${esc(u.id)}"><b>${esc(urunAdi(u))}</b></a>${Genel.html(u,dil)}<div class="note">${esc(kodu(u))}${u.kwh?" · "+nf2.format(u.kwh)+" kWh":""}${u.hazir?esc([u.V,u.A].filter(Boolean).join(" · ")):""}</div></td><td class="num">${u.satirlar.length}</td><td class="num">${usd(u.malzeme)}</td><td class="num">${usd(u.toplam-u.malzeme-Ops.fark(u))}</td><td class="num">${oranli()?usd(u.toplam):`<b>${usd(u.toplam)}</b>`}</td>`
@@ -304,7 +327,7 @@ function ozet(){
 }
 function urunSayfa(u,i){
   const sp=u.spek||{}; let g=null, ara=0; const satir=[];
-  u.satirlar.forEach(s=>{ if(s.grup!==g){ if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(gAd(g))} ${tx("araToplam")}</td><td class="num">${usd(ara)}</td></tr>`); g=s.grup; ara=0; satir.push(`<tr class="grp"><td colspan="5">${esc(gAd(g))}</td></tr>`); }
+  if(!DS()) u.satirlar.forEach(s=>{ if(s.grup!==g){ if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(gAd(g))} ${tx("araToplam")}</td><td class="num">${usd(ara)}</td></tr>`); g=s.grup; ara=0; satir.push(`<tr class="grp"><td colspan="5">${esc(gAd(g))}</td></tr>`); }
     ara+=s.tutar; satir.push(`<tr${IC()&&s.eksik?' style="color:var(--bad)"':""}><td>${esc(mAd(s.ad))}${IC()&&s.eksik?` <span class="chip bad">${tx("fiyatsiz")}</span>`:""}</td><td class="num">${nfq.format(s.miktar)} <small>${esc(birim(s.birim))}</small></td><td class="num">${bf(s.fiyat)}</td><td class="num"><small>/ ${esc(birim(s.birim))}</small></td><td class="num">${usd(s.tutar)}</td></tr>`); });
   if(g!==null) satir.push(`<tr class="ara"><td colspan="4">${esc(gAd(g))} ${tx("araToplam")}</td><td class="num">${usd(ara)}</td></tr>`);
   const onc=D.urunler[i-1], son=D.urunler[i+1], br=URUN_BROSUR[u.id]||[];
@@ -314,21 +337,21 @@ function urunSayfa(u,i){
     <div><dt>${tx("nomGer")}</dt><dd>${esc(sp.v_nom?(dil==="en"?sp.v_nom.replace(",","."):sp.v_nom)+" V":(u.V||"–"))}</dd></div><div><dt>${tx("kapasite")}</dt><dd>${esc(u.Ah||"–")}</dd></div><div><dt>${tx("enerji")}</dt><dd>${u.kwh?nf2.format(u.kwh)+" kWh":"–"}</dd></div>
     <div><dt>${tx("konf")}</dt><dd>${esc(sp.config||"–")}</dd></div><div><dt>${tx("hucre")}</dt><dd>${esc(u.hucre||"–")}${u.hucreAdet?" × "+u.hucreAdet:""}</dd></div></dl>`}
   ${IC()&&u.eksik?`<div class="banner warn">${esc(tx("eksik")(u.eksik))}</div>`:""}
-  ${u.ops?`<div class="panel" style="margin-bottom:14px">${Ops.html(u,OT[dil][0],o=>o.dahil?OT[dil][1]:"+"+usd(o.fark)+" "+OT[dil][2])}</div>`:""}
-  ${fiyatPanel(u)}
+  ${u.ops?`<div class="panel" style="margin-bottom:14px">${Ops.html(u,OT[dil][0],o=>o.dahil?OT[dil][1]:"+"+usd(o.fark)+(DS()?"":" "+OT[dil][2]))}</div>`:""}
+  ${DS()?alisPanel(u):fiyatPanel(u)}
   ${sp.gorsel?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("gorunus")}</h2></div>${ugHtml(sp)}</div>`:""}
   ${spekMetin(sp,dil)?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("teknik")}</h2></div><div class="spek" style="padding-top:12px">${spekHtml(Ops.metin(u,spekMetin(sp,dil),dil))}</div></div>`:""}
   ${u.hazir?"":tdsPanel(u)}
   ${br.length?`<div class="panel" style="margin-bottom:14px"><div class="ph"><h2>${tx("brosurUrun")}</h2></div>${br.map(brosurSatir).join("")}</div>`:""}
-  ${u.hazir&&!IC()?"":`<div class="panel"><div class="ph"><h2>${tx("malzemeListe")}</h2><span class="note">${u.satirlar.length} ${tx("kalem").toLowerCase()}</span></div>
+  ${DS()?(u.hazir?"":icerik(u)):u.hazir&&!IC()?"":`<div class="panel"><div class="ph"><h2>${tx("malzemeListe")}</h2><span class="note">${u.satirlar.length} ${tx("kalem").toLowerCase()}</span></div>
     <div class="tablebox"><table class="t"><thead><tr><th>${tx("malzeme")}</th><th class="num">${tx("miktar")}</th><th class="num">${tx("birimFiyat")}</th><th class="num"></th><th class="num">${tx("tutar")}</th></tr></thead><tbody>${satir.join("")}</tbody></table></div></div>`}
-  <div class="toplamlar"><div class="note">${u.hazir?"":tx("not1")}</div>
+  ${DS()?"":`<div class="toplamlar"><div class="note">${u.hazir?"":tx("not1")}</div>
     <div class="panel"><div class="pb"><dl class="top" style="max-width:none">
       ${u.hazir&&!IC()?"":`<dt>${tx("malzemeTop")}</dt><dd>${usd(u.malzeme)}</dd>`}
       ${u.gider.map(x=>`<dt>${esc(tx("gider")[x.ad]||x.ad)} (${pc(x.oran*100)})</dt><dd>${usd(x.tutar)}</dd>`).join("")}
       ${Ops.sec(u)?`<dt>24V 50A → ${esc(Ops.sec(u).kisa)}</dt><dd>${usd(Ops.fark(u))}</dd>`:""}
       ${oranli()?`${cOran(u)?`<dt>${tx("toplam1")}</dt><dd>${usd(u.toplam)}</dd><dt>${tx("cataKar")} (${pc(cOran(u)*100)})</dt><dd>${usd(alis(u)-u.toplam)}</dd>`:""}<dt><b>${tx("alis1")}</b></dt><dd class="b">${usd(alis(u))}</dd>`:`<dt><b>${tx("toplam1")}</b></dt><dd class="b">${usd(u.toplam)}</dd>`}
-      <dt class="note" style="grid-column:1/-1">${tx("teslim")}</dt></dl></div></div></div>
+      <dt class="note" style="grid-column:1/-1">${tx("teslim")}</dt></dl></div></div></div>`}
   <div class="gezin">${onc?`<a class="btn" href="#${esc(onc.id)}">← ${esc(urunAdi(onc))}</a>`:`<a class="btn" href="#ozet">← ${tx("ozet")}</a>`}${son?`<a class="btn primary" href="#${esc(son.id)}">${esc(urunAdi(son))} →</a>`:`<a class="btn" href="#ozet">${tx("ozet")}</a>`}</div>`;
 }
 const aktif=()=>D&&D.urunler.find(u=>u.id===location.hash.slice(1));
@@ -337,11 +360,11 @@ function render(){
   for(const b of document.querySelectorAll("#dilSec button")) b.setAttribute("aria-pressed",b.dataset.dil===dil);
   if(!D){ if(SIFRELI) kilitEkrani(false); return; } const h=location.hash.slice(1), i=D.urunler.findIndex(u=>u.id===h);
   $("#altBaslik").textContent=D.firma+" · "+tx("baslik"); document.title="CATALESS · "+D.firma+" · "+tx("baslik"); setSync("ok",tx("guncel")+" "+tarih(D.tarih));
-  $("#tabs").innerHTML=`<a href="#ozet"${h==="talep"?"":` aria-current="page"`}>${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+Talep.sekme(h==="talep")+(IC()?`<a href="planlama.html">Üretim Planlama</a>`:"")+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
-  let g=null; const tkA=TK&&h==="teklif", tlA=h==="talep"; const menu=`<a href="#ozet"${i<0&&!tkA&&!tlA?' aria-current="page"':""}><b>${tx("ozet")}</b></a>`+(TK?`<a href="#teklif"${tkA?' aria-current="page"':""}><b>${tt("menu")}</b><span>${TEK.satirlar.length||""}</span></a>`:"")+`<a href="#talep"${tlA?' aria-current="page"':""}><b>${esc(Talep.ad())}</b></a>`+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(sektor(u.grup))}</h3>`:""; g=u.grup; const x=hesap(u);
+  $("#tabs").innerHTML=`<a href="#ozet"${h==="talep"||h==="taleplerim"?"":` aria-current="page"`}>${esc(D.firma)} · ${D.urunler.length} ${tx("urun")}</a>`+Talep.sekme(h==="talep")+(D.talep?`<a href="#taleplerim"${h==="taleplerim"?` aria-current="page"`:""}>${TalepKayit.ad(dil)}</a>`:"")+(IC()?`<a href="planlama.html">Üretim Planlama</a>`:"")+(SIFRELI?`<a href="#" id="cikis">${tx("cikis")}</a>`:"");
+  let g=null; const tkA=TK&&h==="teklif", tlA=h==="talep", tmA=!!D.talep&&h==="taleplerim"; const menu=`<a href="#ozet"${i<0&&!tkA&&!tlA&&!tmA?' aria-current="page"':""}><b>${tx("ozet")}</b></a>`+(TK?`<a href="#teklif"${tkA?' aria-current="page"':""}><b>${tt("menu")}</b><span>${TEK.satirlar.length||""}</span></a>`:"")+`<a href="#talep"${tlA?' aria-current="page"':""}><b>${esc(Talep.ad())}</b></a>`+(D.talep?`<a href="#taleplerim"${tmA?' aria-current="page"':""}><b>${TalepKayit.ad(dil)}</b></a>`:"")+D.urunler.map(u=>{ const t=u.grup!==g?`<h3>${esc(sektor(u.grup))}</h3>`:""; g=u.grup; const x=hesap(u);
     return t+`<a href="#${esc(u.id)}"${u.id===h?' aria-current="page"':""}>${esc(u.hazir?hazirAd(u,dil):Genel.temel(u.ad))}<span>${x?para(x.f,x.pb):usd(alis(u))}</span></a>`; }).join("");
-  $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="${tx("urunK")}">${menu}</nav><div>${i<0?(tkA?teklifSayfa():tlA?`<div id="talepKap"></div>`:ozet()):urunSayfa(D.urunler[i],i)}</div></div>`;
-  if(tlA) Talep.ac($("#talepKap"));
+  $("#app").innerHTML=`<div class="duzen"><nav class="menu${i<0?"":" dar-gizle"}" aria-label="${tx("urunK")}">${menu}</nav><div>${i<0?(tkA?teklifSayfa():tlA||tmA?`<div id="talepKap"></div>`:ozet()):urunSayfa(D.urunler[i],i)}</div></div>`;
+  if(tlA) Talep.ac($("#talepKap")); if(tmA) TalepKayit.taleplerim($("#talepKap"),D.talep,dil);
 }
 function tdsYenile(){ const u=aktif(); if(u&&$("#tdsMetin")) $("#tdsMetin").textContent=tdsMetin(u,tdsDil||dil); }
 function sonucYenile(){ const u=aktif(); if(!u) return; const box=document.createElement("div"); box.innerHTML=fiyatPanel(u); const s=box.querySelector("#sonuc"); if(s&&$("#sonuc")) $("#sonuc").innerHTML=s.innerHTML;
